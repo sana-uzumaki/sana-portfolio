@@ -12,35 +12,35 @@ import Contacts from "./Contacts.jsx";
 import Footer from "./Footer.jsx";
 
 import {
-  initPortfolioInteractions,
-  initCursorInteractions,
+	initPortfolioInteractions,
+	initCursorInteractions,
 } from "./portfolioInteractions.js";
 
 export default function App() {
-  useEffect(() => {
-    initPortfolioInteractions();
-    initCursorInteractions();
-  }, []);
+	useEffect(() => {
+		initPortfolioInteractions();
+		initCursorInteractions();
+	}, []);
 
-  return (
-    <>
-      <PageLoader />
-      <CursorRing />
+	return (
+		<>
+			<PageLoader />
+			<CursorRing />
 
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
+			<div className='min-h-screen flex flex-col'>
+				<Navbar />
 
-        <main id="main-content" className="flex-1">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Achievements />
-          <Contacts />
-        </main>
+				<main id='main-content' className='flex-1'>
+					<Hero />
+					<About />
+					<Skills />
+					<Projects />
+					<Achievements />
+					<Contacts />
+				</main>
 
-        <Footer />
-      </div>
-    </>
-  );
+				<Footer />
+			</div>
+		</>
+	);
 }
