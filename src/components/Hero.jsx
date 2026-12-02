@@ -1,3 +1,6 @@
+import { heroContent } from "../content/hero.js";
+import { siteContent } from "../content/site.js";
+
 export default function Hero() {
 	return (
 		<section
@@ -10,39 +13,35 @@ export default function Hero() {
 						className='reveal flex items-center gap-gutter-md'
 						style={{ "--stagger": "0ms" }}>
 						<span className='hero-kicker font-mono text-mono-sm text-on-surface-variant tracking-wider uppercase'>
-							00 / Full-Stack Developer
+							{heroContent.sectionLabel}
 						</span>
 					</div>
 
 					<h1
 						className='reveal font-display hero-headline font-bold text-on-surface text-balance'
 						style={{ "--stagger": "60ms" }}>
-						Hello, I&#39;m Sanantheshwaran
+						{heroContent.title}
 					</h1>
 
 					<p
 						className='reveal font-body text-body-lg text-on-surface-variant max-w-prose text-pretty'
 						style={{ "--stagger": "120ms" }}>
-						2nd-year CSE student at Muthayammal Engineering College. I build
-						responsive web applications with React and Tailwind CSS, and
-						practice Data Structures &amp; Algorithms to grow as a full-stack
-						developer.
+						{heroContent.description}
 					</p>
 
 					<div
 						className='reveal flex flex-wrap items-center gap-gutter-md'
 						style={{ "--stagger": "180ms" }}>
 						<a
-							href='#projects'
+							href={heroContent.projectsButtonHref}
 							className='px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
-							Explore projects
+							{heroContent.projectsButtonText}
 						</a>
-						{/* TODO: replace ___RESUME_FILE___ with your actual resume PDF path */}
 						<a
-							href='/___RESUME_FILE___.pdf'
+							href={siteContent.resumeHref}
 							download
 							className='px-gutter-lg py-3 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
-							Download CV
+							{siteContent.resumeLabel}
 						</a>
 					</div>
 				</div>
@@ -52,12 +51,12 @@ export default function Hero() {
 					style={{ "--stagger": "240ms" }}>
 					<span
 						className='font-display text-display-lg text-primary tabular-nums count-up'
-						data-target='900'
+						data-target={heroContent.leetcodeProblemsSolved}
 						data-suffix='+'>
-						900+
+						{`${heroContent.leetcodeProblemsSolved}+`}
 					</span>
 					<span className='font-body text-body-md text-on-surface-variant'>
-						LeetCode problems solved
+						{heroContent.leetcodeLabel}
 					</span>
 					<div
 						className='w-24 h-1 bg-primary rounded-full mt-1'

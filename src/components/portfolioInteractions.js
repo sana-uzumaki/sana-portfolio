@@ -1,7 +1,10 @@
+import { contactsContent } from "../content/contacts.js";
+
 export function initPortfolioInteractions() {
 	const reducedMotion =
 		window.matchMedia &&
 		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const formContent = contactsContent.form;
 	const sections = Array.from(document.querySelectorAll("main > section[id]"));
 	const navLinks = document.querySelectorAll(".nav-link");
 	const progressBar = document.getElementById("scroll-progress");
@@ -296,13 +299,20 @@ export function initPortfolioInteractions() {
 			last = 0,
 			hoveredCard = false,
 			focused = false,
+			pointerActive = false,
 			active = false;
 		const speed = 22;
 		function tick(now) {
 			if (!last) last = now;
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
-			if (!hoveredCard && !focused && active && !document.hidden) {
+			if (
+				!hoveredCard &&
+				!focused &&
+				!pointerActive &&
+				active &&
+				!document.hidden
+			) {
 				const loopWidth = track.scrollWidth / 2;
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
@@ -314,7 +324,11 @@ export function initPortfolioInteractions() {
 		}
 		function update() {
 			const shouldRun =
-				active && !hoveredCard && !focused && !document.hidden;
+				active &&
+				!hoveredCard &&
+				!focused &&
+				!pointerActive &&
+				!document.hidden;
 			if (shouldRun && !raf) {
 				last = 0;
 				raf = requestAnimationFrame(tick);
@@ -355,15 +369,23 @@ export function initPortfolioInteractions() {
 		viewport.addEventListener(
 			"pointerdown",
 			() => {
-				paused = true;
+				pointerActive = true;
 				update();
 			},
 			{ passive: true },
 		);
-		viewport.addEventListener(
+		window.addEventListener(
 			"pointerup",
 			() => {
-				paused = false;
+				pointerActive = false;
+				update();
+			},
+			{ passive: true },
+		);
+		window.addEventListener(
+			"pointercancel",
+			() => {
+				pointerActive = false;
 				update();
 			},
 			{ passive: true },
@@ -492,17 +514,19 @@ export function initPortfolioInteractions() {
 		if (!nameValid || !emailValid || !subjectValid || !msgValid) return;
 
 		const endpoint = contactForm.getAttribute("action") || "";
-		if (!endpoint || endpoint.includes("___FORM_ENDPOINT___")) {
+		if (!endpoint || endpoint === formContent.action) {
 			if (submitError) {
-				submitError.textContent =
-					"Form is not configured yet. Please email sana0630c@gmail.com directly.";
+				submitError.textContent = formContent.endpointError.replace(
+					"{email}",
+					contactsContent.email,
+				);
 				submitError.classList.remove("hidden");
 			}
 			return;
 		}
 
 		if (submitBtn) submitBtn.disabled = true;
-		if (submitLabel) submitLabel.textContent = "Sending...";
+		if (submitLabel) submitLabel.textContent = formContent.sendingLabel;
 
 		try {
 			const res = await fetch(endpoint, {
@@ -517,13 +541,15 @@ export function initPortfolioInteractions() {
 			contactSuccess?.classList.add("flex");
 		} catch {
 			if (submitError) {
-				submitError.textContent =
-					"Could not send your message. Please try again or email sana0630c@gmail.com directly.";
+				submitError.textContent = formContent.sendError.replace(
+					"{email}",
+					contactsContent.email,
+				);
 				submitError.classList.remove("hidden");
 			}
 		} finally {
 			if (submitBtn) submitBtn.disabled = false;
-			if (submitLabel) submitLabel.textContent = "Send message";
+			if (submitLabel) submitLabel.textContent = formContent.submitLabel;
 		}
 	});
 

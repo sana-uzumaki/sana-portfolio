@@ -1,0 +1,27 @@
+export const skillsContent = {
+	eyebrow: "02 / Skills",
+	title: "Skills & Technologies",
+	tablistLabel: "Skill categories",
+	categories: [
+		{ id: "all", label: "All" },
+		{ id: "languages", label: "Languages" },
+		{ id: "frontend", label: "Frontend" },
+		{ id: "tools", label: "Tools & VCS" },
+		{ id: "learning", label: "Learning" },
+	],
+	skills: [
+		{ name: "Java", category: "languages" },
+		{ name: "Python", category: "languages" },
+		{ name: "C++", category: "languages" },
+		{ name: "PHP", category: "languages" },
+		{ name: "React.js", category: "frontend" },
+		{ name: "Tailwind CSS", category: "frontend" },
+		{ name: "JavaScript", category: "frontend" },
+		{ name: "Git", category: "tools" },
+		{ name: "GitHub", category: "tools" },
+		{ name: "VS Code", category: "tools" },
+		{ name: "Backend Development", category: "learning" },
+		{ name: "APIs", category: "learning" },
+		{ name: "Databases", category: "learning" },
+	],
+};
