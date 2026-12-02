@@ -86,7 +86,7 @@ export default function Contacts() {
 							aria-label={contactsContent.socialLinksLabel}>
 							{contactsContent.socialLinks.map((link) => (
 								<a
-									className='contact-link contact-icon-button'
+									className='contact-link contact-icon-button macos-button'
 									href={
 										link.email
 											? `mailto:${contactsContent.email}`

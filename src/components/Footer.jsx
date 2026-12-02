@@ -1,5 +1,4 @@
 import { footerContent } from "../content/footer.js";
-import { navigationItems } from "../content/site.js";
 
 export default function Footer() {
 	return (
@@ -9,24 +8,22 @@ export default function Footer() {
 					{footerContent.copyright}
 				</span>
 
-				<nav
-					aria-label={footerContent.navigationLabel}
-					className='flex flex-wrap items-center gap-gutter-md'>
-					{navigationItems.map((item) => (
-						<a
-							href={`#${item.id}`}
-							className='font-label text-label-md text-on-surface-variant hover:text-primary transition-colors'
-							key={item.id}>
-							{item.label}
-						</a>
-					))}
-				</nav>
-
 				<button
 					id='back-to-top'
 					type='button'
-					className='px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
-					{footerContent.backToTopLabel}
+					aria-label={footerContent.backToTopLabel}
+					title={footerContent.backToTopLabel}
+					className='back-to-top-button macos-button grid place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+					<svg
+						viewBox='0 0 24 24'
+						fill='none'
+						stroke='currentColor'
+						strokeWidth='2'
+						strokeLinecap='round'
+						strokeLinejoin='round'
+						aria-hidden='true'>
+						<path d='M12 19V5M5 12l7-7 7 7' />
+					</svg>
 				</button>
 			</div>
 		</footer>

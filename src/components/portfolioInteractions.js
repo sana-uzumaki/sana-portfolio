@@ -560,8 +560,25 @@ export function initPortfolioInteractions() {
 		contactSuccess?.classList.remove("flex");
 	});
 
-	document.getElementById("back-to-top")?.addEventListener("click", () => {
-		window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+	const backToTopButton = document.getElementById("back-to-top");
+	function updateBackToTopButton() {
+		const shouldShow = window.scrollY > 0;
+
+		backToTopButton?.classList.toggle("is-visible", shouldShow);
+		if (!shouldShow && document.activeElement === backToTopButton)
+			backToTopButton.blur();
+	}
+
+	window.addEventListener("scroll", updateBackToTopButton, {
+		passive: true,
+	});
+	updateBackToTopButton();
+
+	backToTopButton?.addEventListener("click", () => {
+		window.scrollTo({
+			top: 0,
+			behavior: reducedMotion ? "auto" : "smooth",
+		});
 	});
 }
 
