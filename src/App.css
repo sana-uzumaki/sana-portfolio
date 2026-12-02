@@ -31,6 +31,17 @@ body {
 		48px 48px,
 		48px 48px !important;
 }
+@media (max-width: 767px) {
+	html,
+	body {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+	html::-webkit-scrollbar,
+	body::-webkit-scrollbar {
+		display: none;
+	}
+}
 .full-section {
 	min-height: auto !important;
 	padding-top: clamp(4.5rem, 9vw, 8rem) !important;
@@ -47,10 +58,6 @@ body {
 	font-size: clamp(3rem, 7.6vw, 6.8rem);
 	line-height: 0.99;
 	letter-spacing: -0.075em;
-}
-#home h1::after {
-	content: ".";
-	color: var(--lime);
 }
 #home .count-up {
 	font-size: clamp(3.6rem, 7vw, 6.5rem);
@@ -206,7 +213,8 @@ footer {
 		min-height: auto !important;
 	}
 	#home h1 {
-		font-size: clamp(2.8rem, 13vw, 4.6rem);
+		max-width: 100%;
+		font-size: clamp(1.75rem, 9.5vw, 3.6rem);
 	}
 	.full-section {
 		padding-top: 4.5rem !important;
@@ -261,7 +269,7 @@ main > section.full-section::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	inset: 12% -12% auto auto;
+	inset: 12% 0 auto auto;
 	width: min(38vw, 440px);
 	aspect-ratio: 1;
 	border-radius: 50%;
@@ -393,6 +401,8 @@ section .section-divider {
 #achievements-marquee {
 	overflow-x: auto !important;
 	overflow-y: hidden !important;
+	padding-block: 12px;
+	margin-block: -12px;
 	scrollbar-width: none;
 	mask-image: linear-gradient(
 		90deg,
@@ -423,6 +433,9 @@ section .section-divider {
 	width: clamp(260px, 29vw, 330px) !important;
 	min-width: clamp(260px, 29vw, 330px) !important;
 	min-height: 210px !important;
+}
+#achievements-track .marquee-card:hover {
+	z-index: 1;
 }
 #achievements-prev,
 #achievements-next {
@@ -1550,7 +1563,7 @@ body.cursor-hover .cursor-ring {
 	height: 46px;
 	margin: -23px 0 0 -23px;
 }
-@media (hover: none), (pointer: coarse) {
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
 	.cursor-ring {
 		display: none !important;
 	}
@@ -1573,9 +1586,9 @@ body.cursor-hover .cursor-ring {
 #projects-marquee {
 	box-sizing: border-box !important;
 	padding: 14px 8px 20px !important;
-	margin: -14px -8px -20px !important;
-	width: calc(100% + 16px) !important;
-	max-width: calc(100% + 16px) !important;
+	margin: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
 	overflow-x: auto !important;
 	overflow-y: hidden !important;
 	scroll-padding-inline: 8px;

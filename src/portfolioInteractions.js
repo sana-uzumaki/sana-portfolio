@@ -294,14 +294,15 @@ export function initPortfolioInteractions() {
 
 		let raf = 0,
 			last = 0,
-			paused = false,
+			hoveredCard = false,
+			focused = false,
 			active = false;
 		const speed = 22;
 		function tick(now) {
 			if (!last) last = now;
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
-			if (!paused && active && !document.hidden) {
+			if (!hoveredCard && !focused && active && !document.hidden) {
 				const loopWidth = track.scrollWidth / 2;
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
@@ -312,7 +313,8 @@ export function initPortfolioInteractions() {
 			raf = requestAnimationFrame(tick);
 		}
 		function update() {
-			const shouldRun = active && !paused && !document.hidden;
+			const shouldRun =
+				active && !hoveredCard && !focused && !document.hidden;
 			if (shouldRun && !raf) {
 				last = 0;
 				raf = requestAnimationFrame(tick);
@@ -331,20 +333,22 @@ export function initPortfolioInteractions() {
 			{ threshold: 0.15 },
 		);
 		observer.observe(section);
-		viewport.addEventListener("mouseenter", () => {
-			paused = true;
-			update();
-		});
-		viewport.addEventListener("mouseleave", () => {
-			paused = false;
-			update();
+		Array.from(track.children).forEach((card) => {
+			card.addEventListener("mouseenter", () => {
+				hoveredCard = true;
+				update();
+			});
+			card.addEventListener("mouseleave", () => {
+				hoveredCard = false;
+				update();
+			});
 		});
 		viewport.addEventListener("focusin", () => {
-			paused = true;
+			focused = true;
 			update();
 		});
-		viewport.addEventListener("focusout", () => {
-			paused = false;
+		viewport.addEventListener("focusout", (event) => {
+			focused = viewport.contains(event.relatedTarget);
 			update();
 		});
 		document.addEventListener("visibilitychange", update);
@@ -536,7 +540,9 @@ export function initPortfolioInteractions() {
 }
 
 export function initCursorInteractions() {
-	const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+	const isTouch =
+		navigator.maxTouchPoints > 0 ||
+		window.matchMedia("(hover: none), (pointer: coarse)").matches;
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	if (isTouch || reduce) return;
 
