@@ -5,7 +5,7 @@ export default function Navbar() {
 		<>
 			<header
 				id='site-header'
-				className='sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant'>
+				className='sticky top-0 z-40 border-b border-outline-variant'>
 				<div
 					id='scroll-progress'
 					className='absolute top-0 left-0 right-0 h-1 bg-primary pointer-events-none'
@@ -41,7 +41,7 @@ export default function Navbar() {
 						<a
 							href={siteContent.resumeHref}
 							download
-							className='px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='macos-button px-gutter-md py-2 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
 							{siteContent.resumeLabel}
 						</a>
 					</div>
@@ -52,7 +52,7 @@ export default function Navbar() {
 						aria-label={siteContent.openNavigationLabel}
 						aria-expanded='false'
 						aria-controls='mobile-menu-overlay'
-						className='md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+						className='macos-button md:hidden inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
 						<span
 							className='material-symbols-outlined text-[22px]'
 							aria-hidden='true'>
@@ -75,7 +75,7 @@ export default function Navbar() {
 						id='mobile-menu-close'
 						type='button'
 						aria-label={siteContent.closeNavigationLabel}
-						className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+						className='macos-button inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
 						<span
 							className='material-symbols-outlined text-[22px]'
 							aria-hidden='true'>
@@ -101,7 +101,7 @@ export default function Navbar() {
 					<a
 						href={siteContent.resumeHref}
 						download
-						className='mobile-nav-link inline-flex items-center justify-center w-full py-3 rounded-md bg-primary text-on-primary font-label text-label-md'>
+						className='mobile-nav-link macos-button inline-flex items-center justify-center w-full py-3 font-label text-label-md'>
 						{siteContent.resumeLabel}
 					</a>
 				</div>
