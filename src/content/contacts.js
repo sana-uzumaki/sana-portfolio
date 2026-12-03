@@ -1,3 +1,7 @@
+import github from "../image/github.svg";
+import mail from "../image/mail.svg";
+import linkedin from "../image/linkedin.svg";
+
 export const contactsContent = {
 	eyebrow: "05 / Contact",
 	title: "Ready to build something great?",
@@ -8,19 +12,19 @@ export const contactsContent = {
 	socialLinks: [
 		{
 			label: "GitHub",
-			icon: "GitHub",
+			icon: github,
 			href: "https://github.com/sana-uzumaki",
 			external: true,
 		},
 		{
 			label: "LinkedIn",
-			icon: "LinkedIn",
+			icon: linkedin,
 			href: "___LINKEDIN_URL___",
 			external: true,
 		},
 		{
 			label: "Email",
-			icon: "Email",
+			icon: mail,
 			email: true,
 		},
 	],

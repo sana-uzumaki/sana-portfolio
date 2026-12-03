@@ -561,17 +561,32 @@ export function initPortfolioInteractions() {
 	});
 
 	const backToTopButton = document.getElementById("back-to-top");
+	const backToTopArrow = backToTopButton?.querySelector("svg");
+	const homeSection = document.getElementById("home");
 	function updateBackToTopButton() {
 		const shouldShow = window.scrollY > 0;
 
 		backToTopButton?.classList.toggle("is-visible", shouldShow);
 		if (!shouldShow && document.activeElement === backToTopButton)
 			backToTopButton.blur();
+
+		if (backToTopArrow && backToTopButton && homeSection) {
+			const homeRect = homeSection.getBoundingClientRect();
+			const buttonRect = backToTopButton.getBoundingClientRect();
+			const deltaX =
+				homeRect.left + homeRect.width / 2 - (buttonRect.left + buttonRect.width / 2);
+			const deltaY =
+				homeRect.top + homeRect.height / 2 - (buttonRect.top + buttonRect.height / 2);
+			const angle = (Math.atan2(deltaY, deltaX) * 180) / Math.PI + 90;
+
+			backToTopArrow.style.transform = `rotate(${angle}deg)`;
+		}
 	}
 
 	window.addEventListener("scroll", updateBackToTopButton, {
 		passive: true,
 	});
+	window.addEventListener("resize", updateBackToTopButton);
 	updateBackToTopButton();
 
 	backToTopButton?.addEventListener("click", () => {

@@ -500,7 +500,8 @@ section .section-divider {
 		#000 96%,
 		transparent
 	) !important;
-	overscroll-behavior: contain;
+	overscroll-behavior-x: contain;
+	overscroll-behavior-y: auto;
 }
 #achievements-track {
 	display: flex !important;
@@ -829,7 +830,8 @@ button {
 	overflow-x: auto !important;
 	overflow-y: hidden !important;
 	scrollbar-width: none;
-	overscroll-behavior: contain;
+	overscroll-behavior-x: contain;
+	overscroll-behavior-y: auto;
 	mask-image: linear-gradient(
 		90deg,
 		transparent,
@@ -1285,7 +1287,7 @@ main > section .flex {
 	padding: 0.7rem 1.1rem;
 }
 #contact .contact-link:hover {
-	transform: translateY(-2px);
+	transform: translateY(-3px);
 }
 @media (max-width: 767px) {
 	main > section > .max-w-\[1100px\] {
@@ -1571,26 +1573,26 @@ main > section > .max-w-\[1100px\] {
 	}
 }
 
-/* Bigger social buttons: 56px base, 64px on desktop. Larger icons too. */
+/* Compact social buttons with proportionally sized icons. */
 #contact .contact-links {
 	display: flex !important;
 	flex-flow: row nowrap !important;
 	align-items: center !important;
 	justify-content: flex-start !important;
-	gap: 12px !important;
+	gap: 10px !important;
 	width: max-content !important;
 	max-width: 100% !important;
 }
 #contact .contact-link.contact-icon-button {
 	box-sizing: border-box !important;
 	display: inline-flex !important;
-	flex: 0 0 56px !important;
-	width: 56px !important;
-	height: 56px !important;
-	min-width: 56px !important;
-	min-height: 56px !important;
-	max-width: 56px !important;
-	max-height: 56px !important;
+	flex: 0 0 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	min-width: 44px !important;
+	min-height: 44px !important;
+	max-width: 44px !important;
+	max-height: 44px !important;
 	padding: 0 !important;
 	margin: 0 !important;
 	align-items: center !important;
@@ -1607,10 +1609,13 @@ main > section > .max-w-\[1100px\] {
 		color 0.16s ease,
 		background-color 0.16s ease !important;
 }
-#contact .contact-link.contact-icon-button svg {
+#contact .contact-link.contact-icon-button svg,
+#contact .contact-link.contact-icon-button img {
 	display: block !important;
-	width: 28px !important;
-	height: 28px !important;
+	width: 22px !important;
+	height: 22px !important;
+}
+#contact .contact-link.contact-icon-button svg {
 	fill: currentColor !important;
 }
 #contact .contact-link.contact-icon-button:hover {
@@ -1630,21 +1635,22 @@ main > section > .max-w-\[1100px\] {
 }
 @media (min-width: 768px) {
 	#contact .contact-links {
-		gap: 14px !important;
+		gap: 12px !important;
 	}
 	#contact .contact-link.contact-icon-button {
-		flex: 0 0 64px !important;
-		width: 64px !important;
-		height: 64px !important;
-		min-width: 64px !important;
-		min-height: 64px !important;
-		max-width: 64px !important;
-		max-height: 64px !important;
-		border-radius: 12px !important;
+		flex: 0 0 48px !important;
+		width: 48px !important;
+		height: 48px !important;
+		min-width: 48px !important;
+		min-height: 48px !important;
+		max-width: 48px !important;
+		max-height: 48px !important;
+		border-radius: 10px !important;
 	}
-	#contact .contact-link.contact-icon-button svg {
-		width: 32px !important;
-		height: 32px !important;
+	#contact .contact-link.contact-icon-button svg,
+	#contact .contact-link.contact-icon-button img {
+		width: 24px !important;
+		height: 24px !important;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
