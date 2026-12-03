@@ -148,7 +148,7 @@ body {
 }
 @media (max-width: 767px) {
 	.back-to-top-button {
-		bottom: -2px !important;
+		bottom: 1rem !important;
 		right: 1rem !important;
 		width: 48px !important;
 		height: 48px !important;
