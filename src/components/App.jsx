@@ -1,7 +1,7 @@
 import { useEffect } from "react";
+import Lenis from "lenis";
 
 import Navbar from "./navbar.jsx";
-import PageLoader from "./PageLoader.jsx";
 import CursorRing from "./CursorRing.jsx";
 import Hero from "./Hero.jsx";
 import About from "./About.jsx";
@@ -18,13 +18,20 @@ import {
 
 export default function App() {
 	useEffect(() => {
-		initPortfolioInteractions();
+		const lenis = new Lenis({
+			autoRaf: true,
+			anchors: true,
+			syncTouch: true,
+			respectReducedMotion: true,
+		});
+		initPortfolioInteractions(lenis);
 		initCursorInteractions();
+
+		return () => lenis.destroy();
 	}, []);
 
 	return (
 		<>
-			<PageLoader />
 			<CursorRing />
 
 			<div className='min-h-screen flex flex-col'>

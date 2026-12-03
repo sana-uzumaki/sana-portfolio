@@ -155,6 +155,7 @@ export default function Achievements() {
 
 				<div
 					id='achievements-marquee'
+					data-lenis-prevent-touch
 					tabIndex='0'
 					aria-label={achievementsContent.listLabel}
 					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md'

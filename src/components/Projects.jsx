@@ -109,6 +109,7 @@ export default function Projects() {
 
 				<div
 					id='projects-marquee'
+					data-lenis-prevent-touch
 					tabIndex='0'
 					aria-label={projectsContent.listLabel}
 					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md'
