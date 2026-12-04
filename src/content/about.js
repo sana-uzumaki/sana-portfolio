@@ -5,22 +5,44 @@ export const aboutContent = {
 		"I learn by making things, breaking them, and improving them. My focus is to turn solid fundamentals into useful, polished web experiences.",
 	features: [
 		{
-			title: "Build",
-			subtitle: "Turn ideas into products",
+			category: "01 / FEATURED MODULE",
+			icon: "✳",
+			title: "Design with purpose. Build with precision.",
+			subtitle: "Swiss modular framework",
 			description:
-				"I build responsive interfaces and web applications with React, Tailwind CSS, and JavaScript, paying attention to usability and clean structure.",
+				"Every element has a defined role. Every space has a reason. A cohesive system built around clarity, consistency and usability.",
 		},
 		{
-			title: "Learn",
-			subtitle: "Strengthen the foundations",
+			category: "02 / GRID",
+			icon: "⌗",
+			title: "Mathematical alignment.",
+			subtitle: "Responsive structure",
 			description:
-				"I keep developing my frontend and backend fundamentals by experimenting, building projects, and learning from what does not work.",
+				"A strict modular grid that maintains visual balance across every breakpoint.",
 		},
 		{
-			title: "Solve",
-			subtitle: "Think beyond the first answer",
+			category: "03 / TYPOGRAPHY",
+			icon: "Aa",
+			title: "Less noise. More meaning.",
+			subtitle: "Inter / Type system",
 			description:
-				"Regular Data Structures & Algorithms practice on LeetCode helps me sharpen problem-solving, consistency, and analytical thinking.",
+				"Neutral typography with deliberate scale, hierarchy and spacing.",
+		},
+		{
+			category: "04 / PHILOSOPHY",
+			icon: "↗",
+			title: "Build. Learn. Improve.",
+			subtitle: "Continuous development",
+			description:
+				"A continuous process of creating meaningful experiences, understanding what works and refining every detail.",
+		},
+		{
+			category: "05 / VISUAL LANGUAGE",
+			icon: "◈",
+			title: "Consistency is the foundation.",
+			subtitle: "Visual consistency",
+			description:
+				"Monochromatic surfaces, precise borders and one meaningful accent colour.",
 		},
 	],
 	footnote: "Currently studying Computer Science & Engineering · 2nd year",

@@ -1,6 +1,17 @@
+import { useState } from "react";
+
 import { aboutContent } from "../content/about.js";
 
 export default function About() {
+	const [activeCard, setActiveCard] = useState(0);
+	const orderedFeatures = aboutContent.features
+		.map((feature, index) => ({ feature, index }))
+		.sort((first, second) => {
+			if (first.index === activeCard) return -1;
+			if (second.index === activeCard) return 1;
+			return 0;
+		});
+
 	return (
 		<section
 			id='about'
@@ -25,27 +36,52 @@ export default function About() {
 						style={{ "--stagger": "40ms" }}>
 						{aboutContent.intro}
 					</p>
-					<div className='about-interactive-grid grid grid-cols-1 md:grid-cols-3 gap-3'>
-						{aboutContent.features.map((feature, index) => (
-							<details
-								className='about-detail reveal'
-								style={{ "--stagger": `${80 + index * 40}ms` }}
-								open={index === 0}
+					<div className='about-bento-grid has-active'>
+						{orderedFeatures.map(({ feature, index }, position) => (
+							<article
+								className={`about-bento-card ${
+									activeCard === index
+										? "about-bento-card--feature is-active"
+										: position >= 3
+											? "about-bento-card--medium"
+											: "about-bento-card--small"
+								}`}
 								key={feature.title}>
-								<summary>
-									<span className='about-index'>
-										{String(index + 1).padStart(2, "0")}
-									</span>
-									<span>
-										<strong>{feature.title}</strong>
-										<small>{feature.subtitle}</small>
-									</span>
-									<span className='about-plus' aria-hidden='true'>
-										+
-									</span>
-								</summary>
-								<p>{feature.description}</p>
-							</details>
+								<details open={activeCard === index}>
+									<summary
+										aria-expanded={activeCard === index}
+										onClick={(event) => {
+											event.preventDefault();
+											setActiveCard(index);
+										}}>
+										<span className='about-bento-number' aria-hidden='true'>
+											{String(index + 1).padStart(2, "0")}
+										</span>
+										<span className='about-bento-top'>
+											<span className='about-bento-category'>
+												{feature.category}
+											</span>
+											<span className='about-bento-icon' aria-hidden='true'>
+												{feature.icon}
+											</span>
+										</span>
+										<span className='about-bento-bottom'>
+											<strong className='about-bento-title'>
+												{feature.title}
+											</strong>
+											<span className='about-bento-subtitle'>
+												{feature.subtitle}
+											</span>
+										</span>
+										<span className='about-bento-indicator' aria-hidden='true'>
+											{activeCard === index ? "×" : "+"}
+										</span>
+									</summary>
+									<p className='about-bento-description'>
+										{feature.description}
+									</p>
+								</details>
+							</article>
 						))}
 					</div>
 					<div

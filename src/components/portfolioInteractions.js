@@ -1,5 +1,26 @@
 import { contactsContent } from "../content/contacts.js";
 
+function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
+	const card = track.querySelector(".marquee-card");
+	if (!card) return;
+
+	const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+	const distance = card.getBoundingClientRect().width + gap;
+	if (track.dataset.looped === "true") {
+		const loopWidth = track.scrollWidth / 2;
+		if (direction < 0 && viewport.scrollLeft < distance) {
+			viewport.scrollLeft += loopWidth;
+		} else if (direction > 0 && viewport.scrollLeft + distance >= loopWidth) {
+			viewport.scrollLeft -= loopWidth;
+		}
+	}
+
+	viewport.scrollBy({
+		left: direction * distance,
+		behavior: reducedMotion ? "auto" : "smooth",
+	});
+}
+
 export function initPortfolioInteractions(lenis) {
 	const reducedMotion =
 		window.matchMedia &&
@@ -127,37 +148,29 @@ export function initPortfolioInteractions(lenis) {
 		const next = document.getElementById("projects-next");
 		if (!viewport || !track || !section) return;
 		const originals = Array.from(track.children);
-		prev?.addEventListener("click", () =>
-			viewport.scrollBy({
-				left: -300,
-				behavior: reducedMotion ? "auto" : "smooth",
-			}),
-		);
-		next?.addEventListener("click", () =>
-			viewport.scrollBy({
-				left: 300,
-				behavior: reducedMotion ? "auto" : "smooth",
-			}),
-		);
-		if (originals.length < 2 || reducedMotion) return;
-		originals.forEach((card) => {
-			const clone = card.cloneNode(true);
-			clone.setAttribute("aria-hidden", "true");
-			clone
-				.querySelectorAll("a,button,[tabindex]")
-				.forEach((el) => el.setAttribute("tabindex", "-1"));
-			track.appendChild(clone);
-		});
+		if (originals.length > 1) {
+			originals.forEach((card) => {
+				const clone = card.cloneNode(true);
+				clone.setAttribute("aria-hidden", "true");
+				clone
+					.querySelectorAll("a,button,[tabindex]")
+					.forEach((el) => el.setAttribute("tabindex", "-1"));
+				track.appendChild(clone);
+			});
+			track.dataset.looped = "true";
+		}
 		let raf = 0,
 			last = 0,
 			paused = false,
+			manualScroll = false,
 			active = false;
+		let controlTimeout;
 		const speed = 18;
 		function tick(now) {
 			if (!last) last = now;
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
-			if (active && !paused && !document.hidden) {
+			if (active && !paused && !manualScroll && !document.hidden) {
 				const loopWidth = track.scrollWidth / 2;
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
@@ -168,7 +181,7 @@ export function initPortfolioInteractions(lenis) {
 			raf = requestAnimationFrame(tick);
 		}
 		function update() {
-			const run = active && !paused && !document.hidden;
+			const run = active && !paused && !manualScroll && !document.hidden;
 			if (run && !raf) {
 				last = 0;
 				raf = requestAnimationFrame(tick);
@@ -178,6 +191,25 @@ export function initPortfolioInteractions(lenis) {
 				last = 0;
 			}
 		}
+		function move(direction) {
+			manualScroll = true;
+			update();
+			scrollMarqueeByCard(viewport, track, direction, reducedMotion);
+			clearTimeout(controlTimeout);
+			if (reducedMotion) {
+				manualScroll = false;
+				update();
+			} else {
+				controlTimeout = setTimeout(() => {
+					manualScroll = false;
+					update();
+				}, 700);
+			}
+		}
+		prev?.addEventListener("click", () => move(-1));
+		next?.addEventListener("click", () => move(1));
+		if (originals.length < 2 || reducedMotion) return;
+
 		const observer = new IntersectionObserver(
 			(entries) => {
 				active = entries.some((entry) => entry.isIntersecting);
@@ -210,37 +242,29 @@ export function initPortfolioInteractions(lenis) {
 		const section = document.getElementById("achievements");
 		const prev = document.getElementById("achievements-prev");
 		const next = document.getElementById("achievements-next");
-		if (!viewport || !track || !section || reducedMotion) return;
+		if (!viewport || !track || !section) return;
 
 		const originals = Array.from(track.children);
-		originals.forEach((card) => {
-			const clone = card.cloneNode(true);
-			clone.setAttribute("aria-hidden", "true");
-			clone
-				.querySelectorAll("a,button,[tabindex]")
-				.forEach((el) => el.setAttribute("tabindex", "-1"));
-			track.appendChild(clone);
-		});
-
-		prev?.addEventListener("click", () =>
-			viewport.scrollBy({
-				left: -300,
-				behavior: reducedMotion ? "auto" : "smooth",
-			}),
-		);
-		next?.addEventListener("click", () =>
-			viewport.scrollBy({
-				left: 300,
-				behavior: reducedMotion ? "auto" : "smooth",
-			}),
-		);
+		if (originals.length > 1) {
+			originals.forEach((card) => {
+				const clone = card.cloneNode(true);
+				clone.setAttribute("aria-hidden", "true");
+				clone
+					.querySelectorAll("a,button,[tabindex]")
+					.forEach((el) => el.setAttribute("tabindex", "-1"));
+				track.appendChild(clone);
+			});
+			track.dataset.looped = "true";
+		}
 
 		let raf = 0,
 			last = 0,
 			hoveredCard = false,
 			focused = false,
 			pointerActive = false,
+			manualScroll = false,
 			active = false;
+		let controlTimeout;
 		const speed = 22;
 		function tick(now) {
 			if (!last) last = now;
@@ -250,6 +274,7 @@ export function initPortfolioInteractions(lenis) {
 				!hoveredCard &&
 				!focused &&
 				!pointerActive &&
+				!manualScroll &&
 				active &&
 				!document.hidden
 			) {
@@ -268,6 +293,7 @@ export function initPortfolioInteractions(lenis) {
 				!hoveredCard &&
 				!focused &&
 				!pointerActive &&
+				!manualScroll &&
 				!document.hidden;
 			if (shouldRun && !raf) {
 				last = 0;
@@ -279,6 +305,25 @@ export function initPortfolioInteractions(lenis) {
 				last = 0;
 			}
 		}
+		function move(direction) {
+			manualScroll = true;
+			update();
+			scrollMarqueeByCard(viewport, track, direction, reducedMotion);
+			clearTimeout(controlTimeout);
+			if (reducedMotion) {
+				manualScroll = false;
+				update();
+			} else {
+				controlTimeout = setTimeout(() => {
+					manualScroll = false;
+					update();
+				}, 700);
+			}
+		}
+		prev?.addEventListener("click", () => move(-1));
+		next?.addEventListener("click", () => move(1));
+		if (originals.length < 2 || reducedMotion) return;
+
 		const observer = new IntersectionObserver(
 			(entries) => {
 				active = entries.some((entry) => entry.isIntersecting);
