@@ -61,7 +61,7 @@ function AchievementCard({ achievement, index }) {
 				{achievementIcons[achievement.icon]}
 			</span>
 			<div className='flex flex-col gap-gutter-sm'>
-				<span className='font-mono text-mono-sm text-primary uppercase tracking-[0.18em]'>
+				<span className='font-mono text-mono-sm text-secondary uppercase tracking-[0.18em]'>
 					{achievement.label}
 				</span>
 				<h3 className='mt-1.5 font-headline text-headline-sm text-on-surface'>
@@ -87,7 +87,7 @@ export default function Achievements() {
 					className='flex flex-wrap items-end justify-between gap-gutter-md reveal'
 					style={{ "--stagger": "0ms" }}>
 					<div className='flex flex-col gap-gutter-sm'>
-						<span className='font-mono text-mono-sm text-primary tracking-widest uppercase'>
+						<span className='font-mono text-mono-sm text-secondary tracking-widest uppercase'>
 							{achievementsContent.eyebrow}
 						</span>
 						<h2 className='font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface'>
@@ -100,7 +100,7 @@ export default function Achievements() {
 										<span
 											className={`font-semibold tabular-nums count-up ${
 												item.highlight
-													? "text-primary"
+													? "text-secondary"
 													: "text-on-surface"
 											}`}
 											data-target={item.target}
@@ -112,7 +112,7 @@ export default function Achievements() {
 											href={item.href}
 											target='_blank'
 											rel='noopener noreferrer'
-											className='text-primary hover:underline'>
+											className='text-secondary hover:underline'>
 											{item.label}
 										</a>
 									) : (
@@ -132,7 +132,7 @@ export default function Achievements() {
 							id='achievements-prev'
 							type='button'
 							aria-label={achievementsContent.previousLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							<span
 								className='material-symbols-outlined text-[20px]'
 								aria-hidden='true'>
@@ -143,7 +143,7 @@ export default function Achievements() {
 							id='achievements-next'
 							type='button'
 							aria-label={achievementsContent.nextLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							<span
 								className='material-symbols-outlined text-[20px]'
 								aria-hidden='true'>
@@ -158,7 +158,7 @@ export default function Achievements() {
 					data-lenis-prevent-touch
 					tabIndex='0'
 					aria-label={achievementsContent.listLabel}
-					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md'
+					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md'
 					style={{ "--stagger": "60ms" }}>
 					<div id='achievements-track' className='flex gap-gutter-lg w-max'>
 						{achievementsContent.items.map((achievement, index) => (

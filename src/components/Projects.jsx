@@ -73,7 +73,7 @@ export default function Projects() {
 					className='flex flex-wrap items-end justify-between gap-gutter-md reveal'
 					style={{ "--stagger": "0ms" }}>
 					<div className='flex flex-col gap-gutter-sm'>
-						<span className='font-mono text-mono-sm text-primary tracking-widest uppercase'>
+						<span className='font-mono text-mono-sm text-secondary tracking-widest uppercase'>
 							{projectsContent.eyebrow}
 						</span>
 						<h2 className='font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface'>
@@ -86,7 +86,7 @@ export default function Projects() {
 							id='projects-prev'
 							type='button'
 							aria-label={projectsContent.previousLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							<span
 								className='material-symbols-outlined text-[20px]'
 								aria-hidden='true'>
@@ -97,7 +97,7 @@ export default function Projects() {
 							id='projects-next'
 							type='button'
 							aria-label={projectsContent.nextLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							<span
 								className='material-symbols-outlined text-[20px]'
 								aria-hidden='true'>
@@ -112,7 +112,7 @@ export default function Projects() {
 					data-lenis-prevent-touch
 					tabIndex='0'
 					aria-label={projectsContent.listLabel}
-					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md'
+					className='reveal marquee-viewport marquee-mask overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md'
 					style={{ "--stagger": "60ms" }}>
 					<div id='projects-track' className='flex gap-gutter-lg w-max'>
 						{projectsContent.items.map((project, index) => (

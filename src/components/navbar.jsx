@@ -8,13 +8,13 @@ export default function Navbar() {
 				className='sticky top-0 z-40 border-b border-outline-variant'>
 				<div
 					id='scroll-progress'
-					className='absolute top-0 left-0 right-0 h-1 bg-primary pointer-events-none'
+					className='absolute top-0 left-0 right-0 h-1 bg-secondary pointer-events-none'
 					aria-hidden='true'></div>
 
 				<div className='max-w-[1100px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md'>
 					<a
 						href='#home'
-						className='font-mono text-mono-md tracking-wider text-on-surface hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm'>
+						className='font-mono text-mono-md tracking-wider text-on-surface hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm'>
 						{siteContent.name}
 					</a>
 
@@ -26,10 +26,10 @@ export default function Navbar() {
 								href={`#${item.id}`}
 								data-nav-link={item.id}
 								aria-current={index === 0 ? "true" : undefined}
-								className={`nav-link font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm ${
+								className={`nav-link font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm ${
 									index === 0
-										? "text-primary"
-										: "text-on-surface-variant hover:text-primary"
+										? "text-secondary"
+										: "text-on-surface-variant hover:text-secondary"
 								}`}
 								key={item.id}>
 								{item.label}
@@ -41,7 +41,7 @@ export default function Navbar() {
 						<a
 							href={siteContent.resumeHref}
 							download
-							className='macos-button px-gutter-md py-2 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='macos-button px-gutter-md py-2 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							{siteContent.resumeLabel}
 						</a>
 					</div>
@@ -52,7 +52,7 @@ export default function Navbar() {
 						aria-label={siteContent.openNavigationLabel}
 						aria-expanded='false'
 						aria-controls='mobile-menu-overlay'
-						className='macos-button md:hidden inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+						className='macos-button md:hidden inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 						<span
 							className='material-symbols-outlined text-[22px]'
 							aria-hidden='true'>
@@ -75,7 +75,7 @@ export default function Navbar() {
 						id='mobile-menu-close'
 						type='button'
 						aria-label={siteContent.closeNavigationLabel}
-						className='macos-button inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+						className='macos-button inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 						<span
 							className='material-symbols-outlined text-[22px]'
 							aria-hidden='true'>
@@ -90,7 +90,7 @@ export default function Navbar() {
 					{navigationItems.map((item) => (
 						<a
 							href={`#${item.id}`}
-							className='mobile-nav-link font-headline text-headline-lg-mobile text-on-surface hover:text-primary'
+							className='mobile-nav-link font-headline text-headline-lg-mobile text-on-surface hover:text-secondary'
 							key={item.id}>
 							{item.label}
 						</a>

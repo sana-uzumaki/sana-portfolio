@@ -102,7 +102,7 @@ export function initPortfolioInteractions(lenis) {
 
 						navLinks.forEach((link) => {
 							const active = link.dataset.navLink === activeId;
-							link.classList.toggle("text-primary", active);
+							link.classList.toggle("text-secondary", active);
 							link.classList.toggle("text-on-surface-variant", !active);
 							if (active) link.setAttribute("aria-current", "true");
 							else link.removeAttribute("aria-current");
@@ -390,8 +390,8 @@ export function initPortfolioInteractions(lenis) {
 			const active = t === tab;
 			t.setAttribute("aria-selected", active ? "true" : "false");
 			t.setAttribute("tabindex", active ? "0" : "-1");
-			t.classList.toggle("bg-primary", active);
-			t.classList.toggle("text-on-primary", active);
+			t.classList.toggle("bg-secondary", active);
+			t.classList.toggle("text-on-secondary", active);
 			t.classList.toggle("bg-surface-container-low", !active);
 			t.classList.toggle("border", !active);
 			t.classList.toggle("border-outline-variant", !active);

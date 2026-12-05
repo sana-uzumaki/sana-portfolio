@@ -13,7 +13,7 @@ export default function Footer() {
 					type='button'
 					aria-label={footerContent.backToTopLabel}
 					title={footerContent.backToTopLabel}
-					className='back-to-top-button macos-button grid place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+					className='back-to-top-button macos-button grid place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 					<svg
 						viewBox='0 0 24 24'
 						fill='none'

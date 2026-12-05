@@ -34,13 +34,13 @@ export default function Hero() {
 						style={{ "--stagger": "180ms" }}>
 						<a
 							href={heroContent.projectsButtonHref}
-							className='px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='px-gutter-lg py-3 rounded-md bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							{heroContent.projectsButtonText}
 						</a>
 						<a
 							href={siteContent.resumeHref}
 							download
-							className='px-gutter-lg py-3 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+							className='px-gutter-lg py-3 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							{siteContent.resumeLabel}
 						</a>
 					</div>
@@ -50,7 +50,7 @@ export default function Hero() {
 					className='lg:col-span-4 reveal flex flex-col gap-gutter-sm lg:items-end'
 					style={{ "--stagger": "240ms" }}>
 					<span
-						className='font-display text-display-lg text-primary tabular-nums count-up'
+						className='font-display text-display-lg text-secondary tabular-nums count-up'
 						data-target={heroContent.leetcodeProblemsSolved}
 						data-suffix='+'>
 						{`${heroContent.leetcodeProblemsSolved}+`}
@@ -59,7 +59,7 @@ export default function Hero() {
 						{heroContent.leetcodeLabel}
 					</span>
 					<div
-						className='w-24 h-1 bg-primary rounded-full mt-1'
+						className='w-24 h-1 rounded-full mt-1 bg-gradient-to-r from-secondary to-tertiary'
 						aria-hidden='true'></div>
 				</div>
 			</div>

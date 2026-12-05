@@ -13,7 +13,7 @@ export default function Skills() {
 				<div
 					className='lg:col-span-4 flex flex-col gap-gutter-sm reveal'
 					style={{ "--stagger": "0ms" }}>
-					<span className='font-mono text-mono-sm text-primary tracking-widest uppercase'>
+					<span className='font-mono text-mono-sm text-secondary tracking-widest uppercase'>
 						{skillsContent.eyebrow}
 					</span>
 					<h2 className='font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface'>
@@ -40,10 +40,10 @@ export default function Skills() {
 									aria-controls='skills-grid'
 									tabIndex={isDefault ? "0" : "-1"}
 									data-skill-filter={category.id}
-									className={`skill-tab px-gutter-md py-2 rounded-md font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+									className={`skill-tab px-gutter-md py-2 rounded-md font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
 										isDefault
-											? "bg-primary text-on-primary"
-											: "bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary"
+											? "bg-secondary text-on-secondary"
+											: "bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-secondary"
 									}`}
 									key={category.id}>
 									{category.label}
@@ -60,7 +60,7 @@ export default function Skills() {
 						{skillsContent.skills.map((skill) => (
 							<span
 								data-skill-group={skill.category}
-								className='skill-chip px-gutter-md py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors font-body text-body-md text-on-surface'
+								className='skill-chip px-gutter-md py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-secondary transition-colors font-body text-body-md text-on-surface'
 								key={skill.name}>
 								{skill.name}
 							</span>

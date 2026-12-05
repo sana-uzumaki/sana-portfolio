@@ -15,7 +15,7 @@ function ContactField({ field }) {
 					rows={field.rows}
 					required
 					placeholder={field.placeholder}
-					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none'></textarea>
+					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none'></textarea>
 			) : (
 				<input
 					id={field.id}
@@ -24,7 +24,7 @@ function ContactField({ field }) {
 					required
 					maxLength={field.maxLength}
 					placeholder={field.placeholder}
-					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none'
+					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none'
 				/>
 			)}
 			<span
@@ -52,7 +52,7 @@ export default function Contacts() {
 					style={{ "--stagger": "0ms" }}>
 					<div className='lg:col-span-5 flex flex-col justify-between gap-gutter-lg'>
 						<div className='flex flex-col gap-gutter-sm'>
-							<span className='font-mono text-mono-sm text-primary tracking-widest uppercase'>
+							<span className='font-mono text-mono-sm text-secondary tracking-widest uppercase'>
 								{contactsContent.eyebrow}
 							</span>
 							<h2 className='font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface'>
@@ -117,14 +117,14 @@ export default function Contacts() {
 
 							<div
 								id={formContent.submitErrorId}
-								className='hidden p-3 rounded-md bg-surface-container-lowest border border-error text-error font-body text-body-md'
+								className='hidden p-3 rounded-md bg-tertiary/20 border border-tertiary text-on-surface font-body text-body-md'
 								role='alert'></div>
 
 							<div>
 								<button
 									id='contact-submit'
 									type='submit'
-									className='px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'>
+									className='px-gutter-lg py-3 rounded-md bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-container transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 									<span id='submit-label'>{formContent.submitLabel}</span>
 								</button>
 							</div>
@@ -133,7 +133,7 @@ export default function Contacts() {
 						<div
 							id='contact-success'
 							className='hidden flex-col items-start gap-gutter-md'>
-							<span className='font-mono text-mono-sm text-primary uppercase'>
+							<span className='font-mono text-mono-sm text-secondary uppercase'>
 								{formContent.success.eyebrow}
 							</span>
 							<h3 className='font-headline text-headline-sm text-on-surface'>
@@ -145,7 +145,7 @@ export default function Contacts() {
 							<button
 								id='contact-reset'
 								type='button'
-								className='px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-primary'>
+								className='px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-secondary'>
 								{formContent.success.resetLabel}
 							</button>
 						</div>
