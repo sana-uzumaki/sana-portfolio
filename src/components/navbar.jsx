@@ -6,7 +6,7 @@ export default function Navbar() {
 		<>
 			<header
 				id='site-header'
-				className='sticky top-0 z-40 border-b border-outline-variant'>
+				className='sticky top-0 z-40 border-b border-outline-variant' data-site-header>
 				<div
 					id='scroll-progress'
 					className='absolute top-0 left-0 right-0 h-1 bg-secondary pointer-events-none'
@@ -15,30 +15,26 @@ export default function Navbar() {
 				<div className='max-w-[1100px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md'>
 					<a
 						href='#home'
-						className='font-mono text-mono-md tracking-wider text-on-surface hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm'>
+						className='site-brand font-mono text-mono-md tracking-wider text-on-surface hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm'>
 						{siteContent.name}
 					</a>
 
-					<nav
-						aria-label={siteContent.primaryNavigationLabel}
-						className='hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg'>
-						{navigationItems.map((item, index) => (
-							<a
-								href={`#${item.id}`}
-								data-nav-link={item.id}
-								aria-current={index === 0 ? "true" : undefined}
-								className={`nav-link font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm ${
-									index === 0
-										? "text-secondary"
-										: "text-on-surface-variant hover:text-secondary"
-								}`}
-								key={item.id}>
-								{item.label}
-							</a>
-						))}
-					</nav>
+					<div className='desktop-nav-pill hidden md:flex items-center gap-1'>
+						<nav
+							aria-label={siteContent.primaryNavigationLabel}
+							className='flex items-center gap-1'>
+							{navigationItems.map((item, index) => (
+								<a
+									href={`#${item.id}`}
+									data-nav-link={item.id}
+									aria-current={index === 0 ? "true" : undefined}
+									className='nav-link font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+									key={item.id}>
+									{item.label}
+								</a>
+							))}
+						</nav>
 
-					<div className='hidden md:flex shrink-0 items-center'>
 						<a
 							href={siteContent.resumeHref}
 							download
