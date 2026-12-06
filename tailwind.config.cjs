@@ -51,12 +51,12 @@ module.exports = {
 				"page-margin": "24px",
 			},
 			fontFamily: {
-				display: ['"Red Hat Text"', "sans-serif"],
-				headline: ['"Red Hat Text"', "sans-serif"],
-				title: ['"Instrument Sans"', "sans-serif"],
-				body: ['"Instrument Sans"', "sans-serif"],
-				label: ['"Instrument Sans"', "sans-serif"],
-				mono: ['"Red Hat Mono"', "monospace"],
+				display: ["var(--font-display)"],
+				headline: ["var(--font-display)"],
+				title: ["var(--font-sans)"],
+				body: ["var(--font-sans)"],
+				label: ["var(--font-sans)"],
+				mono: ["var(--font-mono)"],
 			},
 			fontSize: {
 				"display-lg": [
