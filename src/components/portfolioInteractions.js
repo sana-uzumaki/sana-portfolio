@@ -87,6 +87,17 @@ export function initPortfolioInteractions(lenis) {
 	const navLinks = document.querySelectorAll(".nav-link");
 	const progressBar = document.getElementById("scroll-progress");
 
+	// Desktop-only navbar state; the existing mobile header/menu is not restyled.
+	const siteHeader = document.getElementById("site-header");
+	const desktopNavbarQuery = window.matchMedia("(min-width: 768px)");
+	const heroForNavbar = document.getElementById("home");
+	if (siteHeader && heroForNavbar && desktopNavbarQuery.matches && "IntersectionObserver" in window) {
+		const desktopHeroObserver = createObserver(([entry]) => {
+			siteHeader.classList.toggle("is-past-hero", !entry.isIntersecting);
+		}, { threshold: 0 });
+		desktopHeroObserver.observe(heroForNavbar);
+	}
+
 	function startHero() {
 		document.getElementById("home")?.setAttribute("data-active", "true");
 		document.querySelectorAll("#home .count-up").forEach(animateCount);
