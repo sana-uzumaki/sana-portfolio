@@ -1998,9 +1998,9 @@ section h2 {
 		margin-left: 0.15rem;
 		padding: 0 1rem;
 		border-radius: 10px;
-		background: #202d2b;
-		border-color: #202d2b;
-		color: #fff;
+		background: var(--lime);
+		border-color: rgba(184, 243, 107, 0.72);
+		color: #14200e;
 		box-shadow: none;
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
