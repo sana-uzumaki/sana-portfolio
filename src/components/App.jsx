@@ -24,10 +24,14 @@ export default function App() {
 			syncTouch: true,
 			respectReducedMotion: true,
 		});
-		initPortfolioInteractions(lenis);
-		initCursorInteractions();
+		const cleanupInteractions = initPortfolioInteractions(lenis);
+		const cleanupCursor = initCursorInteractions();
 
-		return () => lenis.destroy();
+		return () => {
+			cleanupCursor();
+			cleanupInteractions();
+			lenis.destroy();
+		};
 	}, []);
 
 	return (

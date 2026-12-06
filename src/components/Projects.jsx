@@ -1,4 +1,5 @@
 import { projectsContent } from "../content/projects.js";
+import { ChevronLeftIcon, ChevronRightIcon } from "./Icons.jsx";
 
 function ProjectCard({ project, index }) {
 	return (
@@ -86,23 +87,15 @@ export default function Projects() {
 							id='projects-prev'
 							type='button'
 							aria-label={projectsContent.previousLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-							<span
-								className='material-symbols-outlined text-[20px]'
-								aria-hidden='true'>
-								chevron_left
-							</span>
+							className='inline-flex items-center justify-center w-11 h-11 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+							<ChevronLeftIcon className='h-5 w-5' />
 						</button>
 						<button
 							id='projects-next'
 							type='button'
 							aria-label={projectsContent.nextLabel}
-							className='inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-							<span
-								className='material-symbols-outlined text-[20px]'
-								aria-hidden='true'>
-								chevron_right
-							</span>
+							className='inline-flex items-center justify-center w-11 h-11 rounded-md border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+							<ChevronRightIcon className='h-5 w-5' />
 						</button>
 					</div>
 				</div>

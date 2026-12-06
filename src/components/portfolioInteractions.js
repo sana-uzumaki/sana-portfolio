@@ -22,9 +22,66 @@ function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 }
 
 export function initPortfolioInteractions(lenis) {
-	const reducedMotion =
-		window.matchMedia &&
-		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+	let reducedMotion = motionQuery.matches;
+	const controller = new AbortController();
+	const observers = new Set();
+	const animationFrames = new Set();
+	const timers = new Set();
+	const cleanupTasks = [];
+	const pendingRequests = new Set();
+	const motionChangeCallbacks = [];
+	let disposed = false;
+
+	function on(target, type, listener, options = {}) {
+		if (!target) return;
+		target.addEventListener(type, listener, {
+			...options,
+			signal: controller.signal,
+		});
+	}
+
+	function createObserver(callback, options) {
+		const observer = new IntersectionObserver(callback, options);
+		observers.add(observer);
+		return observer;
+	}
+
+	function requestFrame(callback) {
+		let frame;
+		frame = requestAnimationFrame((time) => {
+			animationFrames.delete(frame);
+			callback(time);
+		});
+		animationFrames.add(frame);
+		return frame;
+	}
+
+	function cancelFrame(frame) {
+		cancelAnimationFrame(frame);
+		animationFrames.delete(frame);
+	}
+
+	function scheduleTimeout(callback, delay) {
+		let timer;
+		timer = setTimeout(() => {
+			timers.delete(timer);
+			callback();
+		}, delay);
+		timers.add(timer);
+		return timer;
+	}
+
+	function clearScheduledTimeout(timer) {
+		clearTimeout(timer);
+		timers.delete(timer);
+	}
+
+	on(motionQuery, "change", (event) => {
+		reducedMotion = event.matches;
+		motionChangeCallbacks.forEach((update) => update());
+	});
+
 	const formContent = contactsContent.form;
 	const sections = Array.from(document.querySelectorAll("main > section[id]"));
 	const navLinks = document.querySelectorAll(".nav-link");
@@ -37,18 +94,38 @@ export function initPortfolioInteractions(lenis) {
 
 	startHero();
 
+	document.querySelectorAll("[data-cv-download]").forEach((link) => {
+		const label = link.querySelector("[data-cv-download-label]");
+		const idleLabel = label?.textContent?.trim() || "";
+		let resetTimer;
+
+		on(link, "click", () => {
+			if (resetTimer) clearScheduledTimeout(resetTimer);
+			link.classList.add("is-downloading");
+			link.setAttribute("aria-busy", "true");
+			if (label) label.textContent = "Starting...";
+
+			resetTimer = scheduleTimeout(() => {
+				link.classList.remove("is-downloading");
+				link.removeAttribute("aria-busy");
+				if (label) label.textContent = idleLabel;
+				resetTimer = undefined;
+			}, 1400);
+		});
+	});
+
 	const revealItems = document.querySelectorAll(".reveal");
 	let lastRevealScrollTop = window.scrollY || document.documentElement.scrollTop;
 	let revealScrollDirection = 1;
 	if ("IntersectionObserver" in window && !reducedMotion) {
-		const revealObserver = new IntersectionObserver(
+		const revealObserver = createObserver(
 			(entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
 						if (revealScrollDirection < 0) {
 							entry.target.classList.add("is-instant");
 							entry.target.classList.add("is-visible");
-							requestAnimationFrame(() =>
+							requestFrame(() =>
 								entry.target.classList.remove("is-instant"),
 							);
 						} else {
@@ -78,15 +155,19 @@ export function initPortfolioInteractions(lenis) {
 		el.dataset.animated = "true";
 		const start = performance.now();
 		function step(now) {
+			if (reducedMotion) {
+				el.textContent = target + suffix;
+				return;
+			}
 			const p = Math.min((now - start) / 650, 1);
 			el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target) + suffix;
-			if (p < 1) requestAnimationFrame(step);
+			if (p < 1) requestFrame(step);
 		}
-		requestAnimationFrame(step);
+		requestFrame(step);
 	}
 
 	if ("IntersectionObserver" in window) {
-		const observer = new IntersectionObserver(
+		const observer = createObserver(
 			(entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
@@ -117,7 +198,8 @@ export function initPortfolioInteractions(lenis) {
 	}
 
 	let scrollTicking = false;
-	window.addEventListener(
+	on(
+		window,
 		"scroll",
 		() => {
 			const currentScrollTop =
@@ -129,12 +211,13 @@ export function initPortfolioInteractions(lenis) {
 			}
 			if (scrollTicking) return;
 			scrollTicking = true;
-			requestAnimationFrame(() => {
+			requestFrame(() => {
 				scrollTicking = false;
 				const top = window.scrollY || document.documentElement.scrollTop;
 				const max = document.documentElement.scrollHeight - window.innerHeight;
 				if (progressBar)
 					progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, top / max)) : 0})`;
+				updateBackToTopButton();
 			});
 		},
 		{ passive: true },
@@ -148,10 +231,26 @@ export function initPortfolioInteractions(lenis) {
 		const next = document.getElementById("projects-next");
 		if (!viewport || !track || !section) return;
 		const originals = Array.from(track.children);
+		const clones = [];
 		if (originals.length > 1) {
 			originals.forEach((card) => {
 				const clone = card.cloneNode(true);
+				clones.push(clone);
 				clone.setAttribute("aria-hidden", "true");
+				clone
+					.querySelectorAll(".project-card-visual img")
+					.forEach((image) => {
+						image.addEventListener(
+							"error",
+							() => {
+								image
+									.closest(".project-card-visual")
+									?.classList.add("image-missing");
+								image.remove();
+							},
+							{ once: true, signal: controller.signal },
+						);
+					});
 				clone
 					.querySelectorAll("a,button,[tabindex]")
 					.forEach((el) => el.setAttribute("tabindex", "-1"));
@@ -159,6 +258,11 @@ export function initPortfolioInteractions(lenis) {
 			});
 			track.dataset.looped = "true";
 		}
+		cleanupTasks.push(() => {
+			clones.forEach((clone) => clone.remove());
+			delete track.dataset.looped;
+		});
+
 		let raf = 0,
 			last = 0,
 			paused = false,
@@ -170,7 +274,7 @@ export function initPortfolioInteractions(lenis) {
 			if (!last) last = now;
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
-			if (active && !paused && !manualScroll && !document.hidden) {
+			if (active && !paused && !manualScroll && !reducedMotion && !document.hidden) {
 				const loopWidth = track.scrollWidth / 2;
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
@@ -178,15 +282,16 @@ export function initPortfolioInteractions(lenis) {
 						viewport.scrollLeft -= loopWidth;
 				}
 			}
-			raf = requestAnimationFrame(tick);
+			raf = requestFrame(tick);
 		}
 		function update() {
-			const run = active && !paused && !manualScroll && !document.hidden;
+			const run =
+				active && !paused && !manualScroll && !reducedMotion && !document.hidden;
 			if (run && !raf) {
 				last = 0;
-				raf = requestAnimationFrame(tick);
+				raf = requestFrame(tick);
 			} else if (!run && raf) {
-				cancelAnimationFrame(raf);
+				cancelFrame(raf);
 				raf = 0;
 				last = 0;
 			}
@@ -195,22 +300,22 @@ export function initPortfolioInteractions(lenis) {
 			manualScroll = true;
 			update();
 			scrollMarqueeByCard(viewport, track, direction, reducedMotion);
-			clearTimeout(controlTimeout);
+			clearScheduledTimeout(controlTimeout);
 			if (reducedMotion) {
 				manualScroll = false;
 				update();
 			} else {
-				controlTimeout = setTimeout(() => {
+				controlTimeout = scheduleTimeout(() => {
 					manualScroll = false;
 					update();
 				}, 700);
 			}
 		}
-		prev?.addEventListener("click", () => move(-1));
-		next?.addEventListener("click", () => move(1));
-		if (originals.length < 2 || reducedMotion) return;
+		on(prev, "click", () => move(-1));
+		on(next, "click", () => move(1));
+		if (originals.length < 2) return;
 
-		const observer = new IntersectionObserver(
+		const observer = createObserver(
 			(entries) => {
 				active = entries.some((entry) => entry.isIntersecting);
 				update();
@@ -218,6 +323,7 @@ export function initPortfolioInteractions(lenis) {
 			{ threshold: 0.15 },
 		);
 		observer.observe(section);
+		motionChangeCallbacks.push(update);
 		const pause = () => {
 			paused = true;
 			update();
@@ -226,13 +332,13 @@ export function initPortfolioInteractions(lenis) {
 			paused = false;
 			update();
 		};
-		viewport.addEventListener("mouseenter", pause);
-		viewport.addEventListener("mouseleave", resume);
-		viewport.addEventListener("focusin", pause);
-		viewport.addEventListener("focusout", resume);
-		viewport.addEventListener("touchstart", pause, { passive: true });
-		viewport.addEventListener("touchend", resume, { passive: true });
-		document.addEventListener("visibilitychange", update);
+		on(viewport, "mouseenter", pause);
+		on(viewport, "mouseleave", resume);
+		on(viewport, "focusin", pause);
+		on(viewport, "focusout", resume);
+		on(viewport, "touchstart", pause, { passive: true });
+		on(viewport, "touchend", resume, { passive: true });
+		on(document, "visibilitychange", update);
 		update();
 	})();
 
@@ -245,9 +351,11 @@ export function initPortfolioInteractions(lenis) {
 		if (!viewport || !track || !section) return;
 
 		const originals = Array.from(track.children);
+		const clones = [];
 		if (originals.length > 1) {
 			originals.forEach((card) => {
 				const clone = card.cloneNode(true);
+				clones.push(clone);
 				clone.setAttribute("aria-hidden", "true");
 				clone
 					.querySelectorAll("a,button,[tabindex]")
@@ -256,6 +364,10 @@ export function initPortfolioInteractions(lenis) {
 			});
 			track.dataset.looped = "true";
 		}
+		cleanupTasks.push(() => {
+			clones.forEach((clone) => clone.remove());
+			delete track.dataset.looped;
+		});
 
 		let raf = 0,
 			last = 0,
@@ -275,6 +387,7 @@ export function initPortfolioInteractions(lenis) {
 				!focused &&
 				!pointerActive &&
 				!manualScroll &&
+				!reducedMotion &&
 				active &&
 				!document.hidden
 			) {
@@ -285,7 +398,7 @@ export function initPortfolioInteractions(lenis) {
 						viewport.scrollLeft -= loopWidth;
 				}
 			}
-			raf = requestAnimationFrame(tick);
+			raf = requestFrame(tick);
 		}
 		function update() {
 			const shouldRun =
@@ -294,13 +407,14 @@ export function initPortfolioInteractions(lenis) {
 				!focused &&
 				!pointerActive &&
 				!manualScroll &&
+				!reducedMotion &&
 				!document.hidden;
 			if (shouldRun && !raf) {
 				last = 0;
-				raf = requestAnimationFrame(tick);
+				raf = requestFrame(tick);
 			}
 			if (!shouldRun && raf) {
-				cancelAnimationFrame(raf);
+				cancelFrame(raf);
 				raf = 0;
 				last = 0;
 			}
@@ -309,22 +423,22 @@ export function initPortfolioInteractions(lenis) {
 			manualScroll = true;
 			update();
 			scrollMarqueeByCard(viewport, track, direction, reducedMotion);
-			clearTimeout(controlTimeout);
+			clearScheduledTimeout(controlTimeout);
 			if (reducedMotion) {
 				manualScroll = false;
 				update();
 			} else {
-				controlTimeout = setTimeout(() => {
+				controlTimeout = scheduleTimeout(() => {
 					manualScroll = false;
 					update();
 				}, 700);
 			}
 		}
-		prev?.addEventListener("click", () => move(-1));
-		next?.addEventListener("click", () => move(1));
-		if (originals.length < 2 || reducedMotion) return;
+		on(prev, "click", () => move(-1));
+		on(next, "click", () => move(1));
+		if (originals.length < 2) return;
 
-		const observer = new IntersectionObserver(
+		const observer = createObserver(
 			(entries) => {
 				active = entries.some((entry) => entry.isIntersecting);
 				update();
@@ -332,26 +446,28 @@ export function initPortfolioInteractions(lenis) {
 			{ threshold: 0.15 },
 		);
 		observer.observe(section);
+		motionChangeCallbacks.push(update);
 		Array.from(track.children).forEach((card) => {
-			card.addEventListener("mouseenter", () => {
+			on(card, "mouseenter", () => {
 				hoveredCard = true;
 				update();
 			});
-			card.addEventListener("mouseleave", () => {
+			on(card, "mouseleave", () => {
 				hoveredCard = false;
 				update();
 			});
 		});
-		viewport.addEventListener("focusin", () => {
+		on(viewport, "focusin", () => {
 			focused = true;
 			update();
 		});
-		viewport.addEventListener("focusout", (event) => {
+		on(viewport, "focusout", (event) => {
 			focused = viewport.contains(event.relatedTarget);
 			update();
 		});
-		document.addEventListener("visibilitychange", update);
-		viewport.addEventListener(
+		on(document, "visibilitychange", update);
+		on(
+			viewport,
 			"pointerdown",
 			() => {
 				pointerActive = true;
@@ -359,7 +475,8 @@ export function initPortfolioInteractions(lenis) {
 			},
 			{ passive: true },
 		);
-		window.addEventListener(
+		on(
+			window,
 			"pointerup",
 			() => {
 				pointerActive = false;
@@ -367,7 +484,8 @@ export function initPortfolioInteractions(lenis) {
 			},
 			{ passive: true },
 		);
-		window.addEventListener(
+		on(
+			window,
 			"pointercancel",
 			() => {
 				pointerActive = false;
@@ -405,8 +523,8 @@ export function initPortfolioInteractions(lenis) {
 	}
 
 	skillTabs.forEach((tab, idx) => {
-		tab.addEventListener("click", () => selectSkillTab(tab));
-		tab.addEventListener("keydown", (e) => {
+		on(tab, "click", () => selectSkillTab(tab));
+		on(tab, "keydown", (e) => {
 			let next = idx;
 			if (e.key === "ArrowRight") next = (idx + 1) % skillTabs.length;
 			else if (e.key === "ArrowLeft")
@@ -441,12 +559,12 @@ export function initPortfolioInteractions(lenis) {
 		lastFocused?.focus();
 	}
 
-	menuOpen?.addEventListener("click", openMenu);
-	menuClose?.addEventListener("click", closeMenu);
+	on(menuOpen, "click", openMenu);
+	on(menuClose, "click", closeMenu);
 	document
-		.querySelectorAll(".mobile-nav-link")
-		.forEach((l) => l.addEventListener("click", closeMenu));
-	document.addEventListener("keydown", (e) => {
+		.querySelectorAll(".mobile-nav-link:not([data-cv-download])")
+		.forEach((link) => on(link, "click", closeMenu));
+	on(document, "keydown", (e) => {
 		if (!menuOverlay || menuOverlay.classList.contains("hidden")) return;
 		if (e.key === "Escape") closeMenu();
 		if (e.key === "Tab") {
@@ -474,7 +592,7 @@ export function initPortfolioInteractions(lenis) {
 	const subjectInput = document.getElementById("contact-subject");
 	const msgInput = document.getElementById("contact-message");
 
-	contactForm?.addEventListener("submit", async (e) => {
+	on(contactForm, "submit", async (e) => {
 		e.preventDefault();
 		submitError?.classList.add("hidden");
 
@@ -512,19 +630,24 @@ export function initPortfolioInteractions(lenis) {
 
 		if (submitBtn) submitBtn.disabled = true;
 		if (submitLabel) submitLabel.textContent = formContent.sendingLabel;
+		const requestController = new AbortController();
+		pendingRequests.add(requestController);
 
 		try {
 			const res = await fetch(endpoint, {
 				method: "POST",
 				body: new FormData(contactForm),
 				headers: { Accept: "application/json" },
+				signal: requestController.signal,
 			});
 			if (!res.ok) throw new Error("Request failed");
+			if (disposed) return;
 
 			contactForm.classList.add("hidden");
 			contactSuccess?.classList.remove("hidden");
 			contactSuccess?.classList.add("flex");
 		} catch {
+			if (requestController.signal.aborted) return;
 			if (submitError) {
 				submitError.textContent = formContent.sendError.replace(
 					"{email}",
@@ -533,12 +656,15 @@ export function initPortfolioInteractions(lenis) {
 				submitError.classList.remove("hidden");
 			}
 		} finally {
-			if (submitBtn) submitBtn.disabled = false;
-			if (submitLabel) submitLabel.textContent = formContent.submitLabel;
+			pendingRequests.delete(requestController);
+			if (!disposed) {
+				if (submitBtn) submitBtn.disabled = false;
+				if (submitLabel) submitLabel.textContent = formContent.submitLabel;
+			}
 		}
 	});
 
-	contactReset?.addEventListener("click", () => {
+	on(contactReset, "click", () => {
 		contactForm?.reset();
 		contactForm?.classList.remove("hidden");
 		contactSuccess?.classList.add("hidden");
@@ -568,13 +694,10 @@ export function initPortfolioInteractions(lenis) {
 		}
 	}
 
-	window.addEventListener("scroll", updateBackToTopButton, {
-		passive: true,
-	});
-	window.addEventListener("resize", updateBackToTopButton);
+	on(window, "resize", updateBackToTopButton);
 	updateBackToTopButton();
 
-	backToTopButton?.addEventListener("click", () => {
+	on(backToTopButton, "click", () => {
 		if (lenis) {
 			lenis.scrollTo(0);
 		} else {
@@ -584,70 +707,124 @@ export function initPortfolioInteractions(lenis) {
 			});
 		}
 	});
+
+	return () => {
+		disposed = true;
+		controller.abort();
+		observers.forEach((observer) => observer.disconnect());
+		animationFrames.forEach((frame) => cancelAnimationFrame(frame));
+		timers.forEach((timer) => clearTimeout(timer));
+		cleanupTasks.forEach((cleanup) => cleanup());
+		pendingRequests.forEach((request) => request.abort());
+	};
 }
 
 export function initCursorInteractions() {
 	const isTouch =
 		navigator.maxTouchPoints > 0 ||
 		window.matchMedia("(hover: none), (pointer: coarse)").matches;
-	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	if (isTouch || reduce) return;
-
+	if (isTouch) return () => {};
 	const ring = document.querySelector(".cursor-ring");
-	if (!ring) return;
+	if (!ring) return () => {};
 
-	const LERP = 0.25; // follow speed — lower = slower / more trail
+	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const controller = new AbortController();
+	const LERP = 0.25;
 
 	let mouseX = -100,
 		mouseY = -100;
 	let ringX = -100,
 		ringY = -100;
 	let visible = false;
+	let frame = 0;
+	let motionEnabled = !motionQuery.matches;
+
+	function stopFrame() {
+		if (!frame) return;
+		cancelAnimationFrame(frame);
+		frame = 0;
+	}
+
+	function hideRing() {
+		visible = false;
+		ring.style.opacity = "0";
+		stopFrame();
+	}
+
+	function tick() {
+		const deltaX = mouseX - ringX;
+		const deltaY = mouseY - ringY;
+		ringX += deltaX * LERP;
+		ringY += deltaY * LERP;
+		ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+		if (Math.abs(deltaX) > 0.1 || Math.abs(deltaY) > 0.1) {
+			frame = requestAnimationFrame(tick);
+		} else {
+			frame = 0;
+		}
+	}
 
 	window.addEventListener(
 		"mousemove",
-		(e) => {
-			mouseX = e.clientX;
-			mouseY = e.clientY;
+		(event) => {
+			if (!motionEnabled) return;
+			mouseX = event.clientX;
+			mouseY = event.clientY;
 			if (!visible) {
 				visible = true;
 				ring.style.opacity = "1";
 			}
+			if (!frame) frame = requestAnimationFrame(tick);
 		},
-		{ passive: true },
+		{ passive: true, signal: controller.signal },
 	);
 
-	document.addEventListener("mouseleave", () => {
-		visible = false;
-		ring.style.opacity = "0";
+	document.addEventListener("mouseleave", hideRing, {
+		signal: controller.signal,
 	});
-	document.addEventListener("mouseenter", () => {
-		if (mouseX > -50) {
+	document.addEventListener(
+		"mouseenter",
+		() => {
+			if (!motionEnabled || mouseX <= -50) return;
 			visible = true;
 			ring.style.opacity = "1";
-		}
-	});
+			if (!frame) frame = requestAnimationFrame(tick);
+		},
+		{ signal: controller.signal },
+	);
 
 	const hoverSelector =
 		'a, button, [role="button"], input, textarea, select, summary, .skill-tab, .contact-link';
 	document.addEventListener("mouseover", (e) => {
+		if (!motionEnabled) return;
 		if (e.target.closest(hoverSelector))
 			document.body.classList.add("cursor-hover");
-	});
+	}, { signal: controller.signal });
 	document.addEventListener("mouseout", (e) => {
+		if (!motionEnabled) return;
 		if (
 			e.target.closest(hoverSelector) &&
 			!e.relatedTarget?.closest?.(hoverSelector)
 		) {
 			document.body.classList.remove("cursor-hover");
 		}
-	});
+	}, { signal: controller.signal });
+	motionQuery.addEventListener(
+		"change",
+		(event) => {
+			motionEnabled = !event.matches;
+			if (!motionEnabled) {
+				hideRing();
+				document.body.classList.remove("cursor-hover");
+			}
+		},
+		{ signal: controller.signal },
+	);
 
-	function tick() {
-		ringX += (mouseX - ringX) * LERP;
-		ringY += (mouseY - ringY) * LERP;
-		ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-		requestAnimationFrame(tick);
-	}
-	requestAnimationFrame(tick);
+	return () => {
+		controller.abort();
+		hideRing();
+		document.body.classList.remove("cursor-hover");
+	};
 }

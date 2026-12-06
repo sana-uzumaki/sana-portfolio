@@ -1,4 +1,5 @@
 import { navigationItems, siteContent } from "../content/site.js";
+import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons.jsx";
 
 export default function Navbar() {
 	return (
@@ -20,7 +21,7 @@ export default function Navbar() {
 
 					<nav
 						aria-label={siteContent.primaryNavigationLabel}
-						className='hidden md:flex items-center gap-gutter-lg'>
+						className='hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg'>
 						{navigationItems.map((item, index) => (
 							<a
 								href={`#${item.id}`}
@@ -37,12 +38,16 @@ export default function Navbar() {
 						))}
 					</nav>
 
-					<div className='hidden md:flex items-center gap-gutter-sm'>
+					<div className='hidden md:flex shrink-0 items-center'>
 						<a
 							href={siteContent.resumeHref}
 							download
-							className='macos-button px-gutter-md py-2 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-							{siteContent.resumeLabel}
+							className='cv-download-button font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+							data-cv-download>
+							<DownloadIcon className='cv-download-icon h-[18px] w-[18px]' />
+							<span data-cv-download-label aria-live='polite' aria-atomic='true'>
+								{siteContent.resumeLabel}
+							</span>
 						</a>
 					</div>
 
@@ -52,12 +57,8 @@ export default function Navbar() {
 						aria-label={siteContent.openNavigationLabel}
 						aria-expanded='false'
 						aria-controls='mobile-menu-overlay'
-						className='macos-button md:hidden inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-						<span
-							className='material-symbols-outlined text-[22px]'
-							aria-hidden='true'>
-							menu
-						</span>
+						className='macos-button md:hidden inline-flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+						<MenuIcon className='h-[22px] w-[22px]' />
 					</button>
 				</div>
 			</header>
@@ -75,12 +76,8 @@ export default function Navbar() {
 						id='mobile-menu-close'
 						type='button'
 						aria-label={siteContent.closeNavigationLabel}
-						className='macos-button inline-flex items-center justify-center w-10 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-						<span
-							className='material-symbols-outlined text-[22px]'
-							aria-hidden='true'>
-							close
-						</span>
+						className='macos-button inline-flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+						<CloseIcon className='h-[22px] w-[22px]' />
 					</button>
 				</div>
 
@@ -101,8 +98,12 @@ export default function Navbar() {
 					<a
 						href={siteContent.resumeHref}
 						download
-						className='mobile-nav-link macos-button inline-flex items-center justify-center w-full py-3 font-label text-label-md'>
-						{siteContent.resumeLabel}
+						className='mobile-nav-link cv-download-button cv-download-button--mobile font-label text-label-md'
+						data-cv-download>
+						<DownloadIcon className='cv-download-icon h-[18px] w-[18px]' />
+						<span data-cv-download-label aria-live='polite' aria-atomic='true'>
+							{siteContent.resumeLabel}
+						</span>
 					</a>
 				</div>
 			</div>
