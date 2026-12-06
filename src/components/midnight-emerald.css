@@ -1,0 +1,293 @@
+/* Midnight Emerald — color-only theme layer.
+   Loaded after App.css so the existing layout, spacing and interactions stay intact. */
+:root {
+  color-scheme: dark;
+
+  --bg: #080D0B;
+  --panel: #121D16;
+  --panel-2: #18251C;
+  --ink: #F1F5F2;
+  --muted: #A0AEA4;
+  --line: #25372C;
+  --lime: #A3E635;
+  --lime-dark: #84C928;
+  --tertiary: #713B48;
+  --tertiary-rgb: 113, 59, 72;
+  --crimson: #FB7185;
+
+  --bg-primary: #080D0B;
+  --bg-secondary: #0D1510;
+  --bg-tertiary: #101A14;
+  --bg-card: #121D16;
+  --bg-elevated: #18251C;
+  --bg-hover: #1C3025;
+  --accent-primary: #A3E635;
+  --accent-secondary: #6EE7A0;
+  --accent-muted: #3F7957;
+  --accent-deep: #193D2A;
+  --text-primary: #F1F5F2;
+  --text-secondary: #A0AEA4;
+  --text-muted: #718078;
+  --text-disabled: #4D5A51;
+  --border-subtle: #1D2B21;
+  --border-default: #293A2E;
+  --border-strong: #3B5742;
+  --focus-ring: #A3E635;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+html {
+  scrollbar-color: #304638 var(--bg);
+}
+
+body {
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
+  background-image:
+    radial-gradient(ellipse at 78% 0%, rgba(110, 231, 160, 0.075), transparent 42%),
+    radial-gradient(ellipse at 10% 100%, rgba(163, 230, 53, 0.035), transparent 38%),
+    linear-gradient(rgba(220, 240, 225, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 240, 225, 0.014) 1px, transparent 1px) !important;
+}
+
+/* Existing Tailwind semantic color utilities */
+.bg-primary { background-color: #080D0B !important; }
+.bg-primary-container { background-color: #18251C !important; }
+.bg-secondary { background-color: var(--lime) !important; }
+.bg-secondary-container { background-color: #84C928 !important; }
+.bg-tertiary { background-color: var(--tertiary) !important; }
+.bg-surface { background-color: #121D16 !important; }
+.bg-surface-container-lowest { background-color: #080D0B !important; }
+.bg-surface-container-low { background-color: #121D16 !important; }
+.bg-surface-container { background-color: #18251C !important; }
+.bg-surface-container-high { background-color: #1D2B21 !important; }
+.bg-surface-container-highest { background-color: #25372C !important; }
+.text-on-primary,
+.text-on-surface { color: var(--ink) !important; }
+.text-on-secondary { color: #10180D !important; }
+.text-on-surface-variant { color: var(--muted) !important; }
+.text-secondary { color: var(--lime) !important; }
+.text-tertiary { color: #D9A1AA !important; }
+.border-outline,
+.border-outline-variant { border-color: var(--line) !important; }
+
+/* Header, navigation and focus states */
+#site-header {
+  background: rgba(8, 13, 11, 0.86) !important;
+  border-color: rgba(160, 174, 164, 0.13) !important;
+}
+#site-header .macos-button,
+#contact .contact-link.contact-icon-button.macos-button,
+.back-to-top-button.macos-button {
+  border-color: rgba(160, 174, 164, 0.2) !important;
+  background: rgba(18, 29, 22, 0.72) !important;
+}
+#site-header .macos-button:hover,
+#contact .contact-link.contact-icon-button.macos-button:hover,
+.back-to-top-button.macos-button:hover {
+  border-color: rgba(163, 230, 53, 0.48) !important;
+  background: rgba(28, 48, 37, 0.86) !important;
+}
+#scroll-progress { background: var(--lime) !important; }
+.nav-link[aria-current="true"] { color: var(--lime) !important; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--focus-ring) !important;
+}
+
+/* Consistent emerald surfaces and restrained borders */
+section [class*="bg-surface-container-low"] {
+  background: linear-gradient(145deg, rgba(18, 29, 22, 0.98), rgba(13, 21, 16, 0.98)) !important;
+  border-color: var(--line) !important;
+}
+section article:not(.about-bento-card) {
+  border-color: var(--line);
+}
+section article:hover {
+  border-color: rgba(163, 230, 53, 0.56) !important;
+}
+#home img {
+  border-color: var(--lime) !important;
+  box-shadow: 0 0 0 7px rgba(163, 230, 53, 0.075);
+}
+section .section-divider,
+#projects .section-divider,
+#contact .section-divider {
+  background: linear-gradient(90deg, rgba(110, 231, 160, 0.8), rgba(163, 230, 53, 0.28), transparent) !important;
+  opacity: 0.62;
+}
+main > section.full-section::before {
+  background: radial-gradient(circle, rgba(110, 231, 160, 0.06), transparent 68%);
+}
+
+/* Primary action buttons */
+.cv-download-button,
+#projects-track .project-action-primary,
+#contact-submit {
+  border-color: rgba(163, 230, 53, 0.78) !important;
+  background: linear-gradient(180deg, #B6ED65, #A3E635) !important;
+  color: #10180D !important;
+}
+.cv-download-button:hover,
+#projects-track .project-action-primary:hover {
+  border-color: #C6F58A !important;
+  background: #B8EE72 !important;
+  color: #10180D !important;
+}
+.cv-download-button {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 5px 16px rgba(163,230,53,.12);
+}
+
+/* Skills */
+#skills-grid .skill-chip {
+  background: #142019 !important;
+  border-color: #2B4031 !important;
+  color: #DCE8DF !important;
+}
+.skill-tab[aria-selected="true"] {
+  background: var(--lime) !important;
+  color: #10180D !important;
+}
+.skill-tab:not([aria-selected="true"]) {
+  background: #121D16 !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+}
+.skill-tab:not([aria-selected="true"]):hover {
+  border-color: var(--accent-muted) !important;
+  color: var(--accent-secondary) !important;
+}
+
+/* About cards */
+.about-bento-card {
+  border-color: #293A2E !important;
+  background: linear-gradient(150deg, #142019, #0D1510) !important;
+}
+.about-bento-card:hover,
+.about-bento-card.is-active {
+  border-color: rgba(110, 231, 160, 0.48) !important;
+}
+.about-bento-category,
+.about-bento-subtitle,
+.about-bento-description { color: var(--muted) !important; }
+.about-bento-title { color: var(--ink) !important; }
+.about-bento-number { color: rgba(163, 230, 53, 0.045) !important; }
+.about-bento-card.is-active .about-bento-number { color: rgba(163, 230, 53, 0.075) !important; }
+.about-bento-indicator {
+  color: var(--accent-secondary) !important;
+  border-color: rgba(110, 231, 160, 0.28) !important;
+  background: rgba(110, 231, 160, 0.055) !important;
+}
+.about-bento-card.is-active .about-bento-indicator {
+  color: #10180D !important;
+  border-color: var(--lime) !important;
+  background: var(--lime) !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.12) !important;
+}
+.about-footnote { color: #8FA397 !important; }
+.about-pulse { background: var(--accent-secondary) !important; box-shadow: 0 0 10px rgba(110, 231, 160, 0.42) !important; }
+
+/* Project cards and tags */
+#projects-track .project-card,
+#achievements-track .achievement-card {
+  border-color: #293A2E !important;
+  background: linear-gradient(150deg, #16231A 0%, #101A14 100%) !important;
+}
+#projects-track .project-card:hover,
+#achievements-track .achievement-card:hover {
+  border-color: rgba(163, 230, 53, 0.58) !important;
+  box-shadow: 0 20px 48px rgba(0,0,0,.28), 0 0 24px rgba(163,230,53,.045) !important;
+}
+.project-card-visual { background: linear-gradient(135deg, #263D2D, #101A14) !important; }
+.project-card-heading h3 { color: var(--ink) !important; }
+.project-card-content > p { color: var(--muted) !important; }
+.project-card-mark,
+.project-card-corner { color: var(--lime) !important; }
+.project-card-tag,
+.project-tag {
+  border-color: #304638 !important;
+  background: rgba(110, 231, 160, 0.055) !important;
+  color: #C7D8CC !important;
+}
+.project-tag:nth-child(3n) {
+  border-color: rgba(110, 231, 160, 0.24) !important;
+  background: rgba(110, 231, 160, 0.07) !important;
+  color: #DCE8DF !important;
+}
+#projects-track .project-action-secondary {
+  background: rgba(220, 240, 225, 0.045) !important;
+  color: #DCE8DF !important;
+  border-color: #344B3A !important;
+}
+#projects-track .project-action-secondary:hover {
+  background: rgba(110, 231, 160, 0.08) !important;
+  border-color: var(--accent-secondary) !important;
+  color: var(--accent-secondary) !important;
+}
+
+/* Achievements */
+#achievements-track .achievement-card-icon {
+  background: #18251C !important;
+  border-color: #304638 !important;
+  color: var(--accent-secondary) !important;
+}
+#achievements-track .achievement-card-index {
+  color: rgba(163, 230, 53, 0.045) !important;
+}
+
+/* Contact panel and form */
+#contact .reveal {
+  border-color: #293A2E !important;
+  background: linear-gradient(145deg, rgba(20, 32, 24, 0.98), rgba(10, 17, 12, 0.98)) !important;
+}
+#contact .reveal > div:last-child {
+  border-color: rgba(110, 231, 160, 0.14) !important;
+  background: rgba(8, 13, 11, 0.38) !important;
+}
+#contact .contact-link {
+  border-color: #304638 !important;
+  background: linear-gradient(145deg, rgba(24, 37, 28, 0.78), rgba(13, 21, 16, 0.92)) !important;
+  color: var(--ink) !important;
+}
+#contact .contact-link:hover {
+  border-color: rgba(163, 230, 53, 0.66) !important;
+  background: linear-gradient(145deg, rgba(31, 52, 37, 0.9), rgba(15, 27, 19, 0.96)) !important;
+}
+#contact .contact-link-icon {
+  background: rgba(110, 231, 160, 0.09) !important;
+  color: var(--accent-secondary) !important;
+}
+#contact .contact-link-arrow { color: var(--accent-secondary) !important; }
+#contact input,
+#contact textarea,
+input,
+textarea {
+  background-color: rgba(8, 13, 11, 0.72) !important;
+  border-color: #304638 !important;
+  color: var(--ink) !important;
+}
+#contact input::placeholder,
+#contact textarea::placeholder,
+input::placeholder,
+textarea::placeholder { color: #718078 !important; }
+#contact input:focus,
+#contact textarea:focus {
+  border-color: var(--lime) !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.10) !important;
+}
+#contact .contact-link small,
+#contact .contact-link strong span { color: var(--muted) !important; }
+#contact-submit { box-shadow: 0 8px 24px rgba(163, 230, 53, 0.12) !important; }
+#contact-submit:hover { box-shadow: 0 12px 28px rgba(163, 230, 53, 0.18) !important; }
+
+/* Footer and cursor accent */
+footer {
+  background: #080D0B !important;
+  border-color: var(--line) !important;
+}
+.cursor-ring {
+  border-color: var(--lime) !important;
+  background: rgba(163, 230, 53, 0.065) !important;
+}
