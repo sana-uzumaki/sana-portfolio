@@ -6,61 +6,70 @@ export default function Hero() {
 		<section
 			id='home'
 			data-active='false'
-			className='full-section py-gutter-xl'>
-			<div className='max-w-[1100px] w-full mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center'>
-				<div className='lg:col-span-8 flex flex-col gap-gutter-lg'>
+			className='full-section portfolio-hero'>
+			<div className='portfolio-hero-art' aria-hidden='true'>
+				<span className='portfolio-hero-orb portfolio-hero-orb--one' />
+				<span className='portfolio-hero-orb portfolio-hero-orb--two' />
+			</div>
+
+			<div className='portfolio-hero-layout'>
+				<div className='portfolio-hero-copy'>
 					<div
-						className='reveal flex items-center gap-gutter-md'
+						className='reveal hero-kicker font-mono text-mono-sm tracking-wider uppercase'
 						style={{ "--stagger": "0ms" }}>
-						<span className='hero-kicker font-mono text-mono-sm text-on-surface-variant tracking-wider uppercase'>
-							{heroContent.sectionLabel}
-						</span>
+						{heroContent.sectionLabel}
 					</div>
 
 					<h1
-						className='reveal font-display hero-headline font-bold text-on-surface text-balance'
+						className='reveal font-display hero-headline text-balance'
 						style={{ "--stagger": "60ms" }}>
 						{heroContent.title}
 					</h1>
-
 					<p
-						className='reveal font-body text-body-lg text-on-surface-variant max-w-prose text-pretty'
+						className='portfolio-hero-description reveal font-body text-pretty'
 						style={{ "--stagger": "120ms" }}>
 						{heroContent.description}
 					</p>
+				</div>
 
-					<div
-						className='reveal flex flex-wrap items-center gap-gutter-md'
-						style={{ "--stagger": "180ms" }}>
+				<div
+					className='portfolio-hero-footer'>
+					<div className='portfolio-hero-summary reveal'>
+						<div className='portfolio-hero-stat font-mono'>
+							<span
+								className='count-up'
+								data-target={heroContent.leetcodeProblemsSolved}
+								data-suffix='+'>
+								{`${heroContent.leetcodeProblemsSolved}+`}
+							</span>
+							<span>{heroContent.leetcodeLabel}</span>
+						</div>
+					</div>
+
+					<div className='portfolio-hero-actions reveal'>
 						<a
 							href={heroContent.projectsButtonHref}
-							className='px-gutter-lg py-3 rounded-md bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-							{heroContent.projectsButtonText}
+							className='portfolio-hero-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+							<span>{heroContent.projectsButtonText}</span>
+							<span className='portfolio-hero-arrow' aria-hidden='true'>
+								<svg
+									viewBox='0 0 24 24'
+									fill='none'
+									stroke='currentColor'
+									strokeWidth='1.8'
+									strokeLinecap='round'
+									strokeLinejoin='round'>
+									<path d='M5 12h14M13 6l6 6-6 6' />
+								</svg>
+							</span>
 						</a>
 						<a
 							href={siteContent.resumeHref}
 							download
-							className='px-gutter-lg py-3 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-secondary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
+							className='portfolio-hero-secondary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							{siteContent.resumeLabel}
 						</a>
 					</div>
-				</div>
-
-				<div
-					className='lg:col-span-4 reveal flex flex-col gap-gutter-sm lg:items-end'
-					style={{ "--stagger": "240ms" }}>
-					<span
-						className='font-display text-display-lg text-secondary tabular-nums count-up'
-						data-target={heroContent.leetcodeProblemsSolved}
-						data-suffix='+'>
-						{`${heroContent.leetcodeProblemsSolved}+`}
-					</span>
-					<span className='font-body text-body-md text-on-surface-variant'>
-						{heroContent.leetcodeLabel}
-					</span>
-					<div
-						className='w-24 h-1 rounded-full mt-1 bg-gradient-to-r from-secondary to-tertiary'
-						aria-hidden='true'></div>
 				</div>
 			</div>
 		</section>

@@ -85,18 +85,20 @@ export function initPortfolioInteractions(lenis) {
 	const formContent = contactsContent.form;
 	const sections = Array.from(document.querySelectorAll("main > section[id]"));
 	const navLinks = document.querySelectorAll(".nav-link");
-	const progressBar = document.getElementById("scroll-progress");
 
 	// Desktop-only navbar state; the existing mobile header/menu is not restyled.
 	const siteHeader = document.getElementById("site-header");
 	const desktopNavbarQuery = window.matchMedia("(min-width: 768px)");
-	const heroForNavbar = document.getElementById("home");
-	if (siteHeader && heroForNavbar && desktopNavbarQuery.matches && "IntersectionObserver" in window) {
-		const desktopHeroObserver = createObserver(([entry]) => {
-			siteHeader.classList.toggle("is-past-hero", !entry.isIntersecting);
-		}, { threshold: 0 });
-		desktopHeroObserver.observe(heroForNavbar);
-	}
+	const heroSection = document.getElementById("home");
+	const updateScrollState = () => {
+		const scrollTop = window.scrollY || document.documentElement.scrollTop;
+		heroSection?.classList.toggle("is-expanded", scrollTop > 0);
+		if (siteHeader && desktopNavbarQuery.matches) {
+			siteHeader.classList.toggle("is-past-hero", scrollTop > 0);
+		}
+	};
+	updateScrollState();
+	on(window, "scroll", updateScrollState, { passive: true });
 
 	function startHero() {
 		document.getElementById("home")?.setAttribute("data-active", "true");
@@ -224,10 +226,6 @@ export function initPortfolioInteractions(lenis) {
 			scrollTicking = true;
 			requestFrame(() => {
 				scrollTicking = false;
-				const top = window.scrollY || document.documentElement.scrollTop;
-				const max = document.documentElement.scrollHeight - window.innerHeight;
-				if (progressBar)
-					progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, top / max)) : 0})`;
 				updateBackToTopButton();
 			});
 		},

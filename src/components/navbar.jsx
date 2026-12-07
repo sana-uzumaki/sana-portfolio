@@ -7,11 +7,6 @@ export default function Navbar() {
 			<header
 				id='site-header'
 				className='sticky top-0 z-40 border-b border-outline-variant' data-site-header>
-				<div
-					id='scroll-progress'
-					className='absolute top-0 left-0 right-0 h-1 bg-secondary pointer-events-none'
-					aria-hidden='true'></div>
-
 				<div className='max-w-[1100px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md'>
 					<a
 						href='#home'

@@ -87,7 +87,6 @@ body {
   border-color: rgba(245, 166, 35, 0.48) !important;
   background: rgba(28, 48, 37, 0.86) !important;
 }
-#scroll-progress { background: var(--lime) !important; }
 .nav-link[aria-current="true"] { color: var(--lime) !important; }
 a:focus-visible,
 button:focus-visible,
