@@ -21,6 +21,18 @@ function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 	});
 }
 
+function observeLoopWidth(track, observers) {
+	let loopWidth = track.scrollWidth / 2;
+	if ("ResizeObserver" in window) {
+		const observer = new ResizeObserver(() => {
+			loopWidth = track.scrollWidth / 2;
+		});
+		observer.observe(track);
+		observers.add(observer);
+	}
+	return () => loopWidth;
+}
+
 export function initPortfolioInteractions(lenis) {
 	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 	let reducedMotion = motionQuery.matches;
@@ -90,6 +102,9 @@ export function initPortfolioInteractions(lenis) {
 	const siteHeader = document.getElementById("site-header");
 	const desktopNavbarQuery = window.matchMedia("(min-width: 768px)");
 	const heroSection = document.getElementById("home");
+	let scrollTicking = false;
+	let lastRevealScrollTop = window.scrollY || document.documentElement.scrollTop;
+	let revealScrollDirection = 1;
 	const updateScrollState = () => {
 		const scrollTop = window.scrollY || document.documentElement.scrollTop;
 		heroSection?.classList.toggle("is-expanded", scrollTop > 0);
@@ -97,8 +112,22 @@ export function initPortfolioInteractions(lenis) {
 			siteHeader.classList.toggle("is-past-hero", scrollTop > 0);
 		}
 	};
+	function handleScroll() {
+		const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
+		if (currentScrollTop !== lastRevealScrollTop) {
+			revealScrollDirection = currentScrollTop > lastRevealScrollTop ? 1 : -1;
+			lastRevealScrollTop = currentScrollTop;
+		}
+		if (scrollTicking) return;
+		scrollTicking = true;
+		requestFrame(() => {
+			scrollTicking = false;
+			updateScrollState();
+			updateBackToTopButton();
+		});
+	}
 	updateScrollState();
-	on(window, "scroll", updateScrollState, { passive: true });
+	on(window, "scroll", handleScroll, { passive: true });
 
 	function startHero() {
 		document.getElementById("home")?.setAttribute("data-active", "true");
@@ -128,8 +157,6 @@ export function initPortfolioInteractions(lenis) {
 	});
 
 	const revealItems = document.querySelectorAll(".reveal");
-	let lastRevealScrollTop = window.scrollY || document.documentElement.scrollTop;
-	let revealScrollDirection = 1;
 	if ("IntersectionObserver" in window && !reducedMotion) {
 		const revealObserver = createObserver(
 			(entries) => {
@@ -210,27 +237,7 @@ export function initPortfolioInteractions(lenis) {
 		sections.forEach((s) => observer.observe(s));
 	}
 
-	let scrollTicking = false;
-	on(
-		window,
-		"scroll",
-		() => {
-			const currentScrollTop =
-				window.scrollY || document.documentElement.scrollTop;
-			if (currentScrollTop !== lastRevealScrollTop) {
-				revealScrollDirection =
-					currentScrollTop > lastRevealScrollTop ? 1 : -1;
-				lastRevealScrollTop = currentScrollTop;
-			}
-			if (scrollTicking) return;
-			scrollTicking = true;
-			requestFrame(() => {
-				scrollTicking = false;
-				updateBackToTopButton();
-			});
-		},
-		{ passive: true },
-	);
+
 
 	(function initProjectAutoScroll() {
 		const viewport = document.getElementById("projects-marquee");
@@ -271,6 +278,7 @@ export function initPortfolioInteractions(lenis) {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
 		});
+		const getLoopWidth = observeLoopWidth(track, observers);
 
 		let raf = 0,
 			last = 0,
@@ -284,7 +292,7 @@ export function initPortfolioInteractions(lenis) {
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
 			if (active && !paused && !manualScroll && !reducedMotion && !document.hidden) {
-				const loopWidth = track.scrollWidth / 2;
+				const loopWidth = getLoopWidth();
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
 					if (viewport.scrollLeft >= loopWidth)
@@ -377,6 +385,7 @@ export function initPortfolioInteractions(lenis) {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
 		});
+		const getLoopWidth = observeLoopWidth(track, observers);
 
 		let raf = 0,
 			last = 0,
