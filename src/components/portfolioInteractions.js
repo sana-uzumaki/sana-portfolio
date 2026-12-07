@@ -21,6 +21,18 @@ function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 	});
 }
 
+function observeLoopWidth(track, observers) {
+	let loopWidth = track.scrollWidth / 2;
+	if ("ResizeObserver" in window) {
+		const observer = new ResizeObserver(() => {
+			loopWidth = track.scrollWidth / 2;
+		});
+		observer.observe(track);
+		observers.add(observer);
+	}
+	return () => loopWidth;
+}
+
 export function initPortfolioInteractions(lenis) {
 	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 	let reducedMotion = motionQuery.matches;
@@ -266,6 +278,7 @@ export function initPortfolioInteractions(lenis) {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
 		});
+		const getLoopWidth = observeLoopWidth(track, observers);
 
 		let raf = 0,
 			last = 0,
@@ -279,7 +292,7 @@ export function initPortfolioInteractions(lenis) {
 			const delta = Math.min((now - last) / 1000, 0.05);
 			last = now;
 			if (active && !paused && !manualScroll && !reducedMotion && !document.hidden) {
-				const loopWidth = track.scrollWidth / 2;
+				const loopWidth = getLoopWidth();
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
 					if (viewport.scrollLeft >= loopWidth)
@@ -372,6 +385,7 @@ export function initPortfolioInteractions(lenis) {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
 		});
+		const getLoopWidth = observeLoopWidth(track, observers);
 
 		let raf = 0,
 			last = 0,
