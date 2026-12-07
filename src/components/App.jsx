@@ -21,7 +21,9 @@ export default function App() {
 		const lenis = new Lenis({
 			autoRaf: true,
 			anchors: true,
-			syncTouch: true,
+			smoothWheel: true,
+			syncTouch: false,
+			lerp: 0.1,
 			respectReducedMotion: true,
 		});
 		const cleanupInteractions = initPortfolioInteractions(lenis);
