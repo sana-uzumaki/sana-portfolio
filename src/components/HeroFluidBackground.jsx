@@ -29,7 +29,7 @@ export default function HeroFluidBackground() {
     let visible = true;
     let disposed = false;
     let lastTime = 0;
-    let elapsed = 0;
+    let lastFrame = 0;
     let pointer = { x: -1000, y: -1000, vx: 0, vy: 0, active: false };
     let ripples = [];
 
@@ -41,7 +41,7 @@ export default function HeroFluidBackground() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(0);
+      draw(0, 0);
     };
 
     const addRipple = (x, y, strength = 1) => {
@@ -188,20 +188,22 @@ export default function HeroFluidBackground() {
       }
     };
 
-    const draw = (delta) => {
+    const draw = (time, delta) => {
       drawAtmosphere();
-      const now = elapsed;
-      for (let layer = 3; layer >= 0; layer -= 1) drawFluidLayer(now, layer);
+      for (let layer = 3; layer >= 0; layer -= 1) drawFluidLayer(time, layer);
       drawRipples(delta);
     };
 
     const animate = (time) => {
       if (disposed || !visible || document.hidden) return;
-      const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.04) : 0;
+      if (time - lastFrame < 1000 / 30) {
+        frame = window.requestAnimationFrame(animate);
+        return;
+      }
+      const delta = lastFrame ? Math.min((time - lastFrame) / 1000, 0.05) : 0;
+      lastFrame = time;
       lastTime = time;
-      elapsed += time - (lastTime || time);
-      elapsed = time;
-      draw(delta);
+      draw(time, delta);
       if (!motionQuery.matches) frame = window.requestAnimationFrame(animate);
     };
 
@@ -209,6 +211,7 @@ export default function HeroFluidBackground() {
       if (disposed || !visible || document.hidden) return;
       window.cancelAnimationFrame(frame);
       lastTime = 0;
+      lastFrame = 0;
       frame = window.requestAnimationFrame(animate);
     };
 
@@ -226,7 +229,7 @@ export default function HeroFluidBackground() {
     const onMotionChange = () => {
       if (motionQuery.matches) {
         window.cancelAnimationFrame(frame);
-        draw(0);
+        draw(0, 0);
       } else start();
     };
 
