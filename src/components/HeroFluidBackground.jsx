@@ -28,7 +28,6 @@ export default function HeroFluidBackground() {
     let frame = 0;
     let visible = true;
     let disposed = false;
-    let lastTime = 0;
     let lastFrame = 0;
     let pointer = { x: -1000, y: -1000, vx: 0, vy: 0, active: false };
     let ripples = [];
@@ -202,7 +201,6 @@ export default function HeroFluidBackground() {
       }
       const delta = lastFrame ? Math.min((time - lastFrame) / 1000, 0.05) : 0;
       lastFrame = time;
-      lastTime = time;
       draw(time, delta);
       if (!motionQuery.matches) frame = window.requestAnimationFrame(animate);
     };
@@ -210,7 +208,6 @@ export default function HeroFluidBackground() {
     const start = () => {
       if (disposed || !visible || document.hidden) return;
       window.cancelAnimationFrame(frame);
-      lastTime = 0;
       lastFrame = 0;
       frame = window.requestAnimationFrame(animate);
     };
