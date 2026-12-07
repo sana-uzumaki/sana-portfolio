@@ -1933,8 +1933,8 @@ section h2 {
 		width: 100%;
 		max-width: min(1600px, calc(50vw + 620px));
 		height: 76px;
-		padding-left: clamp(0.625rem, 2vw, 1.75rem);
-		padding-right: clamp(0.625rem, 2vw, 1.75rem);
+		padding-left: clamp(0.625rem, 1.5vw, 1.2rem);
+		padding-right: clamp(0.625rem, 1.5vw, 1.2rem);
 	}
 	#site-header .site-brand {
 		display: inline-flex;

@@ -73,7 +73,6 @@ body {
 
 /* Header, navigation and focus states */
 #site-header {
-  background: rgba(11, 13, 15, 0.86) !important;
   border-color: rgba(163, 168, 173, 0.13) !important;
 }
 #site-header .macos-button,
