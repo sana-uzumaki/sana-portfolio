@@ -90,6 +90,9 @@ export function initPortfolioInteractions(lenis) {
 	const siteHeader = document.getElementById("site-header");
 	const desktopNavbarQuery = window.matchMedia("(min-width: 768px)");
 	const heroSection = document.getElementById("home");
+	let scrollTicking = false;
+	let lastRevealScrollTop = window.scrollY || document.documentElement.scrollTop;
+	let revealScrollDirection = 1;
 	const updateScrollState = () => {
 		const scrollTop = window.scrollY || document.documentElement.scrollTop;
 		heroSection?.classList.toggle("is-expanded", scrollTop > 0);
@@ -97,8 +100,22 @@ export function initPortfolioInteractions(lenis) {
 			siteHeader.classList.toggle("is-past-hero", scrollTop > 0);
 		}
 	};
+	function handleScroll() {
+		const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
+		if (currentScrollTop !== lastRevealScrollTop) {
+			revealScrollDirection = currentScrollTop > lastRevealScrollTop ? 1 : -1;
+			lastRevealScrollTop = currentScrollTop;
+		}
+		if (scrollTicking) return;
+		scrollTicking = true;
+		requestFrame(() => {
+			scrollTicking = false;
+			updateScrollState();
+			updateBackToTopButton();
+		});
+	}
 	updateScrollState();
-	on(window, "scroll", updateScrollState, { passive: true });
+	on(window, "scroll", handleScroll, { passive: true });
 
 	function startHero() {
 		document.getElementById("home")?.setAttribute("data-active", "true");
@@ -128,8 +145,6 @@ export function initPortfolioInteractions(lenis) {
 	});
 
 	const revealItems = document.querySelectorAll(".reveal");
-	let lastRevealScrollTop = window.scrollY || document.documentElement.scrollTop;
-	let revealScrollDirection = 1;
 	if ("IntersectionObserver" in window && !reducedMotion) {
 		const revealObserver = createObserver(
 			(entries) => {
@@ -210,27 +225,7 @@ export function initPortfolioInteractions(lenis) {
 		sections.forEach((s) => observer.observe(s));
 	}
 
-	let scrollTicking = false;
-	on(
-		window,
-		"scroll",
-		() => {
-			const currentScrollTop =
-				window.scrollY || document.documentElement.scrollTop;
-			if (currentScrollTop !== lastRevealScrollTop) {
-				revealScrollDirection =
-					currentScrollTop > lastRevealScrollTop ? 1 : -1;
-				lastRevealScrollTop = currentScrollTop;
-			}
-			if (scrollTicking) return;
-			scrollTicking = true;
-			requestFrame(() => {
-				scrollTicking = false;
-				updateBackToTopButton();
-			});
-		},
-		{ passive: true },
-	);
+
 
 	(function initProjectAutoScroll() {
 		const viewport = document.getElementById("projects-marquee");
