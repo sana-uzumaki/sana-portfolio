@@ -2034,7 +2034,7 @@ section h2 {
 	display: flex !important;
 	align-items: stretch !important;
 	justify-content: flex-start !important;
-	width: 100%;
+	width: calc(100% - 24px);
 	min-height: calc(100svh - 24px) !important;
 	margin: 12px;
 	padding: 0 !important;
@@ -2047,6 +2047,7 @@ section h2 {
 		border-radius 0.7s var(--ease);
 }
 #main-content > #home.portfolio-hero.is-expanded {
+	width: 100%;
 	min-height: 100svh !important;
 	margin: 0;
 	border-radius: 0;
@@ -2058,8 +2059,8 @@ section h2 {
 	inset: 0;
 	background: linear-gradient(
 		100deg,
-		rgba(2, 12, 8, 0.58),
-		rgba(2, 12, 8, 0.22) 76%
+		rgba(2, 12, 8, 0.76),
+		rgba(2, 12, 8, 0.42) 76%
 	);
 	pointer-events: none;
 }
@@ -2069,8 +2070,8 @@ section h2 {
 	z-index: 1;
 	inset: 0;
 	background:
-		linear-gradient(0deg, rgba(2, 12, 8, 0.38), transparent 36%),
-		linear-gradient(90deg, rgba(0, 0, 0, 0.08), transparent 72%);
+		linear-gradient(0deg, rgba(2, 12, 8, 0.52), transparent 42%),
+		linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent 72%);
 	pointer-events: none;
 }
 .portfolio-hero-art {
@@ -2097,7 +2098,7 @@ section h2 {
 
 .portfolio-hero-layout {
 	position: relative;
-	z-index: 1;
+	z-index: 2;
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -2228,11 +2229,13 @@ section h2 {
 }
 @media (max-width: 767px) {
 	#main-content > #home.portfolio-hero {
+		width: calc(100% - 16px);
 		min-height: calc(100svh - 80px) !important;
 		margin: 8px;
 		border-radius: 20px;
 	}
 	#main-content > #home.portfolio-hero.is-expanded {
+		width: 100%;
 		min-height: calc(100svh - 60px) !important;
 		margin: 0;
 		border-radius: 0;
