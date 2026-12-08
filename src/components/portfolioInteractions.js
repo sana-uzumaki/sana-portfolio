@@ -747,7 +747,7 @@ export function initCursorInteractions() {
 
 	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 	const controller = new AbortController();
-	const LERP = 0.25;
+	const LERP = 0.35;
 
 	let mouseX = -100,
 		mouseY = -100;

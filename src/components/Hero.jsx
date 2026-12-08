@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { heroContent } from "../content/hero.js";
 import { siteContent } from "../content/site.js";
+import hero_video from "../video/video.mp4";
 
 export default function Hero() {
 	const videoRef = useRef(null);
@@ -44,7 +45,7 @@ export default function Hero() {
 					playsInline
 					preload='metadata'
 					aria-hidden='true'>
-					<source src='https://d2ol7oe51mr4n9.cloudfront.net/user_3N9sDB6XP3srN5j61b6fvZhqbWB/1cbf4b81-60a9-43ae-9ae8-46c464b37d5d.mp4' type='video/mp4' />
+					<source src={ hero_video } type='video/mp4' />
 				</video>
 			</div>
 
