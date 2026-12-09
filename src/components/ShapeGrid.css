@@ -1,0 +1,17 @@
+.shape-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  contain: strict;
+}
+.shape-grid-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-grid-canvas {
+    animation: none !important;
+  }
+}
