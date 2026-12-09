@@ -59,7 +59,7 @@ export default function App() {
 					trail={0.6}
 					glow={0.35}
 					twinkle={0}
-					fade={1}
+					fade={0}
 					clickCascade
 					intro
 				/>
