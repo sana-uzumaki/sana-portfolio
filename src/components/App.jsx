@@ -51,7 +51,6 @@ export default function App() {
 					speed={0.16}
 					lineWidth={1}
 					radius={1.15}
-					trail={0.42}
 					glow={0.12}
 					fillOpacity={0.045}
 					intro={false}
