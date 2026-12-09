@@ -29,24 +29,7 @@ body {
 	font-family: var(--font-sans);
 	background: var(--bg) !important;
 	color: var(--ink) !important;
-	background-image:
-		radial-gradient(
-			ellipse at 80% 0%,
-			rgba(157, 225, 89, 0.075),
-			transparent 38%
-		),
-		radial-gradient(
-			ellipse at 12% 100%,
-			rgba(var(--tertiary-rgb), 0.12),
-			transparent 36%
-		),
-		linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px) !important;
-	background-size:
-		auto,
-		auto,
-		48px 48px,
-		48px 48px !important;
+	background-image: none !important;
 }
 @media (max-width: 767px) {
 	html,
@@ -2269,4 +2252,29 @@ section h2 {
 	#home .portfolio-hero-secondary {
 		transition: none;
 	}
+}
+
+
+/* Lightweight site-wide ShapeGrid layer; hero video remains in its own stacking context. */
+.site-background {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	background: var(--bg, #0B0D0F);
+	pointer-events: none;
+}
+.site-content {
+	position: relative;
+	z-index: 1;
+}
+.site-background .shape-grid {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.site-background .shape-grid-canvas {
+	pointer-events: none;
 }
