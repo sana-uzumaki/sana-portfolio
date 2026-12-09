@@ -18,7 +18,6 @@ export default function ShapeGrid({
   lineColor = "rgba(245, 166, 35, 0.16)",
   hoverColor = "rgba(255, 193, 90, 0.9)",
   radius = 1.15,
-  trail = 0.42,
   glow = 0.12,
   fillOpacity = 0.045,
   paused = false,
@@ -181,7 +180,7 @@ export default function ShapeGrid({
       window.removeEventListener("blur", onPointerLeave);
       reduceMotion.removeEventListener?.("change", onMotionChange);
     };
-  }, [cellSize, lineWidth, direction, speed, lineColor, hoverColor, radius, trail, glow, fillOpacity, paused]);
+  }, [cellSize, lineWidth, direction, speed, lineColor, hoverColor, radius, glow, fillOpacity, paused]);
 
   return (
     <div ref={hostRef} className={`shape-grid ${className}`.trim()} aria-hidden="true">
