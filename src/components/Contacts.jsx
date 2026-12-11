@@ -8,7 +8,6 @@ function SocialIcon({ type }) {
 			</svg>
 		);
 	}
-
 	if (type === "linkedin") {
 		return (
 			<svg viewBox='0 0 24 24' aria-hidden='true'>
@@ -17,7 +16,6 @@ function SocialIcon({ type }) {
 			</svg>
 		);
 	}
-
 	if (type === "email") {
 		return (
 			<svg viewBox='0 0 24 24' aria-hidden='true'>
@@ -26,13 +24,19 @@ function SocialIcon({ type }) {
 			</svg>
 		);
 	}
-
 	return (
 		<svg viewBox='0 0 24 24' aria-hidden='true'>
 			<path d='m16 18 4-4-4-4M8 6l-4 6 4 6m5-14-2 16' />
 		</svg>
 	);
 }
+
+const socialDescriptions = {
+	GitHub: "Explore my projects",
+	LinkedIn: "Professional network",
+	Email: "Reach me directly",
+	"Competitive programming": "Problem-solving profile",
+};
 
 export default function Contacts() {
 	return (
@@ -43,15 +47,18 @@ export default function Contacts() {
 			<div className='section-divider' aria-hidden='true'></div>
 
 			<div className='contact-experience'>
-				<div className='contact-panel reveal'>
-					<header className='contact-copy'>
-						<div className='contact-label'>
-							<span className='section-number'>
-								{contactsContent.eyebrow.split(" / ")[0]} /
-							</span>
-							<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
-						</div>
+				<div className='contact-heading-row'>
+					<div className='contact-label'>
+						<span className='section-number'>
+							{contactsContent.eyebrow.split(" / ")[0]} /
+						</span>
+						<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
+					</div>
+					<span className='contact-heading-note'>THE NEXT STEP STARTS HERE</span>
+				</div>
 
+				<div className='contact-layout reveal'>
+					<div className='contact-copy'>
 						<p className='contact-availability'>
 							<span className='contact-availability-dot' aria-hidden='true'></span>
 							OPEN TO INTERNSHIP OPPORTUNITIES
@@ -59,44 +66,63 @@ export default function Contacts() {
 
 						<div className='contact-main-copy'>
 							<h2>
-								Ready to build
-								<span>something great?</span>
+								Let's create
+								<span>something meaningful.</span>
 							</h2>
 							<p className='contact-description'>
 								{contactsContent.description}
 							</p>
 						</div>
-					</header>
 
-					<nav
-						className='contact-socials'
-						aria-label={contactsContent.socialLinksLabel}>
-						<span className='contact-socials-label'>DIRECT CONNECTIONS</span>
-						{contactsContent.socialLinks.map((link) => (
-							<a
-								className='social-link'
-								href={
-									link.email
-										? `mailto:${contactsContent.email}`
-										: link.href
-								}
-								target={link.external ? "_blank" : undefined}
-								rel={link.external ? "noopener noreferrer" : undefined}
-								aria-label={link.label}
-								key={link.label}>
-								<SocialIcon type={link.type} />
-								<span className='social-tooltip'>{link.tooltip}</span>
-							</a>
-						))}
-					</nav>
+						<a className='contact-primary-cta' href={`mailto:${contactsContent.email}`}>
+							<span>Start a conversation</span>
+							<svg viewBox='0 0 24 24' aria-hidden='true'>
+								<path d='M5 12h14M13 5l7 7-7 7' />
+							</svg>
+						</a>
+						<p className='contact-email-note'>{contactsContent.email}</p>
+					</div>
+
+					<aside className='contact-connect-card' aria-label='Connect with me'>
+						<div className='contact-card-heading'>
+							<div>
+								<span className='contact-card-kicker'>FIND ME AROUND THE WEB</span>
+								<h3>Connect with me</h3>
+							</div>
+							<span className='contact-card-index'>01 — 04</span>
+						</div>
+
+						<nav className='contact-socials' aria-label={contactsContent.socialLinksLabel}>
+							{contactsContent.socialLinks.map((link, index) => (
+								<a
+									className='social-link'
+									href={link.email ? `mailto:${contactsContent.email}` : link.href}
+									target={link.external ? "_blank" : undefined}
+									rel={link.external ? "noopener noreferrer" : undefined}
+									aria-label={link.label}
+									key={link.label}>
+									<span className='social-icon-wrap'>
+										<SocialIcon type={link.type} />
+									</span>
+									<span className='social-copy'>
+										<strong>{link.label}</strong>
+										<small>{socialDescriptions[link.label] || "Connect with me"}</small>
+									</span>
+									<span className='social-arrow' aria-hidden='true'>↗</span>
+								</a>
+							))}
+						</nav>
+
+						<div className='contact-card-footnote'>
+							<span className='contact-footnote-mark' aria-hidden='true'>✳</span>
+							<span>Always happy to connect and exchange ideas.</span>
+						</div>
+					</aside>
 				</div>
 
 				<div className='contact-footer'>
-					<span>HAVE AN IDEA? LET'S MAKE IT REAL.</span>
-					<a href={`mailto:${contactsContent.email}`}>
-						GET IN TOUCH
-						<span aria-hidden='true'>↗</span>
-					</a>
+					<span>HAVE AN IDEA? LET'S MAKE IT HAPPEN.</span>
+					<span className='contact-footer-signoff'>DESIGNED TO CONNECT <b>✳</b></span>
 				</div>
 			</div>
 		</section>
