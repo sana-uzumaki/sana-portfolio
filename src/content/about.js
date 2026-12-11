@@ -1,22 +1,4 @@
 export const aboutContent = {
-	overline: "ABOUT / FIELD NOTES",
-	title: "A little about the person behind the code.",
-	lead:
-		"I'm a second-year Computer Science & Engineering student who enjoys turning ideas into clean, responsive web experiences, and learning how things work underneath.",
-	profile: {
-		// Add a photo path (e.g. "/images/sana.jpg") to replace the monogram.
-		photo: "",
-		initials: "SE",
-		name: "Sanantheshwaran",
-		role: "Aspiring Full-Stack Developer",
-		college: "Muthayammal Engineering College",
-		status: "Open to opportunities",
-		stats: [
-			{ value: "900+", label: "LeetCode problems" },
-			{ value: "2nd", label: "Year, B.E. CSE" },
-			{ value: "React", label: "& Tailwind CSS" },
-		],
-	},
 	chapters: [
 		{
 			number: "01",
