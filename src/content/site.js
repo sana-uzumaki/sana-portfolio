@@ -1,7 +1,7 @@
 export const siteContent = {
 	name: "SANANTHESHWARAN",
-	// Set to the resume path (e.g. "/Sanantheshwaran-Resume.pdf") to show the Download CV buttons.
-	resumeHref: "",
+	// Put your resume PDF in /public with this exact name.
+	resumeHref: "/Sanantheshwaran-Resume.pdf",
 	resumeLabel: "Download CV",
 	openNavigationLabel: "Open navigation menu",
 	closeNavigationLabel: "Close navigation menu",

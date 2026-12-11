@@ -30,7 +30,6 @@ export default function Navbar() {
 							))}
 						</nav>
 
-						{siteContent.resumeHref && (
 						<a
 							href={siteContent.resumeHref}
 							download
@@ -41,7 +40,6 @@ export default function Navbar() {
 								{siteContent.resumeLabel}
 							</span>
 						</a>
-						)}
 					</div>
 
 					<button
@@ -87,7 +85,6 @@ export default function Navbar() {
 					))}
 				</nav>
 
-				{siteContent.resumeHref && (
 				<div className='pt-gutter-lg border-t border-outline-variant'>
 					<a
 						href={siteContent.resumeHref}
@@ -100,7 +97,6 @@ export default function Navbar() {
 						</span>
 					</a>
 				</div>
-				)}
 			</div>
 		</>
 	);
