@@ -2302,7 +2302,7 @@ section h2 {
 	background: var(--accent-secondary, #ffc15a);
 }
 .about-education-progress .is-current {
-	background: linear-gradient(90deg, var(--accent-secondary, #ffc15a) 55%, rgba(255, 255, 255, 0.1) 55%);
+	background: linear-gradient(90deg, var(--accent-secondary, #ffc15a) 50%, rgba(255, 255, 255, 0.1) 50%);
 }
 
 /* Contact section — single-card Carbon & Amber design. */

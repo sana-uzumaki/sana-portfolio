@@ -85,12 +85,12 @@ function ChapterArtwork({ kind }) {
 			</strong>
 			<div className='about-education-caption'>
 				<span>Computer Science</span>
-				<span>Second year · In progress</span>
+				<span>Third year · 6th semester</span>
 			</div>
 			<div className='about-education-progress'>
 				<span className='is-done'></span>
+				<span className='is-done'></span>
 				<span className='is-current'></span>
-				<span></span>
 				<span></span>
 			</div>
 			<span className='about-education-next'>NEXT: KEEP EXPLORING</span>

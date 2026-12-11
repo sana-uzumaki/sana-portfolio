@@ -9,7 +9,9 @@ function ProjectCard({ project, index }) {
 				"--stack-layer": index + 1,
 			}}>
 			<article className='project-card'>
-				<div className='project-card-visual'>
+				<div
+					className={`project-card-visual${project.image ? "" : " image-missing"}`}>
+					{project.image && (
 					<img
 						src={project.image}
 						alt={project.title + projectsContent.imageAltSuffix}
@@ -24,6 +26,7 @@ function ProjectCard({ project, index }) {
 							event.currentTarget.remove();
 						}}
 					/>
+					)}
 					<span className='project-card-index'>
 						{projectsContent.projectLabel} / 0{index + 1}
 					</span>
@@ -45,6 +48,7 @@ function ProjectCard({ project, index }) {
 						))}
 					</div>
 					<footer className='project-card-actions'>
+						{project.liveUrl && (
 						<a
 							href={project.liveUrl}
 							target='_blank'
@@ -53,6 +57,7 @@ function ProjectCard({ project, index }) {
 							{projectsContent.actions.demo}{" "}
 							<span aria-hidden='true'>↗</span>
 						</a>
+						)}
 						<a
 							href={project.repoUrl}
 							target='_blank'

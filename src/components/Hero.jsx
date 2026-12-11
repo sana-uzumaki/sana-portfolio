@@ -63,12 +63,14 @@ export default function Hero() {
 								</svg>
 							</span>
 						</a>
+						{siteContent.resumeHref && (
 						<a
 							href={siteContent.resumeHref}
 							download
 							className='portfolio-hero-secondary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
 							{siteContent.resumeLabel}
 						</a>
+						)}
 					</div>
 				</div>
 			</div>
