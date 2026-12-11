@@ -1,39 +1,48 @@
-import { useEffect, useState } from "react";
-
 import { aboutContent } from "../content/about.js";
 
-function ChapterArtwork({ kind }) {
+const CODE_LINES = [
+	[["k", "const"], ["v", " curiosity"], ["p", " = ["]],
+	[["s", '  "why"'], ["p", ","], ["s", ' "how"'], ["p", ","], ["s", ' "what if"']],
+	[["p", "];"]],
+	[["v", "curiosity"], ["p", "."], ["f", "forEach"], ["p", "(q => "], ["f", "makeItReal"], ["p", "(q));"]],
+];
+
+function ChapterVisual({ kind }) {
 	if (kind === "inquiry") {
 		return (
-			<div className='about-art about-art-inquiry' aria-hidden='true'>
-				<span className='about-art-label'>A good place to begin</span>
-				<div className='about-inquiry-words'>
-					<span>WHY?</span>
-					<span>HOW?</span>
-					<span>WHAT IF?</span>
+			<div className='about-window' aria-hidden='true'>
+				<div className='about-window-bar'>
+					<i></i><i></i><i></i>
+					<span>curiosity.js</span>
 				</div>
-				<div className='about-art-baseline'>
-					<span>Stay curious</span>
-					<span className='about-art-arrow'>↘</span>
-					<span>Make it real</span>
-				</div>
+				<pre className='about-code'>
+					{CODE_LINES.map((line, index) => (
+						<div key={index}>
+							<em>{index + 1}</em>
+							{line.map(([type, text], i) => (
+								<span className={`tok-${type}`} key={i}>{text}</span>
+							))}
+						</div>
+					))}
+				</pre>
 			</div>
 		);
 	}
 
 	if (kind === "building") {
 		return (
-			<div className='about-art about-art-building' aria-hidden='true'>
-				<span className='about-art-label'>From first thought to in use</span>
-				<div className='about-build-flow'>
-					<span className='about-build-node'>IDEA</span>
-					<span className='about-build-node'>LOGIC</span>
-					<span className='about-build-node'>INTERFACE</span>
+			<div className='about-window' aria-hidden='true'>
+				<div className='about-window-bar'>
+					<i></i><i></i><i></i>
+					<span>localhost:5173</span>
 				</div>
-				<div className='about-build-capabilities'>
-					{aboutContent.chapters[1].capabilities.map((capability) => (
-						<span key={capability}>{capability}</span>
-					))}
+				<div className='about-wire'>
+					<div className='about-wire-nav'><b></b><s></s><s></s><s></s></div>
+					<div className='about-wire-hero'>
+						<span></span><span></span>
+						<u></u>
+					</div>
+					<div className='about-wire-cards'><i></i><i></i><i></i></div>
 				</div>
 			</div>
 		);
@@ -41,89 +50,81 @@ function ChapterArtwork({ kind }) {
 
 	if (kind === "systems") {
 		return (
-			<div className='about-art about-art-systems' aria-hidden='true'>
-				<svg
-					className='about-systems-lines'
-					viewBox='0 0 420 340'
-					fill='none'
-					preserveAspectRatio='xMidYMid meet'>
-					<circle cx='210' cy='170' r='112' />
-					<circle cx='210' cy='170' r='66' />
-					<path d='M210 58v224M98 170h224M131 91l158 158M289 91 131 249' />
-					<circle cx='210' cy='58' r='5' />
-					<circle cx='322' cy='170' r='5' />
-					<circle cx='210' cy='282' r='5' />
-					<circle cx='98' cy='170' r='5' />
+			<div className='about-window about-window-plain' aria-hidden='true'>
+				<svg className='about-hub' viewBox='0 0 320 150' fill='none'>
+					<path d='M160 75 60 30M160 75l100-45M160 75 60 120M160 75l100 45' />
+					<circle cx='160' cy='75' r='26' className='hub-core' />
+					<text x='160' y='79' textAnchor='middle'>SYSTEMS</text>
+					{[
+						[60, 30, "AI"],
+						[260, 30, "LINUX"],
+						[60, 120, "HARDWARE"],
+						[260, 120, "OPEN SOURCE"],
+					].map(([x, y, label]) => (
+						<g key={label}>
+							<rect x={x - 38} y={y - 12} width='76' height='24' rx='12' />
+							<text x={x} y={y + 3.5} textAnchor='middle'>{label}</text>
+						</g>
+					))}
 				</svg>
-				<div className='about-system-center'>
-					<span>INTEREST</span>
-					<strong>SYSTEMS</strong>
-				</div>
-				<span className='about-system-node about-system-ai'>AI</span>
-				<span className='about-system-node about-system-linux'>LINUX</span>
-				<span className='about-system-node about-system-hardware'>HARDWARE</span>
-				<span className='about-system-node about-system-open'>OPEN SOURCE</span>
-				<span className='about-art-label'>Different parts. Shared curiosity.</span>
 			</div>
 		);
 	}
 
 	return (
-		<div className='about-art about-art-education' aria-hidden='true'>
-			<span className='about-art-label'>A foundation in progress</span>
-			<strong className='about-education-mark'>
-				CS<span>&amp;</span>E
-			</strong>
-			<div className='about-education-caption'>
-				<span>Computer Science</span>
-				<span>Second year · In progress</span>
+		<div className='about-window about-window-plain' aria-hidden='true'>
+			<div className='about-timeline'>
+				{["Year 1", "Year 2", "Year 3", "Year 4"].map((year, index) => (
+					<div
+						className={`about-step${index === 0 ? " is-done" : ""}${index === 1 ? " is-current" : ""}`}
+						key={year}>
+						<span className='about-step-dot'></span>
+						<span className='about-step-label'>{year}</span>
+					</div>
+				))}
 			</div>
-			<span className='about-education-rule'></span>
-			<span className='about-education-next'>NEXT: KEEP EXPLORING</span>
+			<p className='about-timeline-note'>
+				B.E. Computer Science &amp; Engineering <span>· In progress</span>
+			</p>
 		</div>
 	);
 }
 
+function ProfileCard() {
+	const { profile } = aboutContent;
+	return (
+		<aside className='about-profile reveal' aria-label='Profile summary'>
+			<div className='about-profile-top'>
+				<div className='about-avatar'>
+					{profile.photo ? (
+						<img src={profile.photo} alt={profile.name} width='72' height='72' />
+					) : (
+						<span aria-hidden='true'>{profile.initials}</span>
+					)}
+				</div>
+				<div>
+					<p className='about-profile-name'>{profile.name}</p>
+					<p className='about-profile-role'>{profile.role}</p>
+				</div>
+			</div>
+			<p className='about-profile-college'>{profile.college}</p>
+			<p className='about-status'>
+				<span aria-hidden='true'></span>
+				{profile.status}
+			</p>
+			<dl className='about-stats'>
+				{profile.stats.map((stat) => (
+					<div key={stat.label}>
+						<dt>{stat.value}</dt>
+						<dd>{stat.label}</dd>
+					</div>
+				))}
+			</dl>
+		</aside>
+	);
+}
+
 export default function About() {
-	const [currentChapter, setCurrentChapter] = useState(0);
-
-	useEffect(() => {
-		const chapters = document.querySelectorAll("#about [data-about-chapter]");
-		if (!("IntersectionObserver" in window)) return undefined;
-
-		const visibleChapters = new Set();
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) visibleChapters.add(entry.target);
-					else visibleChapters.delete(entry.target);
-				});
-
-				const viewportCenter = window.innerHeight / 2;
-				const closestChapter = [...visibleChapters].reduce(
-					(closest, chapter) => {
-						const bounds = chapter.getBoundingClientRect();
-						const distance = Math.abs(
-							bounds.top + bounds.height / 2 - viewportCenter,
-						);
-						return distance < closest.distance
-							? { element: chapter, distance }
-							: closest;
-					},
-					{ element: null, distance: Infinity },
-				);
-
-				if (closestChapter.element) {
-					setCurrentChapter(Number(closestChapter.element.dataset.aboutChapter));
-				}
-			},
-			{ rootMargin: "-36% 0px -36% 0px", threshold: 0 },
-		);
-
-		chapters.forEach((chapter) => observer.observe(chapter));
-		return () => observer.disconnect();
-	}, []);
-
 	return (
 		<section
 			id='about'
@@ -132,64 +133,41 @@ export default function About() {
 			aria-labelledby='about-title'>
 			<div className='section-divider' aria-hidden='true'></div>
 			<div className='about-experience'>
-				<header className='about-introduction reveal'>
-					<span className='about-overline'>ABOUT / FIELD NOTES</span>
-					<h2 id='about-title'>A little about the person behind the code.</h2>
-				</header>
+				<div className='about-intro'>
+					<header className='about-introduction reveal'>
+						<span className='about-overline'>{aboutContent.overline}</span>
+						<h2 id='about-title'>{aboutContent.title}</h2>
+						<p className='about-lead'>{aboutContent.lead}</p>
+					</header>
+					<ProfileCard />
+				</div>
 
-				<div
-					className='about-story'
-					style={{
-						"--about-progress": `${((currentChapter + 1) / aboutContent.chapters.length) * 100}%`,
-					}}>
-					<nav className='about-chapter-rail' aria-label='About chapters'>
-						<span className='about-rail-heading'>IN FOUR CHAPTERS</span>
-						<span className='about-rail-track' aria-hidden='true'></span>
-						<ol>
-							{aboutContent.chapters.map((chapter, index) => (
-								<li key={chapter.number}>
-									<a
-										href={`#about-chapter-${chapter.number}`}
-										aria-current={
-											currentChapter === index ? "step" : undefined
-										}>
-										<span>{chapter.number}</span>
-										<span>{chapter.railTitle}</span>
-									</a>
-								</li>
-							))}
-						</ol>
-					</nav>
-
-					<div className='about-chapters'>
-						{aboutContent.chapters.map((chapter, index) => (
-							<article
-								className={`about-chapter about-chapter-${chapter.kind}`}
-								id={`about-chapter-${chapter.number}`}
-								data-about-chapter={index}
-								key={chapter.number}>
-								<div className='about-chapter-copy'>
-									<span className='about-chapter-kicker reveal'>
-										{chapter.number} <span>/</span> {chapter.label}
-									</span>
-									<h3 className='about-chapter-title reveal'>
-										{chapter.title}
-									</h3>
-									<div className='about-chapter-body reveal'>
-										{chapter.paragraphs.map((paragraph) => (
-											<p key={paragraph}>{paragraph}</p>
-										))}
-									</div>
-									<p className='about-chapter-signoff reveal'>
-										{chapter.signoff}
-									</p>
-								</div>
-								<div className='about-chapter-art reveal'>
-									<ChapterArtwork kind={chapter.kind} />
-								</div>
-							</article>
-						))}
-					</div>
+				<div className='about-grid'>
+					{aboutContent.chapters.map((chapter) => (
+						<article
+							className='about-card reveal'
+							id={`about-chapter-${chapter.number}`}
+							key={chapter.number}>
+							<ChapterVisual kind={chapter.kind} />
+							<span className='about-chapter-kicker'>
+								{chapter.number} <span>/</span> {chapter.label}
+							</span>
+							<h3 className='about-chapter-title'>{chapter.title}</h3>
+							<div className='about-chapter-body'>
+								{chapter.paragraphs.map((paragraph) => (
+									<p key={paragraph}>{paragraph}</p>
+								))}
+							</div>
+							{chapter.capabilities && (
+								<ul className='about-chips'>
+									{chapter.capabilities.map((capability) => (
+										<li key={capability}>{capability}</li>
+									))}
+								</ul>
+							)}
+							<p className='about-chapter-signoff'>{chapter.signoff}</p>
+						</article>
+					))}
 				</div>
 			</div>
 		</section>

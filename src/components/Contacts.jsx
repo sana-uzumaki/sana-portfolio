@@ -54,6 +54,10 @@ export default function Contacts() {
 				<div className="contact-panel reveal">
 					<div className="contact-content">
 						<div className="contact-label">{contactsContent.eyebrow}</div>
+						<p className="contact-availability">
+							<span aria-hidden="true"></span>
+							{contactsContent.availability}
+						</p>
 						<h2 id="contact-title" className="contact-heading">
 							<span className="sr-only">Have something in mind? Let's talk, let's build, let's deploy.</span>
 							<span aria-hidden="true">
@@ -72,6 +76,10 @@ export default function Contacts() {
 						<a className="contact-primary-cta" href={`mailto:${contactsContent.email}`}>
 							<span>Start a conversation</span>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+						</a>
+
+						<a className="contact-email" href={`mailto:${contactsContent.email}`}>
+							{contactsContent.email}
 						</a>
 
 						<nav className="contact-socials" aria-label={contactsContent.socialLinksLabel}>
