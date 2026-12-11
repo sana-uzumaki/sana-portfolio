@@ -12,41 +12,37 @@ export default function Contacts() {
 		<section id='contact' data-active='false' className='full-section py-gutter-xl' aria-labelledby='contact-title'>
 			<div className='section-divider' aria-hidden='true'></div>
 			<div className='contact-experience'>
-				<div className='contact-heading-row'>
+				<div className='contact-panel reveal'>
 					<div className='contact-label'>
 						<span className='section-number'>{contactsContent.eyebrow.split(" / ")[0]} /</span>
 						<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
 					</div>
-					<span className='contact-heading-note'>THE NEXT STEP STARTS HERE</span>
-				</div>
 
-				<div className='contact-layout reveal'>
-					<div className='contact-copy'>
-						<div className='contact-main-copy'>
-							<h2 id='contact-title'>Let's create<span>something meaningful.</span></h2>
-							<p className='contact-description'>{contactsContent.description}</p>
-						</div>
+					<div className='contact-centered'>
+						<p className='contact-kicker'>LET'S CONNECT</p>
+						<h2 id='contact-title'>Ready to build<span>something great?</span></h2>
+						<p className='contact-description'>{contactsContent.description}</p>
 						<a className='contact-primary-cta' href={`mailto:${contactsContent.email}`}>
 							<span>Start a conversation</span>
 							<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14M13 5l7 7-7 7' /></svg>
 						</a>
-						<p className='contact-email-note'>{contactsContent.email}</p>
-					</div>
+						<a className='contact-email-note' href={`mailto:${contactsContent.email}`}>{contactsContent.email}</a>
 
-					<nav className='contact-socials' aria-label={contactsContent.socialLinksLabel}>
-						{contactsContent.socialLinks.map((link) => (
-							<a
-								className='social-link'
-								href={link.email ? `mailto:${contactsContent.email}` : link.href}
-								target={link.external ? "_blank" : undefined}
-								rel={link.external ? "noopener noreferrer" : undefined}
-								aria-label={link.label}
-								title={link.label}
-								key={link.label}>
-								<SocialIcon type={link.type} />
-							</a>
-						))}
-					</nav>
+						<nav className='contact-socials' aria-label={contactsContent.socialLinksLabel}>
+							{contactsContent.socialLinks.map((link) => (
+								<a
+									className='social-link'
+									href={link.email ? `mailto:${contactsContent.email}` : link.href}
+									target={link.external ? "_blank" : undefined}
+									rel={link.external ? "noopener noreferrer" : undefined}
+									aria-label={link.label}
+									title={link.label}
+									key={link.label}>
+									<SocialIcon type={link.type} />
+								</a>
+							))}
+						</nav>
+					</div>
 				</div>
 			</div>
 		</section>
