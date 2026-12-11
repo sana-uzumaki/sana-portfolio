@@ -41,6 +41,7 @@ export default function Contacts() {
 			data-active='false'
 			className='full-section py-gutter-xl'>
 			<div className='section-divider' aria-hidden='true'></div>
+
 			<div className='contact-experience'>
 				<div className='contact-panel reveal'>
 					<header className='contact-copy'>
@@ -50,6 +51,11 @@ export default function Contacts() {
 							</span>
 							<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
 						</div>
+
+						<p className='contact-availability'>
+							<span className='contact-availability-dot' aria-hidden='true'></span>
+							OPEN TO INTERNSHIP OPPORTUNITIES
+						</p>
 
 						<div className='contact-main-copy'>
 							<h2>
@@ -62,9 +68,10 @@ export default function Contacts() {
 						</div>
 					</header>
 
-					<div
+					<nav
 						className='contact-socials'
 						aria-label={contactsContent.socialLinksLabel}>
+						<span className='contact-socials-label'>DIRECT CONNECTIONS</span>
 						{contactsContent.socialLinks.map((link) => (
 							<a
 								className='social-link'
@@ -81,7 +88,7 @@ export default function Contacts() {
 								<span className='social-tooltip'>{link.tooltip}</span>
 							</a>
 						))}
-					</div>
+					</nav>
 				</div>
 
 				<div className='contact-footer'>
