@@ -1,8 +1,8 @@
 export const contactsContent = {
 	eyebrow: "05 / Contact",
-	title: "Ready to build something great?",
+	title: "Have something in mind? Let's talk.",
 	description:
-		"I'm looking for internship opportunities and real-world projects where I can contribute, collaborate, and grow as a developer.",
+		"Have an idea, a project, or an opportunity? Drop me a message. I'd be happy to hear from you and explore what we can build together.",
 	email: "sana0630@gmail.com",
 	socialLinksLabel: "Social links",
 	socialLinks: [
@@ -31,6 +31,13 @@ export const contactsContent = {
 			tooltip: "Coding",
 			type: "coding",
 			href: "https://leetcode.com/",
+			external: true,
+		},
+		{
+			label: "X",
+			tooltip: "X",
+			type: "x",
+			href: "https://x.com/",
 			external: true,
 		},
 	],
