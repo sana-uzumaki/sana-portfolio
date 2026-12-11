@@ -21,18 +21,6 @@ function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 	});
 }
 
-function observeLoopWidth(track, observers) {
-	let loopWidth = track.scrollWidth / 2;
-	if ("ResizeObserver" in window) {
-		const observer = new ResizeObserver(() => {
-			loopWidth = track.scrollWidth / 2;
-		});
-		observer.observe(track);
-		observers.add(observer);
-	}
-	return () => loopWidth;
-}
-
 export function initPortfolioInteractions(lenis) {
 	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 	let reducedMotion = motionQuery.matches;
@@ -41,8 +29,8 @@ export function initPortfolioInteractions(lenis) {
 	const animationFrames = new Set();
 	const timers = new Set();
 	const cleanupTasks = [];
-	const pendingRequests = new Set();
 	const motionChangeCallbacks = [];
+	const pendingRequests = new Set();
 	let disposed = false;
 
 	function on(target, type, listener, options = {}) {
@@ -237,128 +225,6 @@ export function initPortfolioInteractions(lenis) {
 		sections.forEach((s) => observer.observe(s));
 	}
 
-
-
-	(function initProjectAutoScroll() {
-		const viewport = document.getElementById("projects-marquee");
-		const track = document.getElementById("projects-track");
-		const section = document.getElementById("projects");
-		const prev = document.getElementById("projects-prev");
-		const next = document.getElementById("projects-next");
-		if (!viewport || !track || !section) return;
-		const originals = Array.from(track.children);
-		const clones = [];
-		if (originals.length > 1) {
-			originals.forEach((card) => {
-				const clone = card.cloneNode(true);
-				clones.push(clone);
-				clone.setAttribute("aria-hidden", "true");
-				clone
-					.querySelectorAll(".project-card-visual img")
-					.forEach((image) => {
-						image.addEventListener(
-							"error",
-							() => {
-								image
-									.closest(".project-card-visual")
-									?.classList.add("image-missing");
-								image.remove();
-							},
-							{ once: true, signal: controller.signal },
-						);
-					});
-				clone
-					.querySelectorAll("a,button,[tabindex]")
-					.forEach((el) => el.setAttribute("tabindex", "-1"));
-				track.appendChild(clone);
-			});
-			track.dataset.looped = "true";
-		}
-		cleanupTasks.push(() => {
-			clones.forEach((clone) => clone.remove());
-			delete track.dataset.looped;
-		});
-		const getLoopWidth = observeLoopWidth(track, observers);
-
-		let raf = 0,
-			last = 0,
-			paused = false,
-			manualScroll = false,
-			active = false;
-		let controlTimeout;
-		const speed = 18;
-		function tick(now) {
-			if (!last) last = now;
-			const delta = Math.min((now - last) / 1000, 0.05);
-			last = now;
-			if (active && !paused && !manualScroll && !reducedMotion && !document.hidden) {
-				const loopWidth = getLoopWidth();
-				if (loopWidth > 0) {
-					viewport.scrollLeft += speed * delta;
-					if (viewport.scrollLeft >= loopWidth)
-						viewport.scrollLeft -= loopWidth;
-				}
-			}
-			raf = requestFrame(tick);
-		}
-		function update() {
-			const run =
-				active && !paused && !manualScroll && !reducedMotion && !document.hidden;
-			if (run && !raf) {
-				last = 0;
-				raf = requestFrame(tick);
-			} else if (!run && raf) {
-				cancelFrame(raf);
-				raf = 0;
-				last = 0;
-			}
-		}
-		function move(direction) {
-			manualScroll = true;
-			update();
-			scrollMarqueeByCard(viewport, track, direction, reducedMotion);
-			clearScheduledTimeout(controlTimeout);
-			if (reducedMotion) {
-				manualScroll = false;
-				update();
-			} else {
-				controlTimeout = scheduleTimeout(() => {
-					manualScroll = false;
-					update();
-				}, 700);
-			}
-		}
-		on(prev, "click", () => move(-1));
-		on(next, "click", () => move(1));
-		if (originals.length < 2) return;
-
-		const observer = createObserver(
-			(entries) => {
-				active = entries.some((entry) => entry.isIntersecting);
-				update();
-			},
-			{ threshold: 0.15 },
-		);
-		observer.observe(section);
-		motionChangeCallbacks.push(update);
-		const pause = () => {
-			paused = true;
-			update();
-		};
-		const resume = () => {
-			paused = false;
-			update();
-		};
-		on(viewport, "mouseenter", pause);
-		on(viewport, "mouseleave", resume);
-		on(viewport, "focusin", pause);
-		on(viewport, "focusout", resume);
-		on(viewport, "touchstart", pause, { passive: true });
-		on(viewport, "touchend", resume, { passive: true });
-		on(document, "visibilitychange", update);
-		update();
-	})();
-
 	(function initAchievementAutoScroll() {
 		const viewport = document.getElementById("achievements-marquee");
 		const track = document.getElementById("achievements-track");
@@ -376,7 +242,7 @@ export function initPortfolioInteractions(lenis) {
 				clone.setAttribute("aria-hidden", "true");
 				clone
 					.querySelectorAll("a,button,[tabindex]")
-					.forEach((el) => el.setAttribute("tabindex", "-1"));
+					.forEach((element) => element.setAttribute("tabindex", "-1"));
 				track.appendChild(clone);
 			});
 			track.dataset.looped = "true";
@@ -385,17 +251,17 @@ export function initPortfolioInteractions(lenis) {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
 		});
-		const getLoopWidth = observeLoopWidth(track, observers);
 
-		let raf = 0,
-			last = 0,
-			hoveredCard = false,
-			focused = false,
-			pointerActive = false,
-			manualScroll = false,
-			active = false;
+		let raf = 0;
+		let last = 0;
+		let hoveredCard = false;
+		let focused = false;
+		let pointerActive = false;
+		let manualScroll = false;
+		let active = false;
 		let controlTimeout;
 		const speed = 22;
+
 		function tick(now) {
 			if (!last) last = now;
 			const delta = Math.min((now - last) / 1000, 0.05);
@@ -412,12 +278,14 @@ export function initPortfolioInteractions(lenis) {
 				const loopWidth = track.scrollWidth / 2;
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
-					if (viewport.scrollLeft >= loopWidth)
+					if (viewport.scrollLeft >= loopWidth) {
 						viewport.scrollLeft -= loopWidth;
+					}
 				}
 			}
 			raf = requestFrame(tick);
 		}
+
 		function update() {
 			const shouldRun =
 				active &&
@@ -437,6 +305,7 @@ export function initPortfolioInteractions(lenis) {
 				last = 0;
 			}
 		}
+
 		function move(direction) {
 			manualScroll = true;
 			update();
@@ -452,6 +321,7 @@ export function initPortfolioInteractions(lenis) {
 				}, 700);
 			}
 		}
+
 		on(prev, "click", () => move(-1));
 		on(next, "click", () => move(1));
 		if (originals.length < 2) return;
@@ -465,6 +335,7 @@ export function initPortfolioInteractions(lenis) {
 		);
 		observer.observe(section);
 		motionChangeCallbacks.push(update);
+
 		Array.from(track.children).forEach((card) => {
 			on(card, "mouseenter", () => {
 				hoveredCard = true;
@@ -513,6 +384,8 @@ export function initPortfolioInteractions(lenis) {
 		);
 		update();
 	})();
+
+
 
 	const skillTabs = Array.from(document.querySelectorAll(".skill-tab"));
 	const skillChips = document.querySelectorAll(".skill-chip");

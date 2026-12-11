@@ -2,8 +2,6 @@ export const projectsContent = {
 	eyebrow: "03 / Projects",
 	title: "Featured Projects",
 	listLabel: "Featured projects list",
-	previousLabel: "Previous project",
-	nextLabel: "Next project",
 	imageAltSuffix: " preview",
 	projectLabel: "PROJECT",
 	actions: {

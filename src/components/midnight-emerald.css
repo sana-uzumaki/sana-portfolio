@@ -96,7 +96,7 @@ section [class*="bg-surface-container-low"] {
   background: linear-gradient(145deg, rgba(20, 24, 28, 0.98), rgba(15, 18, 22, 0.98)) !important;
   border-color: var(--line) !important;
 }
-section article:not(.about-bento-card) {
+section article:not(.about-scroll-card) {
   border-color: var(--line);
 }
 section article:hover {
@@ -153,20 +153,18 @@ section .section-divider,
 }
 
 /* About cards */
-.about-bento-card {
+.about-scroll-card {
   border-color: #343D46 !important;
   background: linear-gradient(150deg, #191F25, #11161A) !important;
 }
-.about-bento-card:hover,
-.about-bento-card.is-active {
+.about-scroll-card:hover {
   border-color: rgba(255, 193, 90, 0.48) !important;
 }
-.about-bento-category,
-.about-bento-subtitle,
-.about-bento-description { color: var(--muted) !important; }
-.about-bento-title { color: var(--ink) !important; }
-.about-bento-number { color: rgba(245, 166, 35, 0.045) !important; }
-.about-bento-card.is-active .about-bento-number { color: rgba(245, 166, 35, 0.075) !important; }
+.about-card-category,
+.about-card-subtitle,
+.about-card-description { color: var(--muted) !important; }
+.about-card-title { color: var(--ink) !important; }
+.about-card-number { color: rgba(245, 166, 35, 0.045) !important; }
 .about-footnote { color: #A3A8AD !important; }
 .about-pulse { background: var(--accent-secondary) !important; box-shadow: 0 0 10px rgba(255, 193, 90, 0.42) !important; }
 

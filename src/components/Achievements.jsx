@@ -127,7 +127,6 @@ export default function Achievements() {
 							))}
 						</p>
 					</div>
-
 					<div className='flex items-center gap-gutter-sm'>
 						<button
 							id='achievements-prev'
