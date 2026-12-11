@@ -167,17 +167,6 @@ section .section-divider,
 .about-bento-title { color: var(--ink) !important; }
 .about-bento-number { color: rgba(245, 166, 35, 0.045) !important; }
 .about-bento-card.is-active .about-bento-number { color: rgba(245, 166, 35, 0.075) !important; }
-.about-bento-indicator {
-  color: var(--accent-secondary) !important;
-  border-color: rgba(255, 193, 90, 0.28) !important;
-  background: rgba(255, 193, 90, 0.055) !important;
-}
-.about-bento-card.is-active .about-bento-indicator {
-  color: #17120A !important;
-  border-color: var(--lime) !important;
-  background: var(--lime) !important;
-  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.12) !important;
-}
 .about-footnote { color: #A3A8AD !important; }
 .about-pulse { background: var(--accent-secondary) !important; box-shadow: 0 0 10px rgba(255, 193, 90, 0.42) !important; }
 

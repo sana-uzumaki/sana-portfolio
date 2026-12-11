@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { aboutContent } from "../content/about.js";
 
 export default function About() {
 	const [activeCard, setActiveCard] = useState(0);
+	const cardRefs = useRef(new Map());
+	const cardAnimations = useRef(new Map());
+	const previousRects = useRef(null);
 	const orderedFeatures = aboutContent.features
 		.map((feature, index) => ({ feature, index }))
 		.sort((first, second) => {
@@ -11,6 +14,72 @@ export default function About() {
 			if (second.index === activeCard) return 1;
 			return 0;
 		});
+
+	useLayoutEffect(() => {
+		const startingRects = previousRects.current;
+		previousRects.current = null;
+		if (
+			!startingRects ||
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			return;
+		}
+
+		cardRefs.current.forEach((card, index) => {
+			const start = startingRects.get(index);
+			if (!start) return;
+
+			const end = card.getBoundingClientRect();
+			const deltaX = start.left - end.left;
+			const deltaY = start.top - end.top;
+			const scaleX = start.width / end.width;
+			const scaleY = start.height / end.height;
+
+			if (
+				Math.abs(deltaX) < 1 &&
+				Math.abs(deltaY) < 1 &&
+				Math.abs(scaleX - 1) < 0.01 &&
+				Math.abs(scaleY - 1) < 0.01
+			) {
+				return;
+			}
+
+			const animation = card.animate(
+				[
+					{
+						transform: `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`,
+						transformOrigin: "top left",
+					},
+					{
+						transform: "translate(0, 0) scale(1, 1)",
+						transformOrigin: "top left",
+					},
+				],
+				{
+					duration: 620,
+					easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+				},
+			);
+			cardAnimations.current.set(index, animation);
+			animation.onfinish = () => {
+				if (cardAnimations.current.get(index) === animation) {
+					cardAnimations.current.delete(index);
+				}
+			};
+		});
+	}, [activeCard]);
+
+	const selectCard = (index) => {
+		cardAnimations.current.forEach((animation) => animation.cancel());
+		cardAnimations.current.clear();
+		previousRects.current = new Map(
+			Array.from(cardRefs.current, ([cardIndex, card]) => [
+				cardIndex,
+				card.getBoundingClientRect(),
+			]),
+		);
+		setActiveCard((currentCard) => (currentCard === index ? 0 : index));
+	};
 
 	return (
 		<section
@@ -39,6 +108,10 @@ export default function About() {
 				<div className='about-bento-grid has-active'>
 					{orderedFeatures.map(({ feature, index }) => (
 						<article
+							ref={(card) => {
+								if (card) cardRefs.current.set(index, card);
+								else cardRefs.current.delete(index);
+							}}
 							className={`about-bento-card ${
 								activeCard === index
 									? "about-bento-card--feature is-active"
@@ -50,11 +123,7 @@ export default function About() {
 								aria-expanded={activeCard === index}
 								aria-controls={`about-feature-description-${index}`}
 								className='about-bento-trigger'
-								onClick={() =>
-									setActiveCard((currentCard) =>
-										currentCard === index ? 0 : index,
-									)
-								}>
+								onClick={() => selectCard(index)}>
 								<span className='about-bento-number' aria-hidden='true'>
 									{String(index + 1).padStart(2, "0")}
 								</span>
@@ -73,9 +142,6 @@ export default function About() {
 									<span className='about-bento-subtitle'>
 										{feature.subtitle}
 									</span>
-								</span>
-								<span className='about-bento-indicator' aria-hidden='true'>
-									{activeCard === index ? "−" : "+"}
 								</span>
 							</button>
 							<p
