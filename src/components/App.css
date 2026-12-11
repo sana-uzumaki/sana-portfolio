@@ -2536,7 +2536,7 @@ section h2 {
 	}
 }
 
-/* Contact section — exact compact Carbon & Amber single-card design. */
+/* Contact section — exact single-card Carbon & Amber design. */
 #contact {
 	background: transparent !important;
 	background-color: transparent !important;
@@ -2545,24 +2545,23 @@ section h2 {
 	display: none !important;
 }
 #contact .contact-experience {
-	width: 100%;
-	max-width: 1120px;
+	width: min(100%, 1120px);
 	margin-inline: auto;
 	padding-inline: clamp(1.1rem, 3vw, 2rem);
 }
 #contact .contact-panel.reveal {
 	position: relative;
 	isolation: isolate;
-	overflow: hidden;
-	width: min(100%, 900px);
-	min-height: 330px;
-	margin-inline: auto;
-	padding: 48px 54px !important;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
 	justify-content: space-between;
 	gap: 35px;
+	width: min(100%, 900px);
+	min-height: 370px;
+	margin-inline: auto;
+	padding: 42px 54px !important;
+	overflow: hidden;
 	border: 1px solid rgba(220, 155, 65, 0.19) !important;
 	border-radius: 22px !important;
 	background:
@@ -2590,8 +2589,8 @@ section h2 {
 	pointer-events: none;
 }
 #contact .contact-panel.reveal::after {
-	display: none !important;
 	content: none !important;
+	display: none !important;
 }
 #contact .contact-panel.reveal:hover {
 	transform: translateY(-3px);
