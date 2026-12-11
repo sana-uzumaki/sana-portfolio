@@ -2877,3 +2877,73 @@ section h2 {
 @media (prefers-reduced-motion: reduce) {
 	#contact .contact-email-note { transition: none; }
 }
+
+/* Contact refinement — one compact card, no oversized outer treatment. */
+#contact .contact-experience {
+	width: min(100%, 1120px);
+	padding-inline: clamp(1.1rem, 3vw, 2rem);
+}
+#contact .contact-panel.reveal {
+	width: min(100%, 960px);
+	min-height: clamp(320px, 34vw, 390px);
+	margin-inline: auto;
+	padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 4rem) !important;
+	border: 1px solid rgba(214, 164, 92, 0.22) !important;
+	border-radius: 22px !important;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(214, 164, 92, 0.105), transparent 52%),
+		linear-gradient(145deg, #171d19 0%, #111713 58%, #0e1310 100%) !important;
+	box-shadow:
+		0 18px 55px rgba(0, 0, 0, 0.2),
+		inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+}
+#contact .contact-panel.reveal::after {
+	display: none;
+}
+#contact .contact-panel::before {
+	width: min(30rem, 64vw);
+	box-shadow:
+		0 0 0 30px rgba(214, 164, 92, 0.016),
+		0 0 0 60px rgba(214, 164, 92, 0.01);
+}
+#contact .contact-centered {
+	width: min(100%, 680px);
+}
+#contact .contact-centered h2 {
+	font-size: clamp(2.7rem, 5.6vw, 4.7rem);
+}
+#contact .contact-description {
+	max-width: 510px;
+	margin-top: 1.15rem;
+}
+#contact .contact-primary-cta {
+	margin-top: 1.55rem;
+}
+#contact .contact-socials {
+	margin-top: 1.4rem;
+	gap: 11px;
+}
+#contact .social-link {
+	width: 42px;
+	height: 42px;
+	flex-basis: 42px;
+}
+@media (max-width: 700px) {
+	#contact .contact-panel.reveal {
+		min-height: 0;
+		padding: 4.6rem 1.25rem 2rem !important;
+		border-radius: 18px !important;
+	}
+	#contact .contact-centered h2 {
+		font-size: clamp(2.45rem, 10vw, 3.7rem);
+	}
+	#contact .contact-description {
+		max-width: 34ch;
+		line-height: 1.75;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	#contact .contact-panel.reveal {
+		transition: none !important;
+	}
+}
