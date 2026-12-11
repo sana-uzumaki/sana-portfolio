@@ -1,5 +1,5 @@
 export const contactsContent = {
-	eyebrow: "05 / Contact",
+	eyebrow: "Contact",
 	title: "Have something in mind? Let's talk.",
 	description:
 		"Have an idea, a project, or an opportunity? Drop me a message. I'd be happy to hear from you and explore what we can build together.",

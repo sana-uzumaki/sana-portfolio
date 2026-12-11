@@ -53,6 +53,7 @@ export default function Contacts() {
 			<div className="contact-experience">
 				<div className="contact-panel reveal">
 					<div className="contact-content">
+						<span className="contact-index" aria-hidden="true">05</span>
 						<div className="contact-label">{contactsContent.eyebrow}</div>
 						<h2 id="contact-title" className="contact-heading">
 							<span className="sr-only">Have something in mind? Let's talk, let's build, let's deploy.</span>
