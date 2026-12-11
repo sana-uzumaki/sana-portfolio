@@ -3,7 +3,7 @@ export const contactsContent = {
 	title: "Ready to build something great?",
 	description:
 		"I'm looking for internship opportunities and real-world projects where I can contribute, collaborate, and grow as a developer.",
-	email: "sana0630c@gmail.com",
+	email: "sana0630@gmail.com",
 	socialLinksLabel: "Social links",
 	socialLinks: [
 		{
