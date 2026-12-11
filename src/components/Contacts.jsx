@@ -1,43 +1,89 @@
+import { useEffect, useState } from "react";
 import { contactsContent } from "../content/contacts.js";
 
 function SocialIcon({ type }) {
-	if (type === "github") return <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-7 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22' /></svg>;
-	if (type === "linkedin") return <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z' /><circle cx='4' cy='4' r='2' /></svg>;
-	if (type === "email") return <svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2' /><path d='m3 7 9 6 9-6' /></svg>;
-	return <svg viewBox='0 0 24 24' aria-hidden='true'><path d='m16 18 4-4-4-4M8 6l-4 6 4 6m5-14-2 16' /></svg>;
+	if (type === "github") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-7 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22" /></svg>;
+	if (type === "linkedin") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z" /><circle cx="4" cy="4" r="2" /></svg>;
+	if (type === "email") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>;
+	if (type === "x") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.5l7.3-8.4L1.9 2h6.5l4.4 6.7L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z" /></svg>;
+	return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 4-4-4-4M8 6l-4 6 4 6m5-14-2 16" /></svg>;
+}
+
+function useTypingWords(words) {
+	const [wordIndex, setWordIndex] = useState(0);
+	const [displayed, setDisplayed] = useState(words[0]);
+	const [deleting, setDeleting] = useState(true);
+
+	useEffect(() => {
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+		const currentWord = words[wordIndex];
+		const delay = deleting ? (displayed.length === 0 ? 260 : 58) : 105;
+
+		const timeout = window.setTimeout(() => {
+			if (deleting) {
+				const next = currentWord.slice(0, Math.max(0, displayed.length - 1));
+				setDisplayed(next);
+				if (next.length === 0) {
+					setWordIndex((current) => (current + 1) % words.length);
+					setDeleting(false);
+				}
+			} else {
+				const nextWord = words[wordIndex];
+				const next = nextWord.slice(0, displayed.length + 1);
+				setDisplayed(next);
+				if (next === nextWord) setDeleting(true);
+			}
+		}, deleting && displayed === currentWord ? 1250 : delay);
+
+		return () => window.clearTimeout(timeout);
+	}, [displayed, deleting, wordIndex, words]);
+
+	return displayed;
 }
 
 export default function Contacts() {
+	const animatedWord = useTypingWords(["talk", "build", "deploy"]);
+
 	return (
-		<section id='contact' data-active='false' className='full-section py-gutter-xl' aria-labelledby='contact-title'>
-			<div className='section-divider' aria-hidden='true'></div>
-			<div className='contact-experience'>
-				<div className='contact-panel reveal'>
-					<div className='contact-label'>
-						<span className='section-number'>{contactsContent.eyebrow.split(" / ")[0]} /</span>
-						<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
+		<section id="contact" data-active="false" className="full-section py-gutter-xl" aria-labelledby="contact-title">
+			<div className="section-divider" aria-hidden="true"></div>
+			<div className="contact-experience">
+				<div className="contact-panel reveal">
+					<div className="contact-label" aria-label="Section 05, Contact">
+						<span className="section-number">05 /</span>
+						<span>CONTACT</span>
 					</div>
 
-					<div className='contact-centered'>
-						<p className='contact-kicker'>LET'S CONNECT</p>
-						<h2 id='contact-title'>Ready to build<span>something great?</span></h2>
-						<p className='contact-description'>{contactsContent.description}</p>
-						<a className='contact-primary-cta' href={`mailto:${contactsContent.email}`}>
-							<span>Start a conversation</span>
-							<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14M13 5l7 7-7 7' /></svg>
-						</a>
-						<a className='contact-email-note' href={`mailto:${contactsContent.email}`}>{contactsContent.email}</a>
+					<div className="contact-content">
+						<h2 id="contact-title" className="contact-heading">
+							Have something<br />
+							in mind? Let's{" "}
+							<span className="contact-typing-word" aria-hidden="true">{animatedWord}</span>.
+						</h2>
+						<p className="contact-description">
+							Have an idea, a project, or an opportunity? Drop me a message.
+							I'd be happy to hear from you and explore what we can build together.
+						</p>
+					</div>
 
-						<nav className='contact-socials' aria-label={contactsContent.socialLinksLabel}>
+					<div className="contact-bottom">
+						<a className="contact-primary-cta" href={`mailto:${contactsContent.email}`}>
+							<span>Start a conversation</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+						</a>
+
+						<nav className="contact-socials" aria-label={contactsContent.socialLinksLabel}>
 							{contactsContent.socialLinks.map((link) => (
 								<a
-									className='social-link'
+									className={`social-link${link.type === "x" ? " social-link-x" : ""}`}
 									href={link.email ? `mailto:${contactsContent.email}` : link.href}
 									target={link.external ? "_blank" : undefined}
 									rel={link.external ? "noopener noreferrer" : undefined}
 									aria-label={link.label}
 									title={link.label}
-									key={link.label}>
+									key={link.label}
+								>
 									<SocialIcon type={link.type} />
 								</a>
 							))}
