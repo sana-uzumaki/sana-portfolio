@@ -47,14 +47,18 @@ function ChapterArtwork({ kind }) {
 					viewBox='0 0 420 340'
 					fill='none'
 					preserveAspectRatio='xMidYMid meet'>
-					<path d='M210 170 93 81M210 170 336 96M210 170 297 296M210 170 82 269' />
-					<circle cx='210' cy='170' r='8' />
-					<circle cx='93' cy='81' r='5' />
-					<circle cx='336' cy='96' r='5' />
-					<circle cx='297' cy='296' r='5' />
-					<circle cx='82' cy='269' r='5' />
+					<circle cx='210' cy='170' r='112' />
+					<circle cx='210' cy='170' r='66' />
+					<path d='M210 58v224M98 170h224M131 91l158 158M289 91 131 249' />
+					<circle cx='210' cy='58' r='5' />
+					<circle cx='322' cy='170' r='5' />
+					<circle cx='210' cy='282' r='5' />
+					<circle cx='98' cy='170' r='5' />
 				</svg>
-				<span className='about-system-node about-system-center'>SYSTEMS</span>
+				<div className='about-system-center'>
+					<span>INTEREST</span>
+					<strong>SYSTEMS</strong>
+				</div>
 				<span className='about-system-node about-system-ai'>AI</span>
 				<span className='about-system-node about-system-linux'>LINUX</span>
 				<span className='about-system-node about-system-hardware'>HARDWARE</span>

@@ -1,155 +1,95 @@
 import { contactsContent } from "../content/contacts.js";
 
-function ContactField({ field }) {
+function SocialIcon({ type }) {
+	if (type === "github") {
+		return (
+			<svg viewBox='0 0 24 24' aria-hidden='true'>
+				<path d='M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-7 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22' />
+			</svg>
+		);
+	}
+
+	if (type === "linkedin") {
+		return (
+			<svg viewBox='0 0 24 24' aria-hidden='true'>
+				<path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z' />
+				<circle cx='4' cy='4' r='2' />
+			</svg>
+		);
+	}
+
+	if (type === "email") {
+		return (
+			<svg viewBox='0 0 24 24' aria-hidden='true'>
+				<rect x='3' y='5' width='18' height='14' rx='2' />
+				<path d='m3 7 9 6 9-6' />
+			</svg>
+		);
+	}
+
 	return (
-		<div className='flex flex-col gap-1.5'>
-			<label
-				htmlFor={field.id}
-				className='font-label text-label-md text-on-surface'>
-				{field.label}
-			</label>
-			{field.type === "textarea" ? (
-				<textarea
-					id={field.id}
-					name={field.name}
-					rows={field.rows}
-					required
-					placeholder={field.placeholder}
-					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none'></textarea>
-			) : (
-				<input
-					id={field.id}
-					name={field.name}
-					type={field.type}
-					required
-					maxLength={field.maxLength}
-					placeholder={field.placeholder}
-					className='w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none'
-				/>
-			)}
-			<span
-				id={field.errorId}
-				className='hidden font-body text-body-md text-error'
-				role='alert'>
-				{field.error}
-			</span>
-		</div>
+		<svg viewBox='0 0 24 24' aria-hidden='true'>
+			<path d='m16 18 4-4-4-4M8 6l-4 6 4 6m5-14-2 16' />
+		</svg>
 	);
 }
 
 export default function Contacts() {
-	const formContent = contactsContent.form;
-
 	return (
 		<section
 			id='contact'
 			data-active='false'
 			className='full-section py-gutter-xl'>
 			<div className='section-divider' aria-hidden='true'></div>
-			<div className='max-w-[1100px] w-full mx-auto px-gutter-md md:px-gutter-lg'>
-				<div
-					className='reveal p-gutter-lg md:p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl'
-					style={{ "--stagger": "0ms" }}>
-					<div className='lg:col-span-5 flex flex-col justify-between gap-gutter-lg'>
-						<div className='flex flex-col gap-gutter-sm'>
-							<span className='font-mono text-mono-sm text-secondary tracking-widest uppercase'>
-								{contactsContent.eyebrow}
+			<div className='contact-experience'>
+				<div className='contact-panel reveal'>
+					<header className='contact-copy'>
+						<div className='contact-label'>
+							<span className='section-number'>
+								{contactsContent.eyebrow.split(" / ")[0]} /
 							</span>
-							<h2 className='font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface'>
-								{contactsContent.title}
+							<span>{contactsContent.eyebrow.split(" / ")[1]}</span>
+						</div>
+
+						<div className='contact-main-copy'>
+							<h2>
+								Ready to build
+								<span>something great?</span>
 							</h2>
-							<p className='font-body text-body-md text-on-surface-variant text-pretty'>
+							<p className='contact-description'>
 								{contactsContent.description}
 							</p>
 						</div>
+					</header>
 
-						<div
-							className='contact-links'
-							aria-label={contactsContent.socialLinksLabel}>
-							{contactsContent.socialLinks.map((link) => (
-								<a
-									className='contact-link contact-icon-button macos-button'
-									href={
-										link.email
-											? `mailto:${contactsContent.email}`
-											: link.href
-									}
-									target={link.external ? "_blank" : undefined}
-									rel={link.external ? "noopener noreferrer" : undefined}
-									aria-label={link.label}
-									title={link.label}
-									key={link.label}>
-									<img src={link.icon} alt='' />
-								</a>
-							))}
-						</div>
+					<div
+						className='contact-socials'
+						aria-label={contactsContent.socialLinksLabel}>
+						{contactsContent.socialLinks.map((link) => (
+							<a
+								className='social-link'
+								href={
+									link.email
+										? `mailto:${contactsContent.email}`
+										: link.href
+								}
+								target={link.external ? "_blank" : undefined}
+								rel={link.external ? "noopener noreferrer" : undefined}
+								aria-label={link.label}
+								key={link.label}>
+								<SocialIcon type={link.type} />
+								<span className='social-tooltip'>{link.tooltip}</span>
+							</a>
+						))}
 					</div>
+				</div>
 
-					<div className='lg:col-span-7 flex flex-col justify-center'>
-						<form
-							id='contact-form'
-							action={formContent.action}
-							method='POST'
-							noValidate
-							className='flex flex-col gap-gutter-md'>
-							<input
-								type='text'
-								name={formContent.honeypotName}
-								className='hidden'
-								tabIndex='-1'
-								autoComplete='off'
-								aria-hidden='true'
-							/>
-
-							{formContent.fieldGroups.map((group, index) => (
-								<div
-									className={
-										group.layout === "columns"
-											? "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
-											: "flex flex-col gap-gutter-md"
-									}
-									key={index}>
-									{group.fields.map((field) => (
-										<ContactField field={field} key={field.id} />
-									))}
-								</div>
-							))}
-
-							<div
-								id={formContent.submitErrorId}
-								className='hidden p-3 rounded-md bg-tertiary/20 border border-tertiary text-on-surface font-body text-body-md'
-								role='alert'></div>
-
-							<div>
-								<button
-									id='contact-submit'
-									type='submit'
-									className='px-gutter-lg py-3 rounded-md bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-container transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'>
-									<span id='submit-label'>{formContent.submitLabel}</span>
-								</button>
-							</div>
-						</form>
-
-						<div
-							id='contact-success'
-							className='hidden flex-col items-start gap-gutter-md'>
-							<span className='font-mono text-mono-sm text-secondary uppercase'>
-								{formContent.success.eyebrow}
-							</span>
-							<h3 className='font-headline text-headline-sm text-on-surface'>
-								{formContent.success.title}
-							</h3>
-							<p className='font-body text-body-md text-on-surface-variant'>
-								{formContent.success.description}
-							</p>
-							<button
-								id='contact-reset'
-								type='button'
-								className='px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface font-label text-label-md hover:border-secondary'>
-								{formContent.success.resetLabel}
-							</button>
-						</div>
-					</div>
+				<div className='contact-footer'>
+					<span>HAVE AN IDEA? LET'S MAKE IT REAL.</span>
+					<a href={`mailto:${contactsContent.email}`}>
+						GET IN TOUCH
+						<span aria-hidden='true'>↗</span>
+					</a>
 				</div>
 			</div>
 		</section>

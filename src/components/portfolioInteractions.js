@@ -1,5 +1,3 @@
-import { contactsContent } from "../content/contacts.js";
-
 function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 	const card = track.querySelector(".marquee-card");
 	if (!card) return;
@@ -82,7 +80,6 @@ export function initPortfolioInteractions(lenis) {
 		motionChangeCallbacks.forEach((update) => update());
 	});
 
-	const formContent = contactsContent.form;
 	const sections = Array.from(document.querySelectorAll("main > section[id]"));
 	const navLinks = document.querySelectorAll(".nav-link");
 
@@ -470,96 +467,6 @@ export function initPortfolioInteractions(lenis) {
 				first.focus();
 			}
 		}
-	});
-
-	const contactForm = document.getElementById("contact-form");
-	const contactSuccess = document.getElementById("contact-success");
-	const contactReset = document.getElementById("contact-reset");
-	const submitBtn = document.getElementById("contact-submit");
-	const submitLabel = document.getElementById("submit-label");
-	const submitError = document.getElementById("form-submit-error");
-	const nameInput = document.getElementById("contact-name");
-	const emailInput = document.getElementById("contact-email");
-	const subjectInput = document.getElementById("contact-subject");
-	const msgInput = document.getElementById("contact-message");
-
-	on(contactForm, "submit", async (e) => {
-		e.preventDefault();
-		submitError?.classList.add("hidden");
-
-		const nameValid = nameInput && nameInput.value.trim().length >= 2;
-		const emailValid =
-			emailInput && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-		const subjectValid = subjectInput && subjectInput.value.trim().length > 0;
-		const msgValid = msgInput && msgInput.value.trim().length >= 10;
-
-		document
-			.getElementById("error-name")
-			?.classList.toggle("hidden", nameValid);
-		document
-			.getElementById("error-email")
-			?.classList.toggle("hidden", emailValid);
-		document
-			.getElementById("error-subject")
-			?.classList.toggle("hidden", subjectValid);
-		document
-			.getElementById("error-message")
-			?.classList.toggle("hidden", msgValid);
-		if (!nameValid || !emailValid || !subjectValid || !msgValid) return;
-
-		const endpoint = contactForm.getAttribute("action") || "";
-		if (!endpoint || endpoint === formContent.action) {
-			if (submitError) {
-				submitError.textContent = formContent.endpointError.replace(
-					"{email}",
-					contactsContent.email,
-				);
-				submitError.classList.remove("hidden");
-			}
-			return;
-		}
-
-		if (submitBtn) submitBtn.disabled = true;
-		if (submitLabel) submitLabel.textContent = formContent.sendingLabel;
-		const requestController = new AbortController();
-		pendingRequests.add(requestController);
-
-		try {
-			const res = await fetch(endpoint, {
-				method: "POST",
-				body: new FormData(contactForm),
-				headers: { Accept: "application/json" },
-				signal: requestController.signal,
-			});
-			if (!res.ok) throw new Error("Request failed");
-			if (disposed) return;
-
-			contactForm.classList.add("hidden");
-			contactSuccess?.classList.remove("hidden");
-			contactSuccess?.classList.add("flex");
-		} catch {
-			if (requestController.signal.aborted) return;
-			if (submitError) {
-				submitError.textContent = formContent.sendError.replace(
-					"{email}",
-					contactsContent.email,
-				);
-				submitError.classList.remove("hidden");
-			}
-		} finally {
-			pendingRequests.delete(requestController);
-			if (!disposed) {
-				if (submitBtn) submitBtn.disabled = false;
-				if (submitLabel) submitLabel.textContent = formContent.submitLabel;
-			}
-		}
-	});
-
-	on(contactReset, "click", () => {
-		contactForm?.reset();
-		contactForm?.classList.remove("hidden");
-		contactSuccess?.classList.add("hidden");
-		contactSuccess?.classList.remove("flex");
 	});
 
 	const backToTopButton = document.getElementById("back-to-top");
