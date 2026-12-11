@@ -1,52 +1,15 @@
-import { useEffect, useRef } from "react";
 import { heroContent } from "../content/hero.js";
 import { siteContent } from "../content/site.js";
-import hero_video from "../video/video.mp4";
+import ParticleField from "./ParticleField.jsx";
 
 export default function Hero() {
-	const videoRef = useRef(null);
-
-	useEffect(() => {
-		const video = videoRef.current;
-		if (!video) return;
-
-		const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-		const syncPlayback = () => {
-			if (motionQuery.matches || document.hidden) {
-				video.pause();
-				return;
-			}
-			const playback = video.play();
-			playback?.catch(() => {});
-		};
-
-		syncPlayback();
-		motionQuery.addEventListener("change", syncPlayback);
-		document.addEventListener("visibilitychange", syncPlayback);
-
-		return () => {
-			motionQuery.removeEventListener("change", syncPlayback);
-			document.removeEventListener("visibilitychange", syncPlayback);
-			video.pause();
-		};
-	}, []);
-
 	return (
 		<section
 			id='home'
 			data-active='false'
 			className='full-section portfolio-hero'>
 			<div className='portfolio-hero-art' aria-hidden='true'>
-				<video
-					ref={videoRef}
-					className='portfolio-hero-video'
-					muted
-					loop
-					playsInline
-					preload='metadata'
-					aria-hidden='true'>
-					<source src={ hero_video } type='video/mp4' />
-				</video>
+				<ParticleField />
 			</div>
 
 			<div className='portfolio-hero-layout'>

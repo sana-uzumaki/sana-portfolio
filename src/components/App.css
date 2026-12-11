@@ -2048,18 +2048,13 @@ section h2 {
 	background: #10251b;
 	pointer-events: none;
 }
-.portfolio-hero-video {
+.portfolio-hero-particles {
 	position: absolute;
 	inset: 0;
+	display: block;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
-	object-position: center;
-}
-@media (prefers-reduced-motion: reduce) {
-	.portfolio-hero-video {
-		display: none;
-	}
+	pointer-events: none;
 }
 
 .portfolio-hero-layout {
@@ -2208,16 +2203,22 @@ section h2 {
 	}
 	.portfolio-hero-layout {
 		min-height: calc(100svh - 80px);
-		gap: 3rem;
-		padding: 5.75rem 1.15rem 1.5rem;
+		gap: clamp(2.5rem, 7svh, 4rem);
+		padding: clamp(5.25rem, 9svh, 6rem) clamp(1.15rem, 5vw, 1.5rem) clamp(2rem, 4svh, 2.5rem);
 	}
 	#home.portfolio-hero.is-expanded .portfolio-hero-layout {
 		min-height: calc(100svh - 60px);
 	}
 	#home .hero-headline {
-		max-width: 15ch;
-		font-size: clamp(2rem, 9.5vw, 5rem);
+		max-width: 13ch;
+		font-size: clamp(2.25rem, 10.5vw, 4.5rem);
 		line-height: 0.98;
+	}
+	#home .portfolio-hero-copy .portfolio-hero-description {
+		max-width: 36ch;
+		margin-top: 1.1rem;
+		font-size: clamp(0.95rem, 4vw, 1.05rem);
+		line-height: 1.55;
 	}
 	.portfolio-hero-footer {
 		align-items: flex-start;
@@ -2232,6 +2233,35 @@ section h2 {
 		justify-content: flex-start;
 	}
 }
+@media (max-width: 380px) {
+	.portfolio-hero-layout {
+		gap: 1.75rem;
+		padding-top: 4.5rem;
+		padding-bottom: 1.25rem;
+	}
+	.portfolio-hero-footer {
+		gap: 1rem;
+	}
+	.portfolio-hero-actions {
+		flex-wrap: nowrap;
+		gap: 0.5rem;
+	}
+	#home .portfolio-hero-primary {
+		gap: 0.45rem;
+		padding: 0.35rem 0.3rem 0.35rem 0.7rem;
+		font-size: 0.72rem;
+		white-space: nowrap;
+	}
+	#home .portfolio-hero-secondary {
+		padding: 0 0.7rem;
+		font-size: 0.72rem;
+		white-space: nowrap;
+	}
+	.portfolio-hero-arrow {
+		width: 36px;
+		height: 36px;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	#main-content > #home.portfolio-hero,
 	#home .portfolio-hero-primary,
@@ -2241,7 +2271,7 @@ section h2 {
 }
 
 
-/* Lightweight site-wide ShapeGrid layer; hero video remains in its own stacking context. */
+/* Lightweight site-wide ShapeGrid layer; the hero keeps its own stacking context. */
 .site-background {
 	position: fixed;
 	inset: 0;
