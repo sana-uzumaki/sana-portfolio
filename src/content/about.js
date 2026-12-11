@@ -1,49 +1,58 @@
 export const aboutContent = {
-	eyebrow: "01 / About",
-	title: "About Me",
-	intro:
-		"I learn by making things, breaking them, and improving them. My focus is to turn solid fundamentals into useful, polished web experiences.",
-	features: [
+	chapters: [
 		{
-			category: "01 / FEATURED MODULE",
-			icon: "✳",
-			title: "Design with purpose. Build with precision.",
-			subtitle: "Swiss modular framework",
-			description:
-				"Every element has a defined role. Every space has a reason. A cohesive system built around clarity, consistency and usability.",
+			number: "01",
+			label: "ABOUT ME",
+			railTitle: "About me",
+			kind: "inquiry",
+			title: "Curiosity is my first tool.",
+			paragraphs: [
+				"I'm a Computer Science & Engineering student drawn to the way technology can turn difficult questions into useful experiences.",
+				"I learn by making things, understanding how they work, and improving them. Strong fundamentals matter to me, as does staying curious about what I haven't learned yet.",
+			],
+			signoff: "Stay curious. Make it real.",
 		},
 		{
-			category: "02 / GRID",
-			icon: "⌗",
-			title: "Mathematical alignment.",
-			subtitle: "Responsive structure",
-			description:
-				"A strict modular grid that maintains visual balance across every breakpoint.",
+			number: "02",
+			label: "WHAT I BUILD",
+			railTitle: "What I build",
+			kind: "building",
+			title: "From an idea to an experience.",
+			paragraphs: [
+				"I enjoy full-stack web development: shaping interfaces people want to use, then connecting them to the logic that makes them work.",
+				"I'm drawn to thoughtful interaction, modern user interfaces, and performance that makes a product feel effortless. Exploring new technologies helps me find better ways to build.",
+			],
+			capabilities: [
+				"Full-stack web",
+				"Interactive UI",
+				"Performance",
+				"New technologies",
+			],
+			signoff: "Useful first. Thoughtful always.",
 		},
 		{
-			category: "03 / TYPOGRAPHY",
-			icon: "Aa",
-			title: "Less noise. More meaning.",
-			subtitle: "Inter / Type system",
-			description:
-				"Neutral typography with deliberate scale, hierarchy and spacing.",
+			number: "03",
+			label: "BEYOND DEVELOPMENT",
+			railTitle: "Beyond development",
+			kind: "systems",
+			title: "I like knowing what happens beneath the surface.",
+			paragraphs: [
+				"My curiosity reaches into artificial intelligence, hardware and embedded systems, Linux, and open-source technology.",
+				"I'm interested in how these different parts work—and in what becomes possible when they work together.",
+			],
+			signoff: "Follow the connection.",
 		},
 		{
-			category: "04 / PHILOSOPHY",
-			icon: "↗",
-			title: "Build. Learn. Improve.",
-			subtitle: "Continuous development",
-			description:
-				"A continuous process of creating meaningful experiences, understanding what works and refining every detail.",
-		},
-		{
-			category: "05 / VISUAL LANGUAGE",
-			icon: "◈",
-			title: "Consistency is the foundation.",
-			subtitle: "Visual consistency",
-			description:
-				"Monochromatic surfaces, precise borders and one meaningful accent colour.",
+			number: "04",
+			label: "EDUCATION & WHAT'S NEXT",
+			railTitle: "What's next",
+			kind: "education",
+			title: "The next chapter is still being written.",
+			paragraphs: [
+				"I'm currently in my second year of Computer Science & Engineering at Muthayammal Engineering College, building my understanding one question at a time.",
+				"I want to keep growing as a student, deepen my foundations, and explore how the web, AI, hardware, and open-source systems can connect.",
+			],
+			signoff: "Still learning. Always building.",
 		},
 	],
-	footnote: "Currently studying Computer Science & Engineering · 2nd year",
 };
