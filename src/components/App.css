@@ -3469,14 +3469,14 @@ footer.site-footer {
 .site-footer-watermark {
 	position: absolute;
 	z-index: 0;
-	right: 1rem;
+	right: 0.5rem;
 	bottom: 4.45rem;
-	left: 1rem;
+	left: 0.5rem;
 	width: auto;
 	overflow: hidden;
 	color: rgba(167, 139, 250, 0.065);
 	font-family: var(--font-display);
-	font-size: clamp(2.7rem, calc((100vw - 2rem) / 5.8), 18rem);
+	font-size: clamp(2.7rem, calc((100vw - 1rem) / 5.8), 18rem);
 	font-weight: 700;
 	line-height: 0.82;
 	letter-spacing: -0.095em;
