@@ -97,8 +97,8 @@ export default function ParticleField() {
 			particles.loose[i] = ((i * 7919) % 100) < 7 ? 1 : 0;
 		}
 
-		const glowColors = ["#B8E1FF", "#D4EEFF", "#E4F5FF", "#F2FAFF", "#FFFFFF"];
-		const glowAlphas = [0.82, 0.9, 0.96, 1, 1];
+		const glowColors = ["#587486", "#66879A", "#7897A8", "#91AAB7", "#B0C1C8"];
+		const glowAlphas = [0.24, 0.3, 0.36, 0.42, 0.48];
 
 		function stop() {
 			if (raf) cancelAnimationFrame(raf);
@@ -292,14 +292,14 @@ export default function ParticleField() {
 				layer.arc(plotX, plotY, particleRadius, 0, 6.2832);
 			}
 
-			context.fillStyle = "#D6EDFF";
-			context.globalAlpha = 0.82;
+			context.fillStyle = "#7893A1";
+			context.globalAlpha = 0.34;
 			context.fill(scatterPath);
-			context.fillStyle = "#F3FAFF";
-			context.globalAlpha = 1;
+			context.fillStyle = "#A6BAC4";
+			context.globalAlpha = 0.52;
 			context.fill(orderedPath);
-			context.fillStyle = "#B8E1FF";
-			context.globalAlpha = 0.72;
+			context.fillStyle = "#668394";
+			context.globalAlpha = 0.3;
 			context.fill(tailPath);
 
 			for (let i = 0; i < glowPaths.length; i++) {
