@@ -3781,3 +3781,51 @@ footer.site-footer {
 #home .portfolio-hero-art {
   background: transparent !important;
 }
+
+
+/* HERO BUTTONS — stable hover states, color-only feedback, no shadows. */
+#home .portfolio-hero-primary,
+#home .portfolio-hero-secondary {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease !important;
+}
+#home .portfolio-hero-primary {
+  background: #E64833 !important;
+  border-color: #E64833 !important;
+  color: #080A0B !important;
+}
+#home .portfolio-hero-primary:hover {
+  background: #90AEAD !important;
+  border-color: #90AEAD !important;
+  color: #080A0B !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#home .portfolio-hero-secondary {
+  background: rgba(36, 72, 85, 0.38) !important;
+  border-color: rgba(144, 174, 173, 0.58) !important;
+  color: #FBE9D0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#home .portfolio-hero-secondary:hover {
+  background: #244855 !important;
+  border-color: #90AEAD !important;
+  color: #FBE9D0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#home .portfolio-hero-arrow {
+  box-shadow: none !important;
+  transition: background-color 180ms ease, color 180ms ease !important;
+}
+#home .portfolio-hero-primary:hover .portfolio-hero-arrow {
+  background: rgba(8, 10, 11, 0.12) !important;
+  color: #080A0B !important;
+}
