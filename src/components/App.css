@@ -715,8 +715,8 @@ main > section > .max-w-\[1100px\] {
 	padding-right: clamp(0.55rem, 2.1vw, 1.75rem) !important;
 }
 #projects-track .project-card {
-	background: linear-gradient(150deg, #18231b 0%, #111813 100%) !important;
-	border-color: #304034 !important;
+	background: linear-gradient(150deg, #1a1e29 0%, #11141d 100%) !important;
+	border-color: #3b4052 !important;
 }
 #projects-track .project-card-content {
 	background: transparent !important;
@@ -969,7 +969,7 @@ section h2 {
 		padding: 0.7rem 0.9rem;
 		border-radius: 10px;
 		background: transparent;
-		color: #26312c !important;
+		color: #303545 !important;
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
 		font-weight: 500;
@@ -1009,7 +1009,7 @@ section h2 {
 	}
 	#site-header.is-past-hero .site-brand {
 		background: #f1f0e9;
-		color: #202a27 !important;
+		color: #292e3d !important;
 		box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
 	}
 	#site-header.is-past-hero .site-brand:hover {
@@ -1198,7 +1198,7 @@ section h2 {
 	place-items: center;
 	border-radius: 9px;
 	background: #c4b5fd;
-	color: #15241b;
+	color: #11121a;
 }
 .portfolio-hero-arrow svg {
 	width: 18px;
@@ -2213,7 +2213,7 @@ section h2 {
 	margin-left: 0.5rem;
 	place-items: center;
 	border-radius: 50%;
-	background: #1d211e;
+	background: #202432;
 	color: var(--accent-secondary, #c4b5fd);
 	font: 600 0.62rem var(--font-mono);
 	position: relative;
@@ -2221,7 +2221,7 @@ section h2 {
 }
 .about-build-node:last-child .about-build-index {
 	background: var(--accent-secondary, #c4b5fd);
-	color: #17140f;
+	color: #11121a;
 }
 .about-build-name {
 	color: var(--ink);
@@ -2255,7 +2255,7 @@ section h2 {
 	position: absolute;
 	z-index: 1;
 	border: 0 !important;
-	background: radial-gradient(circle at 50% 35%, #2a2418, #120f0a);
+	background: radial-gradient(circle at 50% 35%, #29243d, #11121a);
 	box-shadow:
 		0 0 0 12px rgba(167, 139, 250, 0.05),
 		0 0 50px rgba(167, 139, 250, 0.18);
@@ -2465,7 +2465,7 @@ section h2 {
 	border: 1px solid #a78bfa;
 	border-radius: 8px;
 	background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
-	color: #17140f;
+	color: #11121a;
 	font-family: "DM Sans", sans-serif;
 	font-size: 13px;
 	font-weight: 700;
@@ -2701,7 +2701,7 @@ section h2 {
 #about .about-build-node:last-child .about-build-index {
   border-color: transparent;
   background: var(--accent-secondary, #c4b5fd);
-  color: #17140f;
+  color: #11121a;
 }
 
 #about .about-build-capabilities {
@@ -2739,7 +2739,7 @@ section h2 {
   height: clamp(7.6rem, 12vw, 9rem);
   border: 1px solid rgba(167,139,250,.28) !important;
   border-radius: 24px;
-  background: linear-gradient(145deg, #282116, #14120f);
+  background: linear-gradient(145deg, #29243d, #141720);
   box-shadow: 0 16px 44px rgba(0,0,0,.28), 0 0 0 8px rgba(167,139,250,.035);
 }
 
@@ -2819,7 +2819,7 @@ section h2 {
   border-radius: 28px;
   background:
     radial-gradient(ellipse at 85% 0%, rgba(167, 139, 250, .19), transparent 48%),
-    linear-gradient(145deg, #20231e 0%, #171b17 58%, #121612 100%);
+    linear-gradient(145deg, #202432 0%, #171b25 58%, #11141d 100%);
   box-shadow: inset 0 1px rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.18);
 }
 
@@ -2851,7 +2851,7 @@ section h2 {
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.12) !important;
   border-radius: 17px;
-  background: linear-gradient(155deg, #2a3029 0%, #20251f 100%);
+  background: linear-gradient(155deg, #292e3d 0%, #1c202b 100%);
   box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.045);
 }
 
@@ -2911,7 +2911,7 @@ section h2 {
 #about .about-build-node:last-child .about-build-index {
   border-color: #a78bfa;
   background: #a78bfa;
-  color: #1b1a15;
+  color: #11121a;
 }
 
 #about .about-build-capabilities {
@@ -2922,7 +2922,7 @@ section h2 {
   padding: .4rem .72rem;
   border: 1px solid rgba(255,255,255,.12) !important;
   border-radius: 999px;
-  background: #252a24;
+  background: #242938;
   color: #d5d6cc;
   font-size: .6rem;
 }
@@ -2934,7 +2934,7 @@ section h2 {
   border-radius: 28px;
   background:
     radial-gradient(ellipse at 50% 48%, rgba(167,139,250,.16), transparent 58%),
-    linear-gradient(145deg, #20231e 0%, #171b17 58%, #121612 100%);
+    linear-gradient(145deg, #202432 0%, #171b25 58%, #11141d 100%);
   box-shadow: inset 0 1px rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.18);
 }
 
@@ -2962,7 +2962,7 @@ section h2 {
   height: clamp(7.8rem, 12vw, 9.2rem);
   border: 1px solid rgba(196,181,253,.72) !important;
   border-radius: 24px;
-  background: linear-gradient(145deg, #29243d 0%, #2b2418 56%, #1d1b16 100%);
+  background: linear-gradient(145deg, #29243d 0%, #2b2418 56%, #171b25 100%);
   box-shadow: 0 18px 42px rgba(0,0,0,.38), 0 0 0 9px rgba(167,139,250,.075);
 }
 
@@ -2981,7 +2981,7 @@ section h2 {
   padding: .65rem .85rem;
   border: 1px solid rgba(255,255,255,.16) !important;
   border-radius: 11px;
-  background: #2b3029;
+  background: #292e3d;
   color: #f0eee4;
   font-size: .6rem;
   font-weight: 600;
@@ -2996,12 +2996,12 @@ section h2 {
 }
 
 #about .about-system-linux {
-  background: #26332c;
+  background: #252a3b;
   border-color: rgba(196,181,253,.3) !important;
 }
 
 #about .about-system-hardware {
-  background: #30302a;
+  background: #292e3d;
   border-color: rgba(255,255,255,.2) !important;
 }
 
@@ -3020,7 +3020,7 @@ section h2 {
   #about .about-build-node {
     min-height: 9.2rem;
     padding: .85rem .65rem;
-    background: linear-gradient(155deg, #2a3029 0%, #20251f 100%);
+    background: linear-gradient(155deg, #292e3d 0%, #1c202b 100%);
   }
 
   #about .about-build-name {
@@ -3032,14 +3032,14 @@ section h2 {
   }
 
   #about .about-build-capabilities span {
-    background: #252a24;
+    background: #242938;
     color: #d5d6cc;
   }
 
   #about .about-system-node {
     min-width: 5rem;
     padding: .5rem .6rem;
-    background: #2b3029;
+    background: #292e3d;
     font-size: .52rem;
   }
 }
@@ -3114,7 +3114,7 @@ section h2 {
   border-radius: 26px;
   background:
     linear-gradient(135deg, rgba(167,139,250,.07), transparent 38%),
-    linear-gradient(150deg, #20231e 0%, #171a16 58%, #111410 100%);
+    linear-gradient(150deg, #202432 0%, #171a16 58%, #111410 100%);
   box-shadow: inset 0 1px rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.2);
 }
 #about .about-art-systems::before {
@@ -3165,7 +3165,7 @@ section h2 {
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.105);
   border-radius: 15px;
-  background: #222720;
+  background: #202432;
   box-shadow: 0 10px 26px rgba(0,0,0,.16);
   transition: transform .35s ease, border-color .35s ease, background .35s ease;
 }
@@ -3184,7 +3184,7 @@ section h2 {
   background:
     linear-gradient(135deg, transparent 48%, rgba(196,181,253,.12) 49%, transparent 50%),
     linear-gradient(45deg, transparent 48%, rgba(196,181,253,.08) 49%, transparent 50%),
-    radial-gradient(ellipse at 50% 48%, #514025 0%, #302719 42%, #24231c 100%);
+    radial-gradient(ellipse at 50% 48%, #393052 0%, #29243d 42%, #202432 100%);
   background-size: 28px 28px, 28px 28px, auto;
 }
 #about .about-ai-glyph {
@@ -3205,7 +3205,7 @@ section h2 {
   letter-spacing: .13em;
 }
 #about .about-hardware-visual {
-  background: linear-gradient(135deg, #30362d, #1b211c);
+  background: linear-gradient(135deg, #292e3d, #1b202b);
 }
 #about .about-chip-art {
   position: relative;
@@ -3214,7 +3214,7 @@ section h2 {
   width: 4.4rem;
   height: 4.4rem;
   border: 1px solid rgba(196,181,253,.6);
-  background: linear-gradient(145deg, #55503a, #24251d);
+  background: linear-gradient(145deg, #393052, #202432);
   box-shadow: 0 0 0 7px rgba(196,181,253,.06), 0 12px 28px rgba(0,0,0,.3);
   transform: rotate(-8deg);
 }
@@ -3228,13 +3228,13 @@ section h2 {
 }
 #about .about-chip-art::after { inset: .65rem -.55rem; border: 0; border-left: 1px solid rgba(196,181,253,.55); border-right: 1px solid rgba(196,181,253,.55); }
 #about .about-chip-art span { color: #ddd0ff; font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
-#about .about-linux-visual { background: linear-gradient(135deg, #26372f, #18221d); }
+#about .about-linux-visual { background: linear-gradient(135deg, #292e3d, #1b202b); }
 #about .about-terminal-mark { color: #a9d1ad; font: 700 2.8rem/1 ui-monospace, monospace; }
 #about .about-terminal-lines { position: absolute; right: 1rem; bottom: .8rem; display: flex; flex-direction: column; gap: .25rem; width: 35%; }
 #about .about-terminal-lines i { height: 2px; background: rgba(196,181,253,.55); }
 #about .about-terminal-lines i:nth-child(2) { width: 72%; }
 #about .about-terminal-lines i:nth-child(3) { width: 48%; }
-#about .about-open-visual { background: linear-gradient(135deg, #343026, #211f1a); }
+#about .about-open-visual { background: linear-gradient(135deg, #302a45, #202432); }
 #about .about-open-mark { color: #c4b5fd; font-size: 2.6rem; font-weight: 500; }
 #about .about-open-lines { position: absolute; right: .8rem; top: 1rem; width: 2.1rem; height: 2.1rem; border-top: 1px solid rgba(196,181,253,.45); border-right: 1px solid rgba(196,181,253,.45); }
 #about .about-explore-card-copy {
@@ -3273,7 +3273,7 @@ section h2 {
   #about .about-explore-card:hover {
     transform: translateY(-4px);
     border-color: rgba(196,181,253,.38);
-    background: #292d24;
+    background: #303545;
   }
 }
 @media (max-width: 767px) {
