@@ -2809,3 +2809,292 @@ section h2 {
     transition: none !important;
   }
 }
+
+
+/* IMAGE UPDATE — solid, editorial artwork for About chapters 02 and 03 */
+#about .about-art-building {
+  gap: clamp(1.4rem, 2.5vw, 2rem);
+  padding: clamp(3.8rem, 6vw, 5rem) clamp(1.25rem, 3vw, 2.25rem) 1.8rem;
+  border: 1px solid rgba(245, 166, 35, .22);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(245, 166, 35, .19), transparent 48%),
+    linear-gradient(145deg, #20231e 0%, #171b17 58%, #121612 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.18);
+}
+
+#about .about-art-building::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.4rem 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,166,35,.55), transparent);
+}
+
+#about .about-art-building .about-art-label,
+#about .about-art-systems .about-art-label {
+  color: #c9b17e;
+  font-size: .64rem;
+  letter-spacing: .14em;
+}
+
+#about .about-build-flow {
+  gap: .75rem;
+}
+
+#about .about-build-node {
+  position: relative;
+  min-height: clamp(10.5rem, 19vw, 13rem);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem .95rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #2a3029 0%, #20251f 100%);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.045);
+}
+
+#about .about-build-node::after {
+  content: "";
+  position: absolute;
+  right: -1.8rem;
+  bottom: -2rem;
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid rgba(245,166,35,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(245,166,35,.035), 0 0 0 24px rgba(245,166,35,.025);
+  pointer-events: none;
+}
+
+#about .about-build-node + .about-build-node {
+  border-left: 1px solid rgba(255,255,255,.12) !important;
+}
+
+#about .about-build-index {
+  position: relative;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255,193,90,.42);
+  border-radius: 10px;
+  background: #3a3020;
+  color: #ffd17e;
+  font-size: .68rem;
+}
+
+#about .about-build-name {
+  position: relative;
+  z-index: 1;
+  color: #f4f0e5;
+  font-size: clamp(.58rem, .8vw, .7rem);
+  font-weight: 700;
+  letter-spacing: .075em;
+}
+
+#about .about-build-note {
+  position: relative;
+  z-index: 1;
+  max-width: 12ch;
+  color: #c1c4b9;
+  font-size: .7rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#about .about-build-node:last-child {
+  border-color: rgba(245,166,35,.34) !important;
+  background: linear-gradient(155deg, #3a3020 0%, #282319 100%);
+}
+
+#about .about-build-node:last-child .about-build-index {
+  border-color: #f5b84f;
+  background: #f5b84f;
+  color: #1b1a15;
+}
+
+#about .about-build-capabilities {
+  gap: .55rem;
+}
+
+#about .about-build-capabilities span {
+  padding: .4rem .72rem;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 999px;
+  background: #252a24;
+  color: #d5d6cc;
+  font-size: .6rem;
+}
+
+/* Chapter 03 becomes a bold modular technology composition, not a faint diagram. */
+#about .about-art-systems {
+  isolation: isolate;
+  border: 1px solid rgba(245,166,35,.2);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(245,166,35,.16), transparent 58%),
+    linear-gradient(145deg, #20231e 0%, #171b17 58%, #121612 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.18);
+}
+
+#about .about-systems-lines {
+  opacity: .95;
+  stroke: rgba(245, 184, 79, .68);
+  stroke-width: 1.35;
+  transform: scale(.88);
+}
+
+#about .about-systems-lines circle:not([r="5"]) {
+  fill: none;
+  stroke: rgba(245,184,79,.32);
+  stroke-width: 1.2;
+}
+
+#about .about-systems-lines circle[r="5"] {
+  fill: #ffc15a;
+  stroke: #ffc15a;
+  stroke-width: 1;
+}
+
+#about .about-system-center {
+  width: clamp(7.8rem, 12vw, 9.2rem);
+  height: clamp(7.8rem, 12vw, 9.2rem);
+  border: 1px solid rgba(255,193,90,.72) !important;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #49391f 0%, #2b2418 56%, #1d1b16 100%);
+  box-shadow: 0 18px 42px rgba(0,0,0,.38), 0 0 0 9px rgba(245,166,35,.075);
+}
+
+#about .about-system-center span {
+  color: #d9c69f;
+}
+
+#about .about-system-center strong {
+  color: #ffd17e;
+  font-size: .74rem;
+  letter-spacing: .12em;
+}
+
+#about .about-system-node {
+  min-width: 6.4rem;
+  padding: .65rem .85rem;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 11px;
+  background: #2b3029;
+  color: #f0eee4;
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+  backdrop-filter: none;
+}
+
+#about .about-system-ai {
+  background: #343022;
+  border-color: rgba(255,193,90,.35) !important;
+}
+
+#about .about-system-linux {
+  background: #26332c;
+  border-color: rgba(153,197,164,.3) !important;
+}
+
+#about .about-system-hardware {
+  background: #30302a;
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+#about .about-system-open {
+  background: #343022;
+  border-color: rgba(255,193,90,.35) !important;
+}
+
+#about .about-art-systems:hover .about-system-node {
+  background: #3b3d31;
+  border-color: rgba(255,193,90,.48) !important;
+  color: #fff8e8;
+}
+
+@media (max-width: 767px) {
+  #about .about-build-node {
+    min-height: 9.2rem;
+    padding: .85rem .65rem;
+    background: linear-gradient(155deg, #2a3029 0%, #20251f 100%);
+  }
+
+  #about .about-build-name {
+    font-size: .56rem;
+  }
+
+  #about .about-build-note {
+    font-size: .62rem;
+  }
+
+  #about .about-build-capabilities span {
+    background: #252a24;
+    color: #d5d6cc;
+  }
+
+  #about .about-system-node {
+    min-width: 5rem;
+    padding: .5rem .6rem;
+    background: #2b3029;
+    font-size: .52rem;
+  }
+}
+
+/* Project stack: center cards in the visible area below the fixed desktop navbar.
+   A longer runway gives each card a calmer handoff before the next one stacks. */
+@media (min-width: 768px) {
+  #projects-track.scroll-card-stack {
+    --stack-top: calc(76px + (100svh - 76px - clamp(420px, 58svh, 560px)) / 2);
+    gap: clamp(22rem, 42svh, 34rem) !important;
+    padding-bottom: 30svh;
+  }
+
+  #projects-track > .scroll-stack-item {
+    top: calc(var(--stack-top) + var(--stack-offset, 0px));
+  }
+
+  #projects-track .project-card {
+    min-height: clamp(420px, 58svh, 560px);
+  }
+}
+
+@media (max-width: 767px) {
+  #projects-track.scroll-card-stack {
+    gap: clamp(3.5rem, 10vh, 6rem) !important;
+    padding-bottom: 12svh;
+  }
+}
+
+/* Tighten the desktop navbar's horizontal footprint without changing its structure. */
+@media (min-width: 768px) {
+  #site-header > div:last-child {
+    padding-left: clamp(.25rem, .65vw, .65rem);
+    padding-right: clamp(.25rem, .65vw, .65rem);
+  }
+
+  #site-header .site-brand {
+    padding-inline: .65rem;
+  }
+
+  #site-header .desktop-nav-pill {
+    gap: .15rem;
+    padding: .28rem;
+  }
+
+  #site-header .desktop-nav-pill nav {
+    gap: .1rem;
+  }
+
+  #site-header .desktop-nav-pill .nav-link {
+    padding-inline: .7rem;
+  }
+
+  #site-header .desktop-nav-pill .cv-download-button {
+    margin-left: .05rem;
+    padding-inline: .8rem;
+  }
+}
