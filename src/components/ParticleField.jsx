@@ -49,15 +49,6 @@ export default function ParticleField() {
 		let time = 0;
 		let staticDirty = true;
 		let inView = true;
-		const mouse = {
-			x: -1e4,
-			y: -1e4,
-			sx: -1e4,
-			sy: -1e4,
-			on: 0,
-			inside: false,
-		};
-
 		function rng(seed) {
 			return function () {
 				seed |= 0;
@@ -97,9 +88,6 @@ export default function ParticleField() {
 			particles.loose[i] = ((i * 7919) % 100) < 7 ? 1 : 0;
 		}
 
-		const glowColors = ["#587486", "#66879A", "#7897A8", "#91AAB7", "#B0C1C8"];
-		const glowAlphas = [0.24, 0.3, 0.36, 0.42, 0.48];
-
 		function stop() {
 			if (raf) cancelAnimationFrame(raf);
 			raf = 0;
@@ -137,10 +125,6 @@ export default function ParticleField() {
 			dpr = nextDpr;
 			canvas.width = Math.round(width * dpr);
 			canvas.height = Math.round(height * dpr);
-			mouse.inside = false;
-			mouse.on = 0;
-			mouse.sx = -1e4;
-			mouse.sy = -1e4;
 			staticDirty = true;
 			synchronize();
 		}
@@ -169,29 +153,12 @@ export default function ParticleField() {
 			const scatterHeight = field.scatterHeight;
 			const bulbRadius = field.bulbRadius;
 
-			mouse.on += ((mouse.inside ? 1 : 0) - mouse.on) * Math.min(1, delta * 4);
-			if (mouse.inside) {
-				if (mouse.sx < -1e3) {
-					mouse.sx = mouse.x;
-					mouse.sy = mouse.y;
-				}
-				const smoothing = Math.min(1, delta * 7);
-				mouse.sx += (mouse.x - mouse.sx) * smoothing;
-				mouse.sy += (mouse.y - mouse.sy) * smoothing;
-			}
-
-			const lens = reduce ? 0 : mouse.on;
-			const radius = Math.min(width, height) * 0.12;
-			const radiusSquared = radius * radius;
-			const reach = radiusSquared * 3.2;
-
 			context.setTransform(dpr, 0, 0, dpr, 0, 0);
 			context.clearRect(0, 0, width, height);
 
 			const scatterPath = new Path2D();
 			const orderedPath = new Path2D();
 			const tailPath = new Path2D();
-			const glowPaths = Array.from({ length: 5 }, () => new Path2D());
 
 			for (let i = 0; i < particleCount; i++) {
 				if (!reduce) {
@@ -254,36 +221,6 @@ export default function ParticleField() {
 					particleRadius = 1.2 * dotScale;
 				}
 
-				let influence = 0;
-				if (lens > 0.01) {
-					const dx = x - mouse.sx;
-					const dy = y - mouse.sy;
-					const distanceSquared = dx * dx + dy * dy;
-					if (distanceSquared < reach) {
-						influence = Math.exp(-distanceSquared / radiusSquared) * lens;
-						if (x < orderedStart) {
-							const spread =
-								scatterHeight *
-								Math.pow(
-									(orderedStart - x) / (orderedStart - scatterStart),
-									0.85,
-								);
-							y +=
-								(centerY + spread * line - y) *
-								Math.min(1, influence * 1.5);
-						}
-					}
-				}
-
-				if (influence > 0.06) {
-					const glowIndex = Math.min(
-						4,
-						Math.floor(((influence - 0.06) / 0.94) * 5),
-					);
-					layer = glowPaths[glowIndex];
-					particleRadius += influence * 0.35 * dotScale;
-				}
-
 				const plotX = field.mobile ? field.cx + (y - centerY) : x;
 				const plotY = field.mobile
 					? field.pinchY - (x - orderedStart)
@@ -292,59 +229,30 @@ export default function ParticleField() {
 				layer.arc(plotX, plotY, particleRadius, 0, 6.2832);
 			}
 
-			context.fillStyle = "#7893A1";
+			context.fillStyle = "#9B9388";
 			context.globalAlpha = 0.34;
 			context.fill(scatterPath);
-			context.fillStyle = "#A6BAC4";
+			context.fillStyle = "#B9B0A3";
 			context.globalAlpha = 0.52;
 			context.fill(orderedPath);
-			context.fillStyle = "#668394";
+			context.fillStyle = "#8F877D";
 			context.globalAlpha = 0.3;
 			context.fill(tailPath);
-
-			for (let i = 0; i < glowPaths.length; i++) {
-				context.globalAlpha = glowAlphas[i];
-				context.fillStyle = glowColors[i];
-				context.fill(glowPaths[i]);
-			}
 			context.globalAlpha = 1;
 		}
 
-		function handlePointerMove(event) {
-			if (reduce) return;
-			const bounds = canvas.getBoundingClientRect();
-			const field = geometry;
-			const pointerX = event.clientX - bounds.left;
-			const pointerY = event.clientY - bounds.top;
-			mouse.x = field.mobile
-				? field.xp + field.pinchY - pointerY
-				: pointerX;
-			mouse.y = field.mobile
-				? field.cy + pointerX - field.cx
-				: pointerY;
-			mouse.inside = true;
-		}
-
-		function handlePointerLeave() {
-			mouse.inside = false;
-		}
-
 		function handleVisibilityChange() {
-			if (document.hidden) mouse.inside = false;
 			synchronize();
 		}
 
 		function handleIntersection(entries) {
 			inView = entries[0]?.isIntersecting ?? true;
-			if (!inView) mouse.inside = false;
 			synchronize();
 		}
 
 		function handleMotionChange() {
 			stop();
 			reduce = motion.matches;
-			mouse.inside = false;
-			mouse.on = 0;
 			if (reduce) time = 0;
 			staticDirty = true;
 			synchronize();
@@ -356,8 +264,6 @@ export default function ParticleField() {
 		});
 		resizeObserver.observe(hero);
 		intersectionObserver.observe(hero);
-		hero.addEventListener("pointermove", handlePointerMove, { passive: true });
-		hero.addEventListener("pointerleave", handlePointerLeave);
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 		motion.addEventListener("change", handleMotionChange);
 		size();
@@ -366,8 +272,6 @@ export default function ParticleField() {
 			stop();
 			resizeObserver.disconnect();
 			intersectionObserver.disconnect();
-			hero.removeEventListener("pointermove", handlePointerMove);
-			hero.removeEventListener("pointerleave", handlePointerLeave);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
 			motion.removeEventListener("change", handleMotionChange);
 		};
