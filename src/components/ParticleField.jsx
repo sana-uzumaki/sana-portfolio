@@ -49,6 +49,14 @@ export default function ParticleField() {
 		let time = 0;
 		let staticDirty = true;
 		let inView = true;
+		const mouse = {
+			x: -1e4,
+			y: -1e4,
+			sx: -1e4,
+			sy: -1e4,
+			on: 0,
+			inside: false,
+		};
 		function rng(seed) {
 			return function () {
 				seed |= 0;
@@ -125,6 +133,10 @@ export default function ParticleField() {
 			dpr = nextDpr;
 			canvas.width = Math.round(width * dpr);
 			canvas.height = Math.round(height * dpr);
+			mouse.inside = false;
+			mouse.on = 0;
+			mouse.sx = -1e4;
+			mouse.sy = -1e4;
 			staticDirty = true;
 			synchronize();
 		}
@@ -152,6 +164,21 @@ export default function ParticleField() {
 			const orderedEnd = field.xe;
 			const scatterHeight = field.scatterHeight;
 			const bulbRadius = field.bulbRadius;
+
+			mouse.on += ((mouse.inside ? 1 : 0) - mouse.on) * Math.min(1, delta * 4);
+			if (mouse.inside) {
+				if (mouse.sx < -1e3) {
+					mouse.sx = mouse.x;
+					mouse.sy = mouse.y;
+				}
+				const smoothing = Math.min(1, delta * 7);
+				mouse.sx += (mouse.x - mouse.sx) * smoothing;
+				mouse.sy += (mouse.y - mouse.sy) * smoothing;
+			}
+			const lens = reduce ? 0 : mouse.on;
+			const radius = Math.min(width, height) * 0.12;
+			const radiusSquared = radius * radius;
+			const reach = radiusSquared * 3.2;
 
 			context.setTransform(dpr, 0, 0, dpr, 0, 0);
 			context.clearRect(0, 0, width, height);
@@ -221,6 +248,22 @@ export default function ParticleField() {
 					particleRadius = 1.2 * dotScale;
 				}
 
+				let influence = 0;
+				if (lens > 0.01) {
+					const dx = x - mouse.sx;
+					const dy = y - mouse.sy;
+					const distanceSquared = dx * dx + dy * dy;
+					if (distanceSquared < reach) {
+						influence = Math.exp(-distanceSquared / radiusSquared) * lens;
+						if (x < orderedStart) {
+							const spread = scatterHeight * Math.pow(
+								(orderedStart - x) / (orderedStart - scatterStart), 0.85,
+							);
+							y += (centerY + spread * line - y) * Math.min(1, influence * 1.5);
+						}
+					}
+				}
+
 				const plotX = field.mobile ? field.cx + (y - centerY) : x;
 				const plotY = field.mobile
 					? field.pinchY - (x - orderedStart)
@@ -241,18 +284,37 @@ export default function ParticleField() {
 			context.globalAlpha = 1;
 		}
 
+		function handlePointerMove(event) {
+			if (reduce) return;
+			const bounds = canvas.getBoundingClientRect();
+			const field = geometry;
+			const pointerX = event.clientX - bounds.left;
+			const pointerY = event.clientY - bounds.top;
+			mouse.x = field.mobile ? field.xp + field.pinchY - pointerY : pointerX;
+			mouse.y = field.mobile ? field.cy + pointerX - field.cx : pointerY;
+			mouse.inside = true;
+		}
+
+		function handlePointerLeave() {
+			mouse.inside = false;
+		}
+
 		function handleVisibilityChange() {
+			if (document.hidden) mouse.inside = false;
 			synchronize();
 		}
 
 		function handleIntersection(entries) {
 			inView = entries[0]?.isIntersecting ?? true;
+			if (!inView) mouse.inside = false;
 			synchronize();
 		}
 
 		function handleMotionChange() {
 			stop();
 			reduce = motion.matches;
+			mouse.inside = false;
+			mouse.on = 0;
 			if (reduce) time = 0;
 			staticDirty = true;
 			synchronize();
@@ -264,6 +326,8 @@ export default function ParticleField() {
 		});
 		resizeObserver.observe(hero);
 		intersectionObserver.observe(hero);
+		hero.addEventListener("pointermove", handlePointerMove, { passive: true });
+		hero.addEventListener("pointerleave", handlePointerLeave);
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 		motion.addEventListener("change", handleMotionChange);
 		size();
@@ -272,6 +336,8 @@ export default function ParticleField() {
 			stop();
 			resizeObserver.disconnect();
 			intersectionObserver.disconnect();
+			hero.removeEventListener("pointermove", handlePointerMove);
+			hero.removeEventListener("pointerleave", handlePointerLeave);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
 			motion.removeEventListener("change", handleMotionChange);
 		};
