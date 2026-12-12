@@ -272,13 +272,13 @@ export default function ParticleField() {
 				layer.arc(plotX, plotY, particleRadius, 0, 6.2832);
 			}
 
-			context.fillStyle = "#9B9388";
+			context.fillStyle = "#FFFFFF";
 			context.globalAlpha = 0.34;
 			context.fill(scatterPath);
-			context.fillStyle = "#B9B0A3";
+			context.fillStyle = "#FFFFFF";
 			context.globalAlpha = 0.52;
 			context.fill(orderedPath);
-			context.fillStyle = "#8F877D";
+			context.fillStyle = "#FFFFFF";
 			context.globalAlpha = 0.3;
 			context.fill(tailPath);
 			context.globalAlpha = 1;
