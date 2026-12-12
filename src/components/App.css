@@ -3098,3 +3098,203 @@ section h2 {
     padding-inline: .8rem;
   }
 }
+
+
+/* Chapter 03 — editorial exploration board. No orbit, hub, or flowchart motif. */
+#about .about-art-systems {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: clamp(25rem, 38vw, 31rem);
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(245,166,35,.2);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(245,166,35,.07), transparent 38%),
+    linear-gradient(150deg, #20231e 0%, #171a16 58%, #111410 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.2);
+}
+#about .about-art-systems::before {
+  content: "03";
+  position: absolute;
+  right: 1.2rem;
+  top: -.8rem;
+  color: rgba(255,255,255,.035);
+  font-size: clamp(7rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.1em;
+  pointer-events: none;
+}
+#about .about-explore-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+#about .about-explore-heading .about-art-label {
+  position: static;
+  color: #c9b17e;
+  font-size: .62rem;
+  letter-spacing: .16em;
+}
+#about .about-explore-heading > strong {
+  color: #f3f0e7;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+#about .about-explore-heading > strong span { color: #e9b85e; }
+#about .about-explore-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  grid-template-rows: repeat(2, minmax(8.3rem, 1fr));
+  gap: .7rem;
+  flex: 1;
+}
+#about .about-explore-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.105);
+  border-radius: 15px;
+  background: #222720;
+  box-shadow: 0 10px 26px rgba(0,0,0,.16);
+  transition: transform .35s ease, border-color .35s ease, background .35s ease;
+}
+#about .about-explore-ai { grid-row: span 2; }
+#about .about-explore-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 5rem;
+  overflow: hidden;
+}
+#about .about-explore-ai-visual {
+  min-height: 13rem;
+  background:
+    linear-gradient(135deg, transparent 48%, rgba(245,184,79,.12) 49%, transparent 50%),
+    linear-gradient(45deg, transparent 48%, rgba(245,184,79,.08) 49%, transparent 50%),
+    radial-gradient(ellipse at 50% 48%, #514025 0%, #302719 42%, #24231c 100%);
+  background-size: 28px 28px, 28px 28px, auto;
+}
+#about .about-ai-glyph {
+  color: #f4c46f;
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-weight: 300;
+  line-height: 1;
+  text-shadow: 0 8px 32px rgba(245,166,35,.2);
+  transform: rotate(-12deg);
+}
+#about .about-ai-caption,
+#about .about-hardware-caption {
+  position: absolute;
+  left: .8rem;
+  bottom: .7rem;
+  color: rgba(244,240,229,.62);
+  font-size: .48rem;
+  letter-spacing: .13em;
+}
+#about .about-hardware-visual {
+  background: linear-gradient(135deg, #30362d, #1b211c);
+}
+#about .about-chip-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid rgba(226,190,120,.6);
+  background: linear-gradient(145deg, #55503a, #24251d);
+  box-shadow: 0 0 0 7px rgba(226,190,120,.06), 0 12px 28px rgba(0,0,0,.3);
+  transform: rotate(-8deg);
+}
+#about .about-chip-art::before,
+#about .about-chip-art::after {
+  content: "";
+  position: absolute;
+  inset: -.55rem .65rem;
+  border-top: 1px solid rgba(226,190,120,.55);
+  border-bottom: 1px solid rgba(226,190,120,.55);
+}
+#about .about-chip-art::after { inset: .65rem -.55rem; border: 0; border-left: 1px solid rgba(226,190,120,.55); border-right: 1px solid rgba(226,190,120,.55); }
+#about .about-chip-art span { color: #f6d38e; font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
+#about .about-linux-visual { background: linear-gradient(135deg, #26372f, #18221d); }
+#about .about-terminal-mark { color: #a9d1ad; font: 700 2.8rem/1 ui-monospace, monospace; }
+#about .about-terminal-lines { position: absolute; right: 1rem; bottom: .8rem; display: flex; flex-direction: column; gap: .25rem; width: 35%; }
+#about .about-terminal-lines i { height: 2px; background: rgba(169,209,173,.55); }
+#about .about-terminal-lines i:nth-child(2) { width: 72%; }
+#about .about-terminal-lines i:nth-child(3) { width: 48%; }
+#about .about-open-visual { background: linear-gradient(135deg, #343026, #211f1a); }
+#about .about-open-mark { color: #f2c46f; font-size: 2.6rem; font-weight: 500; }
+#about .about-open-lines { position: absolute; right: .8rem; top: 1rem; width: 2.1rem; height: 2.1rem; border-top: 1px solid rgba(242,196,111,.45); border-right: 1px solid rgba(242,196,111,.45); }
+#about .about-explore-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .75rem .85rem .85rem;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+#about .about-explore-card-copy span {
+  color: #c5a66d;
+  font-size: .48rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+#about .about-explore-card-copy strong {
+  color: #f1efe7;
+  font-size: clamp(.68rem, .9vw, .82rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+#about .about-explore-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .8rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: rgba(225,218,200,.58);
+  font-size: .48rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+@media (hover: hover) and (min-width: 768px) {
+  #about .about-explore-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245,184,79,.38);
+    background: #292d24;
+  }
+}
+@media (max-width: 767px) {
+  #about .about-art-systems {
+    min-height: 27rem;
+    padding: 1.15rem;
+    border-radius: 21px;
+  }
+  #about .about-explore-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.25fr 1fr;
+    gap: .55rem;
+  }
+  #about .about-explore-ai { grid-row: auto; }
+  #about .about-explore-ai-visual { min-height: 7rem; }
+  #about .about-ai-glyph { font-size: 4.3rem; }
+  #about .about-explore-card-copy { padding: .6rem .6rem .7rem; }
+  #about .about-explore-card-copy strong { font-size: .65rem; }
+  #about .about-explore-card-copy span { font-size: .42rem; }
+  #about .about-explore-footer { font-size: .42rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .about-explore-card { transition: none !important; }
+}
