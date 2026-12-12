@@ -51,28 +51,53 @@ function ChapterArtwork({ kind }) {
 	if (kind === "systems") {
 		return (
 			<div className='about-art about-art-systems' aria-hidden='true'>
-				<svg
-					className='about-systems-lines'
-					viewBox='0 0 420 340'
-					fill='none'
-					preserveAspectRatio='xMidYMid meet'>
-					<circle cx='210' cy='170' r='112' />
-					<circle cx='210' cy='170' r='66' />
-					<path d='M210 58v224M98 170h224M131 91l158 158M289 91 131 249' />
-					<circle cx='210' cy='58' r='5' />
-					<circle cx='322' cy='170' r='5' />
-					<circle cx='210' cy='282' r='5' />
-					<circle cx='98' cy='170' r='5' />
-				</svg>
-				<div className='about-system-center'>
-					<span>INTEREST</span>
-					<strong>SYSTEMS</strong>
+				<div className='about-explore-heading'>
+					<span className='about-art-label'>Curiosity, outside the browser</span>
+					<strong>BEYOND <span>THE SCREEN.</span></strong>
 				</div>
-				<span className='about-system-node about-system-ai'>AI</span>
-				<span className='about-system-node about-system-linux'>LINUX</span>
-				<span className='about-system-node about-system-hardware'>HARDWARE</span>
-				<span className='about-system-node about-system-open'>OPEN SOURCE</span>
-				<span className='about-art-label'>Different parts. Shared curiosity.</span>
+				<div className='about-explore-grid'>
+					<div className='about-explore-card about-explore-ai'>
+						<div className='about-explore-visual about-explore-ai-visual'>
+							<span className='about-ai-glyph'>✳</span>
+							<span className='about-ai-caption'>LEARNING / INTELLIGENCE</span>
+						</div>
+						<div className='about-explore-card-copy'>
+							<span>01 / EXPLORE</span>
+							<strong>Artificial intelligence</strong>
+						</div>
+					</div>
+					<div className='about-explore-card about-explore-hardware'>
+						<div className='about-explore-visual about-explore-hardware-visual'>
+							<div className='about-chip-art'><span>CPU</span><i></i></div>
+							<span className='about-hardware-caption'>BUILT FROM THE GROUND UP</span>
+						</div>
+						<div className='about-explore-card-copy'>
+							<span>02 / UNDERSTAND</span>
+							<strong>Hardware &amp; embedded</strong>
+						</div>
+					</div>
+					<div className='about-explore-card about-explore-linux'>
+						<div className='about-explore-visual about-explore-linux-visual'>
+							<span className='about-terminal-mark'>$_</span>
+							<div className='about-terminal-lines'><i></i><i></i><i></i></div>
+						</div>
+						<div className='about-explore-card-copy'>
+							<span>03 / TINKER</span>
+							<strong>Linux &amp; systems</strong>
+						</div>
+					</div>
+					<div className='about-explore-card about-explore-open'>
+						<div className='about-explore-visual about-explore-open-visual'>
+							<span className='about-open-mark'>⌘</span>
+							<span className='about-open-lines'></span>
+						</div>
+						<div className='about-explore-card-copy'>
+							<span>04 / CONTRIBUTE</span>
+							<strong>Open source</strong>
+						</div>
+					</div>
+				</div>
+				<div className='about-explore-footer'><span>ALWAYS LOOKING CLOSER</span><span>FIELD NOTES — 03</span></div>
 			</div>
 		);
 	}
