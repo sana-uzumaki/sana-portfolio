@@ -3781,3 +3781,30 @@ footer.site-footer {
 #home .portfolio-hero-art {
   background: transparent !important;
 }
+
+
+/* HERO — blur only the area behind the text, never the text itself. */
+#home .portfolio-hero-copy {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+#home .portfolio-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.25rem -1.5rem;
+  border-radius: 1.5rem;
+  background: rgba(3, 7, 16, 0.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  #home .portfolio-hero-copy::before {
+    inset: -0.75rem -0.65rem;
+    border-radius: 1.1rem;
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    backdrop-filter: blur(14px) saturate(1.05);
+  }
+}
