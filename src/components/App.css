@@ -3829,3 +3829,28 @@ footer.site-footer {
   background: rgba(8, 10, 11, 0.12) !important;
   color: #080A0B !important;
 }
+
+
+/* HERO-ONLY ACCENT UPDATE — white particles and warm orange content accent. */
+#home .hero-headline {
+  background: linear-gradient(105deg, #FBE9D0 8%, #FBE9D0 48%, #E87535 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+#home .hero-kicker {
+  border-color: rgba(232, 117, 53, 0.58) !important;
+}
+#home .portfolio-hero-stat {
+  color: #E87535 !important;
+}
+#home .portfolio-hero-stat .count-up {
+  color: #E87535 !important;
+}
+#home .portfolio-hero-primary {
+  background: #E87535 !important;
+  border-color: #E87535 !important;
+}
+#home .portfolio-hero-primary:hover {
+  background: #F2945D !important;
+  border-color: #F2945D !important;
+}
