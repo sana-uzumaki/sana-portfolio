@@ -3675,3 +3675,82 @@ footer.site-footer {
     linear-gradient(155deg, #101719 0%, #080A0B 72%) !important;
 }
 .site-footer-watermark { color: rgba(230,72,51,.075); }
+
+
+/* HERO — brighter Obsidian / Slate Teal / Terracotta treatment */
+#main-content > #home.portfolio-hero,
+#main-content > #home.portfolio-hero.is-expanded {
+  background:
+    radial-gradient(ellipse at 78% 24%, rgba(36,72,85,.72) 0%, transparent 43%),
+    radial-gradient(ellipse at 17% 78%, rgba(230,72,51,.25) 0%, transparent 42%),
+    radial-gradient(ellipse at 58% 100%, rgba(135,79,65,.22) 0%, transparent 45%),
+    linear-gradient(118deg, #080A0B 0%, #101719 48%, #162328 100%) !important;
+}
+#main-content > #home.portfolio-hero::before {
+  background:
+    linear-gradient(90deg, rgba(8,10,11,.54) 0%, rgba(8,10,11,.20) 58%, rgba(8,10,11,.08) 100%),
+    radial-gradient(ellipse at 72% 22%, rgba(36,72,85,.18), transparent 48%) !important;
+}
+#main-content > #home.portfolio-hero::after {
+  background:
+    linear-gradient(0deg, rgba(8,10,11,.48), transparent 38%),
+    linear-gradient(90deg, rgba(8,10,11,.10), transparent 75%) !important;
+}
+.portfolio-hero-art {
+  background:
+    radial-gradient(ellipse at 76% 28%, rgba(36,72,85,.42), transparent 48%),
+    radial-gradient(ellipse at 18% 82%, rgba(230,72,51,.12), transparent 40%),
+    #080A0B !important;
+}
+#home .hero-kicker {
+  border-color: rgba(144,174,173,.48) !important;
+  background: rgba(36,72,85,.42) !important;
+  color: #FBE9D0 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18), inset 0 1px rgba(251,233,208,.08);
+}
+#home .hero-headline {
+  color: #FBE9D0 !important;
+  background: linear-gradient(105deg, #FBE9D0 8%, #FBE9D0 48%, #90AEAD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+  filter: drop-shadow(0 8px 28px rgba(0,0,0,.16));
+}
+#home .portfolio-hero-description {
+  color: rgba(251,233,208,.88) !important;
+  text-shadow: 0 2px 18px rgba(0,0,0,.28);
+}
+.portfolio-hero-stat { color: #90AEAD !important; }
+#home .portfolio-hero-stat .count-up { color: #E64833 !important; }
+#home .portfolio-hero-primary {
+  border: 1px solid #E64833 !important;
+  background: linear-gradient(115deg, #E64833, #F06A54) !important;
+  color: #080A0B !important;
+  box-shadow: 0 10px 30px rgba(230,72,51,.22), inset 0 1px rgba(251,233,208,.25);
+}
+#home .portfolio-hero-primary:hover {
+  background: #F16B58 !important;
+  box-shadow: 0 14px 36px rgba(230,72,51,.3);
+}
+.portfolio-hero-arrow {
+  background: rgba(8,10,11,.16) !important;
+  color: #080A0B !important;
+}
+#home .portfolio-hero-secondary {
+  border-color: rgba(144,174,173,.58) !important;
+  background: rgba(36,72,85,.38) !important;
+  color: #FBE9D0 !important;
+}
+#home .portfolio-hero-secondary:hover {
+  border-color: #90AEAD !important;
+  background: rgba(36,72,85,.68) !important;
+}
+@media (max-width: 767px) {
+  #main-content > #home.portfolio-hero::before {
+    background: linear-gradient(90deg, rgba(8,10,11,.38), rgba(8,10,11,.16)) !important;
+  }
+  #home .hero-headline {
+    filter: drop-shadow(0 5px 18px rgba(0,0,0,.24));
+  }
+}
