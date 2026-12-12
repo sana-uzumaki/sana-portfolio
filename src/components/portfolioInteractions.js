@@ -1,11 +1,20 @@
+function getMarqueeLoopWidth(track) {
+	const firstOriginal = track.firstElementChild;
+	const firstClone = firstOriginal?.nextElementSibling?.getAttribute("aria-hidden") === "true"
+		? firstOriginal.nextElementSibling
+		: null;
+	if (!firstOriginal || !firstClone) return 0;
+	return firstClone.getBoundingClientRect().left - firstOriginal.getBoundingClientRect().left;
+}
+
 function scrollMarqueeByCard(viewport, track, direction, reducedMotion) {
 	const card = track.querySelector(".marquee-card");
 	if (!card) return;
 
 	const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
 	const distance = card.getBoundingClientRect().width + gap;
-	if (track.dataset.looped === "true") {
-		const loopWidth = track.scrollWidth / 2;
+	const loopWidth = getMarqueeLoopWidth(track);
+	if (loopWidth > 0) {
 		if (direction < 0 && viewport.scrollLeft < distance) {
 			viewport.scrollLeft += loopWidth;
 		} else if (direction > 0 && viewport.scrollLeft + distance >= loopWidth) {
@@ -231,19 +240,19 @@ export function initPortfolioInteractions(lenis) {
 		if (!viewport || !track || !section) return;
 
 		const originals = Array.from(track.children);
-		const clones = [];
-		if (originals.length > 1) {
-			originals.forEach((card) => {
-				const clone = card.cloneNode(true);
-				clones.push(clone);
-				clone.setAttribute("aria-hidden", "true");
-				clone
-					.querySelectorAll("a,button,[tabindex]")
-					.forEach((element) => element.setAttribute("tabindex", "-1"));
-				track.appendChild(clone);
+		if (originals.length < 2) return;
+
+		const clones = originals.map((card) => {
+			const clone = card.cloneNode(true);
+			clone.setAttribute("aria-hidden", "true");
+			clone.querySelectorAll("a,button,[tabindex]").forEach((element) => {
+				element.setAttribute("tabindex", "-1");
+				element.setAttribute("aria-hidden", "true");
 			});
-			track.dataset.looped = "true";
-		}
+			track.appendChild(clone);
+			return clone;
+		});
+		track.dataset.looped = "true";
 		cleanupTasks.push(() => {
 			clones.forEach((clone) => clone.remove());
 			delete track.dataset.looped;
@@ -253,11 +262,19 @@ export function initPortfolioInteractions(lenis) {
 		let last = 0;
 		let hoveredCard = false;
 		let focused = false;
-		let pointerActive = false;
+		const activePointers = new Set();
 		let manualScroll = false;
 		let active = false;
 		let controlTimeout;
+		let resizeFrame = 0;
 		const speed = 22;
+
+		function normalizeScrollPosition() {
+			const loopWidth = getMarqueeLoopWidth(track);
+			if (!loopWidth) return;
+			while (viewport.scrollLeft >= loopWidth) viewport.scrollLeft -= loopWidth;
+			while (viewport.scrollLeft < 0) viewport.scrollLeft += loopWidth;
+		}
 
 		function tick(now) {
 			if (!last) last = now;
@@ -266,13 +283,13 @@ export function initPortfolioInteractions(lenis) {
 			if (
 				!hoveredCard &&
 				!focused &&
-				!pointerActive &&
+				activePointers.size === 0 &&
 				!manualScroll &&
 				!reducedMotion &&
 				active &&
 				!document.hidden
 			) {
-				const loopWidth = track.scrollWidth / 2;
+				const loopWidth = getMarqueeLoopWidth(track);
 				if (loopWidth > 0) {
 					viewport.scrollLeft += speed * delta;
 					if (viewport.scrollLeft >= loopWidth) {
@@ -288,15 +305,14 @@ export function initPortfolioInteractions(lenis) {
 				active &&
 				!hoveredCard &&
 				!focused &&
-				!pointerActive &&
+				activePointers.size === 0 &&
 				!manualScroll &&
 				!reducedMotion &&
 				!document.hidden;
 			if (shouldRun && !raf) {
 				last = 0;
 				raf = requestFrame(tick);
-			}
-			if (!shouldRun && raf) {
+			} else if (!shouldRun && raf) {
 				cancelFrame(raf);
 				raf = 0;
 				last = 0;
@@ -321,67 +337,86 @@ export function initPortfolioInteractions(lenis) {
 
 		on(prev, "click", () => move(-1));
 		on(next, "click", () => move(1));
-		if (originals.length < 2) return;
 
 		const observer = createObserver(
 			(entries) => {
 				active = entries.some((entry) => entry.isIntersecting);
 				update();
 			},
-			{ threshold: 0.15 },
+			{ threshold: 0 },
 		);
 		observer.observe(section);
 		motionChangeCallbacks.push(update);
 
-		Array.from(track.children).forEach((card) => {
-			on(card, "mouseenter", () => {
-				hoveredCard = true;
-				update();
+		const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+		if (canHover) {
+			track.querySelectorAll(".marquee-card").forEach((card) => {
+				on(card, "pointerenter", (event) => {
+					if (event.pointerType === "touch") return;
+					hoveredCard = true;
+					update();
+				});
+				on(card, "pointerleave", (event) => {
+					if (event.pointerType === "touch") return;
+					hoveredCard = false;
+					update();
+				});
 			});
-			on(card, "mouseleave", () => {
-				hoveredCard = false;
-				update();
-			});
-		});
+		}
+
 		on(viewport, "focusin", () => {
 			focused = true;
 			update();
 		});
-		on(viewport, "focusout", (event) => {
-			focused = viewport.contains(event.relatedTarget);
+		on(viewport, "focusout", () => {
+			requestFrame(() => {
+				focused = viewport.contains(document.activeElement);
+				update();
+			});
+		});
+		on(viewport, "pointerdown", (event) => {
+			activePointers.add(event.pointerId);
+			update();
+		}, { passive: true });
+		on(window, "pointerup", (event) => {
+			activePointers.delete(event.pointerId);
+			update();
+		}, { passive: true });
+		on(window, "pointercancel", (event) => {
+			activePointers.delete(event.pointerId);
+			update();
+		}, { passive: true });
+		on(window, "blur", () => {
+			activePointers.clear();
+			hoveredCard = false;
+			update();
+		});
+		on(window, "focus", () => {
+			focused = viewport.contains(document.activeElement);
 			update();
 		});
 		on(document, "visibilitychange", update);
-		on(
-			viewport,
-			"pointerdown",
-			() => {
-				pointerActive = true;
+
+		const handleResize = () => {
+			if (resizeFrame) cancelFrame(resizeFrame);
+			resizeFrame = requestFrame(() => {
+				resizeFrame = 0;
+				normalizeScrollPosition();
 				update();
-			},
-			{ passive: true },
-		);
-		on(
-			window,
-			"pointerup",
-			() => {
-				pointerActive = false;
-				update();
-			},
-			{ passive: true },
-		);
-		on(
-			window,
-			"pointercancel",
-			() => {
-				pointerActive = false;
-				update();
-			},
-			{ passive: true },
-		);
+			});
+		};
+		if ("ResizeObserver" in window) {
+			const resizeObserver = new ResizeObserver(handleResize);
+			resizeObserver.observe(viewport);
+			resizeObserver.observe(track);
+			observers.add(resizeObserver);
+		} else {
+			on(window, "resize", handleResize, { passive: true });
+		}
+		motionChangeCallbacks.push(handleResize);
+
 		update();
 	})();
-
 
 
 	const skillTabs = Array.from(document.querySelectorAll(".skill-tab"));
