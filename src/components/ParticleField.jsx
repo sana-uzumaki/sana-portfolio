@@ -273,13 +273,13 @@ export default function ParticleField() {
 			}
 
 			context.fillStyle = "#FFFFFF";
-			context.globalAlpha = 0.34;
+			context.globalAlpha = 0.5;
 			context.fill(scatterPath);
 			context.fillStyle = "#FFFFFF";
-			context.globalAlpha = 0.52;
+			context.globalAlpha = 0.72;
 			context.fill(orderedPath);
 			context.fillStyle = "#FFFFFF";
-			context.globalAlpha = 0.3;
+			context.globalAlpha = 0.44;
 			context.fill(tailPath);
 			context.globalAlpha = 1;
 		}
