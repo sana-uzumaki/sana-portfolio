@@ -3854,3 +3854,24 @@ footer.site-footer {
   background: #F2945D !important;
   border-color: #F2945D !important;
 }
+
+
+/* HERO-ONLY TYPOGRAPHY — soft warm orange. */
+#home .hero-kicker,
+#home .portfolio-hero-description,
+#home .portfolio-hero-stat,
+#home .portfolio-hero-secondary {
+  color: #F0A477 !important;
+}
+#home .hero-headline {
+  background: linear-gradient(105deg, #F5B88F 0%, #F0A477 52%, #E98B56 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+#home .portfolio-hero-stat .count-up {
+  color: #F0A477 !important;
+}
+#home .hero-kicker {
+  border-color: rgba(240, 164, 119, 0.52) !important;
+}
