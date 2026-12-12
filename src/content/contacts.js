@@ -7,11 +7,10 @@ export const contactsContent = {
 	socialLinksLabel: "Social links",
 	socialLinks: [
 		{
-			label: "GitHub",
-			tooltip: "GitHub",
-			type: "github",
-			href: "https://github.com/sana-uzumaki",
-			external: true,
+			label: "Email",
+			tooltip: "Email",
+			type: "email",
+			email: true,
 		},
 		{
 			label: "LinkedIn",
@@ -21,16 +20,10 @@ export const contactsContent = {
 			external: true,
 		},
 		{
-			label: "Email",
-			tooltip: "Email",
-			type: "email",
-			email: true,
-		},
-		{
-			label: "Competitive programming",
-			tooltip: "Coding",
-			type: "coding",
-			href: "https://leetcode.com/u/sana0630c/",
+			label: "GitHub",
+			tooltip: "GitHub",
+			type: "github",
+			href: "https://github.com/sana-uzumaki",
 			external: true,
 		},
 		{
