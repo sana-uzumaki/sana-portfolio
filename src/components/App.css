@@ -2593,3 +2593,219 @@ section h2 {
 		animation: none !important;
 	}
 }
+
+
+/* About responsive and artwork refinement */
+@media (max-width: 767px) {
+  /* Keep the mobile story focused: chapter navigation is unnecessary here. */
+  #about .about-chapter-rail {
+    display: none !important;
+  }
+
+  #about .about-story {
+    display: block;
+  }
+
+  #about .about-chapter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(1.35rem, 5vw, 2rem);
+  }
+
+  #about .about-chapter-art {
+    order: -1;
+    width: 100%;
+    min-height: clamp(16rem, 68vw, 22rem);
+  }
+
+  #about .about-chapter-copy {
+    order: 1;
+    width: 100%;
+  }
+}
+
+/* 02 — a cleaner product-building visual */
+#about .about-art-building {
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3.8rem clamp(1.1rem, 3vw, 2rem) 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 82% 14%, rgba(245,166,35,.13), transparent 48%),
+    rgba(255,255,255,.025);
+  background-size: 34px 34px, 34px 34px, auto, auto;
+}
+
+#about .about-build-flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  align-items: stretch;
+  margin: 0;
+}
+
+#about .about-build-flow::before {
+  display: none;
+}
+
+#about .about-build-node {
+  display: flex;
+  min-height: 9.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1rem .85rem;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 16px;
+  background: linear-gradient(150deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  text-align: left;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+#about .about-build-node + .about-build-node {
+  margin: 0;
+  border-left: 1px solid rgba(255,255,255,.075);
+}
+
+#about .about-build-node:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245,166,35,.35);
+  background: linear-gradient(150deg, rgba(245,166,35,.11), rgba(255,255,255,.025));
+}
+
+#about .about-build-index {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 1px solid rgba(245,166,35,.25);
+  background: rgba(245,166,35,.09);
+  color: var(--accent-secondary, #ffc15a);
+  font-size: .65rem;
+}
+
+#about .about-build-name {
+  font-size: clamp(.58rem, .8vw, .7rem);
+  letter-spacing: .08em;
+}
+
+#about .about-build-note {
+  color: var(--muted);
+  font-size: .68rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+#about .about-build-node:last-child .about-build-index {
+  border-color: transparent;
+  background: var(--accent-secondary, #ffc15a);
+  color: #17140f;
+}
+
+#about .about-build-capabilities {
+  gap: .5rem;
+  margin-top: 0;
+}
+
+#about .about-build-capabilities span {
+  padding: .38rem .72rem;
+  border: 1px solid rgba(255,255,255,.07) !important;
+  background: rgba(255,255,255,.035);
+  color: var(--muted);
+  font-size: .58rem;
+}
+
+/* 03 — refined systems map: restrained, structured, and technical */
+#about .about-art-systems {
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,.055);
+  background:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px),
+    radial-gradient(circle at 50% 48%, rgba(245,166,35,.10), transparent 56%),
+    rgba(255,255,255,.025);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+#about .about-systems-lines {
+  opacity: .58;
+  transform: scale(.82);
+}
+
+#about .about-system-center {
+  width: clamp(7.6rem, 12vw, 9rem);
+  height: clamp(7.6rem, 12vw, 9rem);
+  border: 1px solid rgba(245,166,35,.28) !important;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #282116, #14120f);
+  box-shadow: 0 16px 44px rgba(0,0,0,.28), 0 0 0 8px rgba(245,166,35,.035);
+}
+
+#about .about-system-center strong {
+  font-size: .68rem;
+  letter-spacing: .1em;
+}
+
+#about .about-system-node {
+  min-width: 6.2rem;
+  padding: .55rem .8rem;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 10px;
+  background: rgba(20,20,18,.88);
+  color: #c5c2b9;
+  font-size: .58rem;
+  letter-spacing: .09em;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  backdrop-filter: blur(8px);
+}
+
+#about .about-art-systems:hover .about-system-node {
+  border-color: rgba(245,166,35,.22) !important;
+  background: rgba(245,166,35,.10);
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  #about .about-build-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+  }
+
+  #about .about-build-node {
+    min-height: 8.5rem;
+    padding: .75rem .55rem;
+    border-radius: 13px;
+  }
+
+  #about .about-build-name {
+    font-size: .56rem;
+  }
+
+  #about .about-build-note {
+    font-size: .62rem;
+  }
+
+  #about .about-build-capabilities {
+    gap: .4rem;
+  }
+
+  #about .about-build-capabilities span {
+    padding: .32rem .55rem;
+    font-size: .55rem;
+  }
+
+  #about .about-system-node {
+    min-width: 5rem;
+    padding: .45rem .55rem;
+    font-size: .52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .about-build-node,
+  #about .about-system-node {
+    transition: none !important;
+  }
+}
