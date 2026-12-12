@@ -3767,3 +3767,17 @@ footer.site-footer {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+
+/* HERO — requested deep navy background */
+#main-content > #home.portfolio-hero,
+#main-content > #home.portfolio-hero.is-expanded {
+  background: linear-gradient(to right, #030710 0%, #030710 100%) !important;
+}
+#main-content > #home.portfolio-hero::before,
+#main-content > #home.portfolio-hero::after {
+  background: none !important;
+}
+#home .portfolio-hero-art {
+  background: transparent !important;
+}
