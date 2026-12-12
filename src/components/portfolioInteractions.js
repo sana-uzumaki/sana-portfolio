@@ -1,8 +1,8 @@
 function getMarqueeLoopWidth(track) {
 	const firstOriginal = track.firstElementChild;
-	const firstClone = firstOriginal?.nextElementSibling?.getAttribute("aria-hidden") === "true"
-		? firstOriginal.nextElementSibling
-		: null;
+	const firstClone = Array.from(track.children).find(
+		(card) => card.getAttribute("aria-hidden") === "true",
+	);
 	if (!firstOriginal || !firstClone) return 0;
 	return firstClone.getBoundingClientRect().left - firstOriginal.getBoundingClientRect().left;
 }
