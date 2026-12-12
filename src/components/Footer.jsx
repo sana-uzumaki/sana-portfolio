@@ -4,7 +4,7 @@ import { projectsContent } from "../content/projects.js";
 
 export default function Footer() {
 	const projectLinks = projectsContent.items.map((project) => ({
-		label: project.title,
+		label: project.title.split(":")[0].trim(),
 		href: project.liveUrl || project.repoUrl,
 	}));
 
