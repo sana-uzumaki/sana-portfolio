@@ -1,6 +1,7 @@
 export const siteContent = {
 	name: "SANANTHESHWARAN",
-	resumeHref: "/___RESUME_FILE___.pdf",
+	// Put your resume PDF in /public with this exact name.
+	resumeHref: "/Sanantheshwaran-Resume.pdf",
 	resumeLabel: "Download CV",
 	openNavigationLabel: "Open navigation menu",
 	closeNavigationLabel: "Close navigation menu",

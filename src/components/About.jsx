@@ -22,13 +22,22 @@ function ChapterArtwork({ kind }) {
 	}
 
 	if (kind === "building") {
+		const layers = [
+			["01", "IDEA", "Shape the problem"],
+			["02", "LOGIC", "Make it work"],
+			["03", "INTERFACE", "Make it feel right"],
+		];
 		return (
 			<div className='about-art about-art-building' aria-hidden='true'>
 				<span className='about-art-label'>From first thought to in use</span>
 				<div className='about-build-flow'>
-					<span className='about-build-node'>IDEA</span>
-					<span className='about-build-node'>LOGIC</span>
-					<span className='about-build-node'>INTERFACE</span>
+					{layers.map(([number, name, note]) => (
+						<div className='about-build-node' key={name}>
+							<span className='about-build-index'>{number}</span>
+							<span className='about-build-name'>{name}</span>
+							<span className='about-build-note'>{note}</span>
+						</div>
+					))}
 				</div>
 				<div className='about-build-capabilities'>
 					{aboutContent.chapters[1].capabilities.map((capability) => (
@@ -76,9 +85,14 @@ function ChapterArtwork({ kind }) {
 			</strong>
 			<div className='about-education-caption'>
 				<span>Computer Science</span>
-				<span>Second year · In progress</span>
+				<span>Third year · 6th semester</span>
 			</div>
-			<span className='about-education-rule'></span>
+			<div className='about-education-progress'>
+				<span className='is-done'></span>
+				<span className='is-done'></span>
+				<span className='is-current'></span>
+				<span></span>
+			</div>
 			<span className='about-education-next'>NEXT: KEEP EXPLORING</span>
 		</div>
 	);

@@ -49,7 +49,7 @@ export const aboutContent = {
 			kind: "education",
 			title: "The next chapter is still being written.",
 			paragraphs: [
-				"I'm currently in my second year of Computer Science & Engineering at Muthayammal Engineering College, building my understanding one question at a time.",
+				"I'm currently in my third year (6th semester) of Computer Science & Engineering at Muthayammal Engineering College, graduating in May 2028, building my understanding one question at a time.",
 				"I want to keep growing as a student, deepen my foundations, and explore how the web, AI, hardware, and open-source systems can connect.",
 			],
 			signoff: "Still learning. Always building.",

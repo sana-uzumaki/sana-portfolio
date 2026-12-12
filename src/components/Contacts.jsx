@@ -20,23 +20,23 @@ function useTypingWords(words) {
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
 		const currentWord = words[wordIndex];
-		const delay = deleting ? (displayed.length === 0 ? 260 : 58) : 105;
+		let delay = deleting ? 55 : 100;
+		if (deleting && displayed === currentWord) delay = 1300;
 
 		const timeout = window.setTimeout(() => {
 			if (deleting) {
-				const next = currentWord.slice(0, Math.max(0, displayed.length - 1));
+				const next = currentWord.slice(0, displayed.length - 1);
 				setDisplayed(next);
 				if (next.length === 0) {
-					setWordIndex((current) => (current + 1) % words.length);
 					setDeleting(false);
+					setWordIndex((current) => (current + 1) % words.length);
 				}
 			} else {
-				const nextWord = words[wordIndex];
-				const next = nextWord.slice(0, displayed.length + 1);
+				const next = currentWord.slice(0, displayed.length + 1);
 				setDisplayed(next);
-				if (next === nextWord) setDeleting(true);
+				if (next === currentWord) setDeleting(true);
 			}
-		}, deleting && displayed === currentWord ? 1250 : delay);
+		}, deleting && displayed === "" ? 250 : delay);
 
 		return () => window.clearTimeout(timeout);
 	}, [displayed, deleting, wordIndex, words]);
@@ -52,12 +52,9 @@ export default function Contacts() {
 			<div className="section-divider" aria-hidden="true"></div>
 			<div className="contact-experience">
 				<div className="contact-panel reveal">
-					<div className="contact-label" aria-label="Section 05, Contact">
-						<span className="section-number">05 /</span>
-						<span>CONTACT</span>
-					</div>
-
 					<div className="contact-content">
+						<span className="contact-index" aria-hidden="true">05</span>
+						<div className="contact-label">{contactsContent.eyebrow}</div>
 						<h2 id="contact-title" className="contact-heading">
 							<span className="sr-only">Have something in mind? Let's talk, let's build, let's deploy.</span>
 							<span aria-hidden="true">

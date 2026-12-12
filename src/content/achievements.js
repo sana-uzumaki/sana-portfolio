@@ -6,17 +6,17 @@ export const achievementsContent = {
 	nextLabel: "Next achievement",
 	summary: [
 		{
-			label: "900+",
-			target: 900,
+			label: "1320+",
+			target: 1320,
 			suffix: "+",
 			description: " problems",
 			highlight: true,
 		},
 		{
-			label: "67",
-			target: 67,
+			label: "270",
+			target: 270,
 			suffix: "",
-			description: " day streak",
+			description: " day best streak",
 		},
 		{
 			label: "5+",
@@ -29,21 +29,21 @@ export const achievementsContent = {
 			description: " paper presentation",
 		},
 		{
-			label: "LeetCode: ___",
-			href: "https://leetcode.com/u/___/",
+			label: "LeetCode: sana0630c",
+			href: "https://leetcode.com/u/sana0630c/",
 		},
 	],
 	items: [
 		{
 			title: "Problem-Solving Expertise",
-			text: "Solved 900+ LeetCode problems across arrays, strings, trees, recursion, binary search, greedy strategies, and dynamic programming.",
-			label: "900+ Problems",
+			text: "Solved 1320+ LeetCode problems across arrays, strings, trees, recursion, binary search, greedy strategies, and dynamic programming.",
+			label: "1320+ Problems",
 			icon: "code",
 		},
 		{
 			title: "Consistent Growth",
-			text: "Maintained 67 days of consistent coding practice by solving daily challenges and strengthening analytical thinking.",
-			label: "67-Day Streak",
+			text: "Reached a 270-day best streak of consistent coding practice by solving daily challenges and strengthening analytical thinking.",
+			label: "270-Day Best Streak",
 			icon: "flame",
 		},
 		{
