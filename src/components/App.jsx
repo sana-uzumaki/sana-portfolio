@@ -45,10 +45,10 @@ export default function App() {
 				<ShapeGrid
 					shape='square'
 					direction='diagonal'
-					lineColor='rgba(245, 166, 35, 0.24)'
-					hoverColor='#FFC15A'
-					hoverFillColor='#F5A623'
-					fillOpacity={0.15}
+					lineColor='rgba(198, 166, 107, 0.16)'
+					hoverColor='#D7BC8A'
+					hoverFillColor='#C6A66B'
+					fillOpacity={0.12}
 					cellSize={40}
 					speed={0.5}
 					tiltX={0}
@@ -57,7 +57,7 @@ export default function App() {
 					lineWidth={1}
 					radius={1.5}
 					trail={0.6}
-					glow={0.35}
+					glow={0.28}
 					twinkle={0}
 					fade={0}
 					clickCascade
