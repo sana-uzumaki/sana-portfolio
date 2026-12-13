@@ -1,148 +1,150 @@
-/* Midnight Emerald — color-only theme layer.
-   Loaded after App.css so the existing layout, spacing and interactions stay intact. */
+/* Obsidian & Champagne — color-only theme layer.
+   Loaded after App.css. Preserves layout, spacing, typography and interactions. */
 :root {
   color-scheme: dark;
-
-  --bg: #0B0D0F;
-  --panel: #171D23;
-  --panel-2: #20272E;
-  --ink: #F2F0EB;
-  --muted: #A3A8AD;
-  --line: #303840;
-  --lime: #F5A623;
-  --lime-dark: #D98A12;
-  --tertiary: #713B48;
-  --tertiary-rgb: 113, 59, 72;
-  --crimson: #FB7185;
-
-  --bg-primary: #0B0D0F;
-  --bg-secondary: #11161A;
-  --bg-tertiary: #14191E;
-  --bg-card: #171D23;
-  --bg-elevated: #20272E;
-  --bg-hover: #2A323B;
-  --accent-primary: #F5A623;
-  --accent-secondary: #FFC15A;
-  --accent-muted: #A96D19;
-  --accent-deep: #3B2A13;
-  --text-primary: #F2F0EB;
-  --text-secondary: #A3A8AD;
-  --text-muted: #858D95;
-  --text-disabled: #59616A;
-  --border-subtle: #1D2B21;
-  --border-default: #343D46;
-  --border-strong: #515C66;
-  --focus-ring: #F5A623;
+  --bg: #0B0D0E;
+  --panel: #191D1F;
+  --panel-2: #222729;
+  --ink: #EAE6DE;
+  --muted: #92999B;
+  --line: #343A3C;
+  --lime: #C6A66B;
+  --lime-dark: #A88952;
+  --tertiary: #8D7957;
+  --tertiary-rgb: 141, 121, 87;
+  --crimson: #B9A27A;
+  --bg-primary: #0B0D0E;
+  --bg-secondary: #141819;
+  --bg-tertiary: #191D1F;
+  --bg-card: #191D1F;
+  --bg-elevated: #222729;
+  --bg-hover: #2A3032;
+  --accent-primary: #C6A66B;
+  --accent-secondary: #D7BC8A;
+  --accent-muted: #8F754A;
+  --accent-deep: #30291E;
+  --text-primary: #EAE6DE;
+  --text-secondary: #B7B5AE;
+  --text-muted: #92999B;
+  --text-disabled: #62696B;
+  --border-subtle: #292F30;
+  --border-default: #343A3C;
+  --border-strong: #51595B;
+  --focus-ring: #D7BC8A;
   --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-html {
-  scrollbar-color: #45413A var(--bg);
-}
-
+html { scrollbar-color: #51595B var(--bg); }
 body {
+  background: var(--bg) !important;
   background-color: var(--bg) !important;
-  color: var(--ink) !important;
   background-image: none !important;
+  color: var(--ink) !important;
 }
 
-/* Existing Tailwind semantic color utilities */
-.bg-primary { background-color: #0B0D0F !important; }
-.bg-primary-container { background-color: #20272E !important; }
-.bg-secondary { background-color: var(--lime) !important; }
-.bg-secondary-container { background-color: #D98A12 !important; }
-.bg-tertiary { background-color: var(--tertiary) !important; }
-.bg-surface { background-color: #171D23 !important; }
-.bg-surface-container-lowest { background-color: #0B0D0F !important; }
-.bg-surface-container-low { background-color: #171D23 !important; }
-.bg-surface-container { background-color: #20272E !important; }
-.bg-surface-container-high { background-color: #1D2B21 !important; }
-.bg-surface-container-highest { background-color: #303840 !important; }
-.text-on-primary,
-.text-on-surface { color: var(--ink) !important; }
-.text-on-secondary { color: #17120A !important; }
+/* Tailwind semantic surfaces */
+.bg-primary, .bg-surface-container-lowest { background-color: #0B0D0E !important; }
+.bg-primary-container, .bg-surface-container { background-color: #222729 !important; }
+.bg-secondary, .bg-secondary-container { background-color: var(--lime) !important; }
+.bg-tertiary { background-color: #30291E !important; }
+.bg-surface, .bg-surface-container-low { background-color: #191D1F !important; }
+.bg-surface-container-high { background-color: #202628 !important; }
+.bg-surface-container-highest { background-color: #2A3032 !important; }
+.text-on-primary, .text-on-surface { color: var(--ink) !important; }
+.text-on-secondary { color: #171512 !important; }
 .text-on-surface-variant { color: var(--muted) !important; }
-.text-secondary { color: var(--lime) !important; }
-.text-tertiary { color: #D9B17A !important; }
-.border-outline,
-.border-outline-variant { border-color: var(--line) !important; }
+.text-secondary, .text-tertiary { color: var(--lime) !important; }
+.border-outline, .border-outline-variant { border-color: var(--line) !important; }
 
-/* Header, navigation and focus states */
+/* Header and navigation */
 #site-header {
-  border-color: rgba(163, 168, 173, 0.13) !important;
+  background: rgba(11, 13, 14, 0.78) !important;
+  border-color: rgba(234, 230, 222, 0.12) !important;
 }
 #site-header .macos-button,
 #contact .contact-link.contact-icon-button.macos-button,
 .back-to-top-button.macos-button {
-  border-color: rgba(163, 168, 173, 0.2) !important;
-  background: rgba(20, 24, 28, 0.72) !important;
+  background: rgba(25, 29, 31, 0.78) !important;
+  border-color: rgba(234, 230, 222, 0.18) !important;
+  color: var(--ink) !important;
 }
 #site-header .macos-button:hover,
 #contact .contact-link.contact-icon-button.macos-button:hover,
 .back-to-top-button.macos-button:hover {
-  border-color: rgba(245, 166, 35, 0.48) !important;
-  background: rgba(28, 48, 37, 0.86) !important;
+  background: #252B2D !important;
+  border-color: rgba(198, 166, 107, 0.62) !important;
 }
 .nav-link[aria-current="true"] { color: var(--lime) !important; }
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline-color: var(--focus-ring) !important;
-}
 
-/* Consistent emerald surfaces and restrained borders */
-section [class*="bg-surface-container-low"] {
-  background: linear-gradient(145deg, rgba(20, 24, 28, 0.98), rgba(15, 18, 22, 0.98)) !important;
-  border-color: var(--line) !important;
+/* Hero */
+#home { background-color: transparent !important; }
+#home .hero-headline {
+  background: linear-gradient(105deg, #EAE6DE 8%, #EAE6DE 58%, #C6A66B 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
 }
-section article {
-  border-color: var(--line);
+#home .hero-kicker {
+  color: #C6A66B !important;
+  border-color: rgba(198, 166, 107, 0.42) !important;
+  background: rgba(25, 29, 31, 0.72) !important;
 }
-section article:hover {
-  border-color: rgba(245, 166, 35, 0.56) !important;
-}
+#home .portfolio-hero-description,
+#home .portfolio-hero-stat,
+#home .portfolio-hero-stat .count-up { color: var(--muted) !important; }
 #home img {
   border-color: var(--lime) !important;
-  box-shadow: 0 0 0 7px rgba(245, 166, 35, 0.075);
+  box-shadow: 0 0 0 7px rgba(198, 166, 107, 0.08) !important;
 }
+#home .portfolio-hero-primary {
+  background: #C6A66B !important;
+  border-color: #C6A66B !important;
+  color: #171512 !important;
+}
+#home .portfolio-hero-primary:hover {
+  background: #D7BC8A !important;
+  border-color: #D7BC8A !important;
+  color: #171512 !important;
+}
+#home .portfolio-hero-secondary {
+  background: rgba(25, 29, 31, 0.72) !important;
+  border-color: rgba(198, 166, 107, 0.48) !important;
+  color: var(--ink) !important;
+}
+#home .portfolio-hero-secondary:hover {
+  background: #222729 !important;
+  border-color: #D7BC8A !important;
+  color: #D7BC8A !important;
+}
+
+/* Section dividers, cards and surfaces */
 section .section-divider,
 #projects .section-divider,
 #contact .section-divider {
-  background: linear-gradient(90deg, rgba(255, 193, 90, 0.8), rgba(245, 166, 35, 0.28), transparent) !important;
+  background: linear-gradient(90deg, rgba(198, 166, 107, 0.72), rgba(198, 166, 107, 0.2), transparent) !important;
   opacity: 0.62;
 }
-/* Decorative section glow removed; the site-wide ShapeGrid is the only page background. */
-
-/* Primary action buttons */
-.cv-download-button,
-#projects-track .project-action-primary {
-  border-color: rgba(245, 166, 35, 0.78) !important;
-  background: linear-gradient(180deg, #FFC15A, #F5A623) !important;
-  color: #17120A !important;
+section [class*="bg-surface-container-low"] {
+  background: linear-gradient(145deg, rgba(25, 29, 31, 0.98), rgba(15, 18, 19, 0.98)) !important;
+  border-color: var(--line) !important;
 }
-.cv-download-button:hover,
-#projects-track .project-action-primary:hover {
-  border-color: #FFD080 !important;
-  background: #FFC15A !important;
-  color: #17120A !important;
+section article {
+  border-color: var(--line) !important;
 }
-.cv-download-button {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 5px 16px rgba(163,230,53,.12);
+section article:hover {
+  border-color: rgba(198, 166, 107, 0.62) !important;
 }
-
-/* Skills */
 #skills-grid .skill-chip {
-  background: #191F25 !important;
-  border-color: #343D46 !important;
-  color: #DDE0E2 !important;
+  background: #191D1F !important;
+  border-color: #343A3C !important;
+  color: #D8D5CD !important;
 }
 .skill-tab[aria-selected="true"] {
   background: var(--lime) !important;
-  color: #17120A !important;
+  color: #171512 !important;
 }
 .skill-tab:not([aria-selected="true"]) {
-  background: #171D23 !important;
+  background: #191D1F !important;
   border-color: var(--line) !important;
   color: var(--muted) !important;
 }
@@ -151,113 +153,81 @@ section .section-divider,
   color: var(--accent-secondary) !important;
 }
 
-/* Project cards and tags */
+/* Projects and achievements */
 #projects-track .project-card,
 #achievements-track .achievement-card {
-  border-color: #343D46 !important;
-  background: linear-gradient(150deg, #1A2026 0%, #14191E 100%) !important;
+  background: linear-gradient(150deg, #202628 0%, #15191A 100%) !important;
+  border-color: #343A3C !important;
 }
 #projects-track .project-card:hover,
 #achievements-track .achievement-card:hover {
-  border-color: rgba(245, 166, 35, 0.58) !important;
-  box-shadow: 0 20px 48px rgba(0,0,0,.28), 0 0 24px rgba(163,230,53,.045) !important;
+  border-color: rgba(198, 166, 107, 0.62) !important;
+  box-shadow: 0 20px 48px rgba(0,0,0,.28), 0 0 24px rgba(198,166,107,.045) !important;
 }
-.project-card-visual { background: linear-gradient(135deg, #34302A, #14191E) !important; }
+.project-card-visual { background: linear-gradient(135deg, #34312A, #15191A) !important; }
 .project-card-heading h3 { color: var(--ink) !important; }
 .project-card-content > p { color: var(--muted) !important; }
-.project-card-mark,
-.project-card-corner { color: var(--lime) !important; }
-.project-card-tag,
-.project-tag {
+.project-card-mark, .project-card-corner { color: var(--lime) !important; }
+.project-tag, .project-card-tag {
   border-color: #45413A !important;
-  background: rgba(255, 193, 90, 0.055) !important;
-  color: #E3D9C8 !important;
+  background: rgba(198, 166, 107, 0.07) !important;
+  color: #D8D5CD !important;
 }
-.project-tag:nth-child(3n) {
-  border-color: rgba(255, 193, 90, 0.24) !important;
-  background: rgba(255, 193, 90, 0.07) !important;
-  color: #DDE0E2 !important;
+#projects-track .project-action-primary,
+.cv-download-button {
+  background: #C6A66B !important;
+  background-image: none !important;
+  border-color: #C6A66B !important;
+  color: #171512 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 5px 16px rgba(198,166,107,.10) !important;
+}
+#projects-track .project-action-primary:hover,
+.cv-download-button:hover {
+  background: #D7BC8A !important;
+  border-color: #D7BC8A !important;
+  color: #171512 !important;
 }
 #projects-track .project-action-secondary {
-  background: rgba(230, 235, 240, 0.045) !important;
-  color: #DDE0E2 !important;
-  border-color: #424B54 !important;
+  background: rgba(234, 230, 222, 0.045) !important;
+  color: var(--ink) !important;
+  border-color: #454B4D !important;
 }
 #projects-track .project-action-secondary:hover {
-  background: rgba(255, 193, 90, 0.08) !important;
+  background: rgba(198, 166, 107, 0.08) !important;
   border-color: var(--accent-secondary) !important;
   color: var(--accent-secondary) !important;
 }
-
-/* Achievements */
 #achievements-track .achievement-card-icon {
-  background: #20272E !important;
+  background: #222729 !important;
   border-color: #45413A !important;
   color: var(--accent-secondary) !important;
 }
-#achievements-track .achievement-card-index {
-  color: rgba(245, 166, 35, 0.045) !important;
-}
+#achievements-track .achievement-card-index { color: rgba(198, 166, 107, 0.05) !important; }
 
-/* Footer and cursor accent */
+/* Forms, links, focus and footer */
+input, textarea {
+  background-color: #191D1F !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+input::placeholder, textarea::placeholder { color: #92999B !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 3px;
+}
 footer {
-  background: #0B0D0F !important;
+  background: #0B0D0E !important;
   border-color: var(--line) !important;
 }
 .cursor-ring {
   border-color: var(--lime) !important;
-  background: rgba(245, 166, 35, 0.065) !important;
+  background: rgba(198, 166, 107, 0.065) !important;
 }
 
-
-/* Carbon & Amber interaction polish.
-   Keep button backgrounds out of animated shorthand transitions: this prevents
-   a transparent/black intermediate frame when the pointer enters a button. */
-:root {
-  color-scheme: dark;
-  --bg: #0B0D0F;
-  --panel: #14181C;
-  --panel-2: #1C2228;
-  --ink: #F2F0EB;
-  --muted: #A3A8AD;
-  --line: #303840;
-  --lime: #F5A623;
-  --lime-dark: #D98A12;
-  --tertiary: #76502A;
-  --tertiary-rgb: 118, 80, 42;
-  --crimson: #D97757;
-  --accent-primary: #F5A623;
-  --accent-secondary: #FFC15A;
-  --accent-muted: #A96D19;
-  --accent-deep: #3B2A13;
-  --focus-ring: #FFC15A;
-}
+/* Keep interaction transitions stable; no animated background flash. */
 button, a[role="button"], .cv-download-button, .project-action,
-#site-header .macos-button,
-#contact .contact-link.contact-icon-button {
-  transition-property: color, border-color, box-shadow, transform, outline-color !important;
+#site-header .macos-button, #contact .contact-link.contact-icon-button {
+  transition-property: color, border-color, box-shadow, transform, outline-color, opacity !important;
   transition-duration: .18s !important;
   transition-timing-function: ease !important;
-}
-.cv-download-button, #projects-track .project-action-primary {
-  background: #F5A623 !important;
-  background-image: none !important;
-  border-color: #F5A623 !important;
-  color: #17120A !important;
-}
-.cv-download-button:hover, #projects-track .project-action-primary:hover {
-  background: #FFC15A !important;
-  background-image: none !important;
-  border-color: #FFC15A !important;
-  color: #17120A !important;
-}
-#site-header .macos-button:hover,
-#contact .contact-link.contact-icon-button:hover,
-.back-to-top-button.macos-button:hover {
-  background: #252D35 !important;
-  border-color: rgba(245, 166, 35, .62) !important;
-}
-#projects-track .project-action-secondary:hover,
-#contact .contact-link:hover {
-  background-color: #252D35 !important;
 }
