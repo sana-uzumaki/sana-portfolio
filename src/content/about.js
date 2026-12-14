@@ -9,6 +9,7 @@ export const aboutContent = {
 			paragraphs: [
 				"I'm a Computer Science & Engineering student drawn to the way technology can turn difficult questions into useful experiences.",
 				"I learn by making things, understanding how they work, and improving them. Strong fundamentals matter to me, as does staying curious about what I haven't learned yet.",
+				"I practice DSA regularly on LeetCode, Codeforces and TakeUForward.",
 			],
 			signoff: "Stay curious. Make it real.",
 		},
@@ -44,6 +45,18 @@ export const aboutContent = {
 		},
 		{
 			number: "04",
+			label: "DSA & PROBLEM SOLVING",
+			railTitle: "Problem solving",
+			kind: "problem-solving",
+			title: "Every problem is a chance to think more clearly.",
+			paragraphs: [
+				"I build my problem-solving foundations through consistent practice in data structures, algorithms, and competitive programming.",
+				"LeetCode is where I have solved 1320+ problems and reached a 270-day best streak. I also practice on Codeforces and use TakeUForward for structured, topic-wise DSA learning.",
+			],
+			signoff: "Understand the pattern. Then solve the problem.",
+		},
+		{
+			number: "05",
 			label: "EDUCATION & WHAT'S NEXT",
 			railTitle: "What's next",
 			kind: "education",

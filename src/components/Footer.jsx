@@ -1,6 +1,7 @@
 import { contactsContent } from "../content/contacts.js";
 import { footerContent } from "../content/footer.js";
 import { projectsContent } from "../content/projects.js";
+import { problemSolvingContent } from "../content/problemSolving.js";
 
 export default function Footer() {
 	const projectLinks = projectsContent.items.map((project) => ({
@@ -9,6 +10,9 @@ export default function Footer() {
 	}));
 
 	const socialLinks = contactsContent.socialLinks.filter((link) => !link.email);
+	const platformLinks = problemSolvingContent.platforms.filter(
+		(platform) => platform.href && !platform.href.startsWith("TODO"),
+	);
 
 	return (
 		<footer className="site-footer" id="site-footer">
@@ -47,13 +51,19 @@ export default function Footer() {
 						<h3 id="footer-social-title">Find me elsewhere</h3>
 						<nav className="site-footer-links" aria-label="Social profiles">
 							{socialLinks.map((link) => (
-								<a
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									key={link.label}
-								>
+								<a href={link.href} target="_blank" rel="noopener noreferrer" key={link.label}>
 									{link.label}
+								</a>
+							))}
+						</nav>
+					</section>
+
+					<section className="site-footer-column" aria-labelledby="footer-platforms-title">
+						<h3 id="footer-platforms-title">{footerContent.platformsHeading}</h3>
+						<nav className="site-footer-links" aria-label="Coding platforms">
+							{platformLinks.map((platform) => (
+								<a href={platform.href} target="_blank" rel="noopener noreferrer" key={platform.id}>
+									{platform.name}
 								</a>
 							))}
 						</nav>

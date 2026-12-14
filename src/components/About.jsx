@@ -102,6 +102,33 @@ function ChapterArtwork({ kind }) {
 		);
 	}
 
+	if (kind === "problem-solving") {
+		const platforms = [
+			["01", "LEETCODE", "1320+ solved"],
+			["02", "CODEFORCES", "Contest practice"],
+			["03", "TAKEUFORWARD", "Structured DSA"],
+		];
+		return (
+			<div className='about-art about-art-building about-art-problem-solving' aria-hidden='true'>
+				<span className='about-art-label'>Practice / patterns / progress</span>
+				<div className='about-build-flow'>
+					{platforms.map(([number, name, note]) => (
+						<div className='about-build-node' key={name}>
+							<span className='about-build-index'>{number}</span>
+							<span className='about-build-name'>{name}</span>
+							<span className='about-build-note'>{note}</span>
+						</div>
+					))}
+				</div>
+				<div className='about-build-capabilities'>
+					<span>DATA STRUCTURES</span>
+					<span>ALGORITHMS</span>
+					<span>CONSISTENCY</span>
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<div className='about-art about-art-education' aria-hidden='true'>
 			<span className='about-art-label'>A foundation in progress</span>
@@ -182,7 +209,7 @@ export default function About() {
 						"--about-progress": `${((currentChapter + 1) / aboutContent.chapters.length) * 100}%`,
 					}}>
 					<nav className='about-chapter-rail' aria-label='About chapters'>
-						<span className='about-rail-heading'>IN FOUR CHAPTERS</span>
+						<span className='about-rail-heading'>IN FIVE CHAPTERS</span>
 						<span className='about-rail-track' aria-hidden='true'></span>
 						<ol>
 							{aboutContent.chapters.map((chapter, index) => (
@@ -230,6 +257,7 @@ export default function About() {
 						))}
 					</div>
 				</div>
+
 			</div>
 		</section>
 	);

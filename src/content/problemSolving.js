@@ -1,0 +1,42 @@
+export const problemSolvingContent = {
+	eyebrow: "PLATFORMS / PRACTICE",
+	profileLabel: "CODING PROFILE",
+	profileLinkLabel: "View profile",
+	maxStreakLabel: "Max streak",
+	title: "Problem Solving",
+	description:
+		"Consistent practice across algorithmic problem solving, structured DSA learning, and competitive programming.",
+	platforms: [
+		{
+			id: "leetcode",
+			name: "LeetCode",
+			icon: "leetcode",
+			username: "sana0630c",
+			href: "https://leetcode.com/u/sana0630c/",
+			description: "Algorithm practice across data structures, core patterns, and interview-style problems.",
+			problemCount: "1320+",
+			countLabel: "problems solved",
+			maxStreak: "270 days",
+		},
+		{
+			id: "codeforces",
+			name: "Codeforces",
+			icon: "codeforces",
+			username: "sana0630c",
+			href: "https://codeforces.com/profile/sana0630c",
+			description: "Competitive programming practice through timed contests and algorithmic challenges.",
+			problemCount: "50+",
+			countLabel: "problems solved",
+		},
+		{
+			id: "takeuforward",
+			name: "TakeUForward",
+			icon: "takeuforward",
+			username: "sana0630c",
+			href: "https://takeuforward.org/profile/sana0630c",
+			description: "Structured DSA learning with topic-wise explanations, patterns, and guided practice.",
+			problemCount: "50+",
+			countLabel: "problems solved",
+		},
+	],
+};
